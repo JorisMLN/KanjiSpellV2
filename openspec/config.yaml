@@ -1,0 +1,41 @@
+schema: spec-driven
+
+context: |
+  Language: fr
+  All artifacts must be written in fr.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Produit : KanjiSpell V2, une application web pour apprendre les kanji par la
+  lecture de courts textes japonais, sans flashcards. Le concept complet est dans
+  concept.md, l'ordre des étapes dans ROADMAP.md.
+  Direction artistique très marquée : c'est l'axe principal. Toute l'interface est
+  une carte du Japon, sans header ni navigation classiques.
+  Stack : front en Angular. Front d'abord, avec des données mockées en JSON ; pas
+  de backend tant que le concept n'est pas validé.
+  Plateforme : web d'abord, navigateur sur ordinateur. Le responsive et le mobile
+  sont hors périmètre (un autre agent s'en charge).
+  Prérequis : la personne lit déjà les hiragana et les katakana.
+  Points non tranchés : voir « Points ouverts » dans concept.md ; ne pas les
+  trancher sans demander.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
