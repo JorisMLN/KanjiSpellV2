@@ -36,6 +36,18 @@ npm run build
 
 Le résultat est écrit dans `dist/front/`.
 
+## Essayer la lecture
+
+C'est la phase 1 de la roadmap : la page d'accueil affiche un texte à lire. Lancer `npm start`, puis ouvrir `http://localhost:4200/`.
+
+- **Révéler un mot** : laisser la souris sur un mot à kanji. Il vibre, et au bout d'une seconde sa lecture s'affiche au-dessus, avec la fiche de chacun de ses kanji. Si la souris part avant, rien n'est révélé. Un mot de plusieurs kanji (`今日`) se révèle d'un bloc.
+- **Terminer la lecture** : le bouton sous le texte ouvre l'écran de fin. Chaque kanji y est noté sur 3 niveaux : ceux qui n'ont pas été révélés sont déjà notés « je le connais », et ceux qui l'ont été sont à noter. La traduction n'apparaît que là.
+- **Texte suivant** : une fois tous les kanji notés, ce bouton passe au texte suivant des mocks, puis revient au premier après le dernier. C'est provisoire, en attendant la carte. Les notes ne sont pas encore enregistrées : elles le seront en phase 2.
+- **Souris seulement** : sur écran tactile, rien ne se révèle. Le tactile et le mobile sont traités à part. Le geste est géré à un seul endroit, [`src/app/views/reading/reveal-hold.ts`](src/app/views/reading/reveal-hold.ts).
+- **Le style est provisoire** : couleurs, polices et taille du texte sont regroupées dans [`src/styles/_theme.scss`](src/styles/_theme.scss).
+
+La logique de la lecture (kanji révélés, notes, bilan) est dans [`src/app/views/reading/reading-session.ts`](src/app/views/reading/reading-session.ts), en fonctions pures. Les specs sont `lecture-texte` et `ecran-fin-lecture`, dans le change OpenSpec `lire-un-texte`.
+
 ## Données mockées
 
 Tant qu'il n'y a pas de backend, le front lit trois fichiers JSON servis en statique. Chacun a la forme de la future réponse de l'API :

@@ -1,0 +1,47 @@
+// Style provisoire de la phase 1 : papier blanc et encre indigo, en écho à la
+// carte (design.md du change `lire-un-texte`, décision 11). La direction
+// artistique n'est pas tranchée : ces réglages servent à juger le confort de
+// lecture, et se changent ici.
+
+// Couleurs
+$paper: #faf8f3;
+$paper-raised: #ffffff;
+$ink: #1f2a4d;
+$ink-soft: #5d6684;
+$accent: #2f4fa0;
+
+// Polices : mincho du système pour le japonais, sans téléchargement.
+$font-ja: 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+$font-ui: system-ui, 'Segoe UI', sans-serif;
+
+// Typographie du texte à lire
+$text-size: 2.75rem;
+$text-line-height: 2.4;
+$reading-size: 0.42em;
+$line-gap: 0.5rem;
+
+// Un bouton sobre, à l'encre.
+@mixin button {
+  font: 500 1rem $font-ui;
+  color: $ink;
+  background: transparent;
+  border: 1.5px solid $ink;
+  border-radius: 999px;
+  padding: 0.6rem 1.5rem;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    color: $paper;
+    background: $ink;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,89 @@
+@use '../../../styles/theme';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: theme.$line-gap;
+  font-family: theme.$font-ja;
+  font-size: theme.$text-size;
+  line-height: theme.$text-line-height;
+  color: theme.$ink;
+}
+
+// Un bloc en ligne : la vibration a besoin d'un élément transformable, et la
+// fiche se place par rapport au mot.
+.word {
+  position: relative;
+  display: inline-block;
+  cursor: default;
+}
+
+ruby {
+  ruby-position: over;
+}
+
+// La place de la lecture est réservée dès le départ : la révéler ne déplace ni
+// les lignes ni les mots (design.md, décision 5).
+rt {
+  font-size: theme.$reading-size;
+  color: theme.$ink-soft;
+  visibility: hidden;
+  user-select: none;
+}
+
+.word.revealed rt {
+  visibility: visible;
+}
+
+.word.holding {
+  animation: shake 0.14s linear infinite;
+}
+
+// Mouvement réduit : pas de vibration, un soulignement immobile à la place.
+@media (prefers-reduced-motion: reduce) {
+  .word.holding {
+    animation: none;
+    box-shadow: 0 3px 0 -1px theme.$accent;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(-1.5px, 0.5px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate(1.5px, -0.5px) rotate(1.5deg);
+  }
+  75% {
+    transform: translate(-1px, 0) rotate(-0.5deg);
+  }
+}
+
+// Les fiches, sous le mot, en surimpression : elles ne déplacent pas le texte.
+.cards {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  gap: 0.75rem;
+  transform: translateX(-50%);
+  font-size: 1rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.finish {
+  @include theme.button;
+}

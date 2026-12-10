@@ -1,0 +1,10 @@
+<span class="card-kanji" lang="ja">{{ entry().character }}</span>
+<dl class="card-details">
+  @if (entry().onyomi.length) {
+    <div class="onyomi"><dt>On'yomi</dt><dd lang="ja">{{ entry().onyomi.join('、') }}</dd></div>
+  }
+  @if (kunyomi().length) {
+    <div class="kunyomi"><dt>Kun'yomi</dt><dd lang="ja">@for (reading of kunyomi(); track $index) {@if (!$first) {、}{{ reading.stem }}@if (reading.okurigana) {<span class="okurigana">{{ reading.okurigana }}</span>}}</dd></div>
+  }
+  <div class="meanings"><dt>Sens</dt><dd>{{ meanings() }}</dd></div>
+</dl>

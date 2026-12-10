@@ -1,0 +1,36 @@
+<h1 class="title">Fin de la lecture</h1>
+<ul class="kanji-list">
+  @for (character of text().kanji; track character) {
+    @let entry = catalogue().get(character);
+    <li class="kanji-row" [class.revealed]="revealed().has(character)">
+      @if (entry) {
+        <app-kanji-card [entry]="entry" />
+      }
+      <div class="rating-area">
+        @if (revealed().has(character)) {
+          <span class="revealed-badge">Révélé pendant la lecture</span>
+        }
+        <fieldset class="rating">
+          <legend class="visually-hidden">Note de {{ character }}</legend>
+          @for (option of options; track option.value) {
+            <label>
+              <input
+                type="radio"
+                [name]="'rating-' + character"
+                [value]="option.value"
+                [checked]="ratings()[character] === option.value"
+                (change)="rate(character, option.value)"
+              />
+              {{ option.label }}
+            </label>
+          }
+        </fieldset>
+      </div>
+    </li>
+  }
+</ul>
+<section class="translation">
+  <h2>Traduction</h2>
+  <p>{{ translation() }}</p>
+</section>
+<button type="button" class="next" [disabled]="!complete()" (click)="goNext()">Texte suivant</button>

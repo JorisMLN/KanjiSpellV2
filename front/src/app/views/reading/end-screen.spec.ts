@@ -1,0 +1,103 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { KanjiRating, ReadingResult, ReadingText } from '../../core/models';
+import { EndScreen } from './end-screen';
+import { CATALOGUE, TEXT_CAR, TEXT_DAILY } from './testing/fixtures';
+
+describe('EndScreen', () => {
+  let fixture: ComponentFixture<EndScreen>;
+  let root: HTMLElement;
+  let result: ReadingResult | undefined;
+
+  const render = (text: ReadingText, revealed: string[]) => {
+    fixture.componentRef.setInput('text', text);
+    fixture.componentRef.setInput('revealed', new Set(revealed));
+    fixture.detectChanges();
+  };
+  const rows = () => [...root.querySelectorAll<HTMLElement>('.kanji-row')];
+  const row = (character: string) => rows().find((r) => r.querySelector('.card-kanji')?.textContent === character)!;
+  const radio = (character: string, rating: KanjiRating) =>
+    row(character).querySelector<HTMLInputElement>(`input[type="radio"][value="${rating}"]`)!;
+  const checked = (character: string) =>
+    [...row(character).querySelectorAll<HTMLInputElement>('input[type="radio"]')].filter((r) => r.checked).map((r) => r.value);
+  const choose = (character: string, rating: KanjiRating) => {
+    radio(character, rating).click();
+    fixture.detectChanges();
+  };
+  const next = () => root.querySelector<HTMLButtonElement>('button.next')!;
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(EndScreen);
+    fixture.componentRef.setInput('catalogue', new Map(CATALOGUE.map((k) => [k.character, k])));
+    fixture.componentInstance.next.subscribe((r) => (result = r));
+    result = undefined;
+    root = fixture.nativeElement;
+  });
+
+  it('présente chaque kanji du texte une seule fois, avec sa fiche', () => {
+    render(TEXT_DAILY, []);
+    expect(rows().map((r) => r.querySelector('.card-kanji')?.textContent)).toEqual(['毎', '日', '水', '今', '食']);
+    expect(row('日').querySelector('.meanings')?.textContent).toContain('jour');
+  });
+
+  it('propose trois notes, « je le connais », « moyen », « je ne le connais pas »', () => {
+    render(TEXT_CAR, []);
+    const labels = [...row('山').querySelectorAll('label')].map((l) => l.textContent?.trim());
+    expect(labels).toEqual(['Je le connais', 'Moyen', 'Je ne le connais pas']);
+  });
+
+  it('note d’avance « je le connais » un kanji non révélé, et permet de changer la note', () => {
+    render(TEXT_CAR, ['車']);
+    expect(checked('山')).toEqual(['known']);
+    choose('山', 'medium');
+    expect(checked('山')).toEqual(['medium']);
+  });
+
+  it('signale un kanji révélé et le laisse sans note', () => {
+    render(TEXT_CAR, ['車']);
+    expect(row('車').querySelector('.revealed-badge')?.textContent).toContain('Révélé');
+    expect(row('山').querySelector('.revealed-badge')).toBeNull();
+    expect(checked('車')).toEqual([]);
+  });
+
+  it('permet de noter « je le connais » un kanji révélé par erreur', () => {
+    render(TEXT_CAR, ['車']);
+    choose('車', 'known');
+    expect(checked('車')).toEqual(['known']);
+    expect(row('車').querySelector('.revealed-badge')).not.toBeNull();
+  });
+
+  it('ne garde qu’une note par kanji', () => {
+    render(TEXT_CAR, ['車']);
+    choose('車', 'medium');
+    choose('車', 'unknown');
+    expect(checked('車')).toEqual(['unknown']);
+  });
+
+  it('affiche la traduction', () => {
+    render(TEXT_CAR, []);
+    expect(root.querySelector('.translation')?.textContent).toContain(TEXT_CAR.translation['fr']);
+  });
+
+  it('garde « Texte suivant » indisponible tant qu’un kanji n’a pas de note', () => {
+    render(TEXT_CAR, ['車']);
+    expect(next().disabled).toBe(true);
+    choose('車', 'medium');
+    expect(next().disabled).toBe(false);
+  });
+
+  it('transmet le bilan de la lecture au clic sur « Texte suivant »', () => {
+    render(TEXT_CAR, ['車']);
+    choose('車', 'medium');
+    next().click();
+    expect(result).toEqual({
+      textId: 'n5-0001',
+      kanji: [
+        { character: '今', rating: 'known', revealed: false },
+        { character: '日', rating: 'known', revealed: false },
+        { character: '車', rating: 'medium', revealed: true },
+        { character: '山', rating: 'known', revealed: false },
+        { character: '行', rating: 'known', revealed: false },
+      ],
+    });
+  });
+});

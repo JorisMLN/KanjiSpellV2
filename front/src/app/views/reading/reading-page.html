@@ -1,0 +1,12 @@
+@if (error(); as message) {
+  <p class="status error" role="alert">{{ message }}</p>
+} @else if (library(); as library) {
+  @let text = library.texts[index()];
+  @if (revealed(); as revealedKanji) {
+    <app-end-screen [text]="text" [catalogue]="library.catalogue" [revealed]="revealedKanji" (next)="nextText($event)" />
+  } @else {
+    <app-text-view [text]="text" [catalogue]="library.catalogue" (finish)="finishReading($event)" />
+  }
+} @else {
+  <p class="status">Chargement…</p>
+}

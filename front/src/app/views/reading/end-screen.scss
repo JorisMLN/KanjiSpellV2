@@ -1,0 +1,101 @@
+@use '../../../styles/theme';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: min(44rem, 100%);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.kanji-list {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kanji-row {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+// La fiche garde la même largeur d'une rangée à l'autre.
+app-kanji-card {
+  flex: 0 0 15rem;
+}
+
+.rating-area {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.revealed-badge {
+  justify-self: start;
+  font-size: 0.8rem;
+  color: theme.$accent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+}
+
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  label {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  input {
+    accent-color: theme.$ink;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.translation {
+  width: 100%;
+  border-top: 1px solid rgba(theme.$ink, 0.15);
+  padding-top: 1rem;
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: theme.$ink-soft;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+}
+
+.next {
+  @include theme.button;
+}

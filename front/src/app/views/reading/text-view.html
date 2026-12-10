@@ -1,0 +1,16 @@
+<!-- Chaque segment est écrit sur une seule ligne : un espace entre deux segments
+     se verrait au milieu du japonais. -->
+<div class="text" lang="ja">
+  @for (line of text().lines; track $index; let l = $index) {
+    <div class="line">
+      @for (segment of line; track $index; let s = $index) {
+        @if (segment.kanji?.length) {
+          <span class="word" [class.revealed]="isRevealed(l, s)" [appRevealHold]="isRevealed(l, s)" (reveal)="reveal(l, s, segment)" (mouseenter)="hovered.set({ line: l, segment: s })" (mouseleave)="hovered.set(null)"><ruby>{{ segment.text }}<rt>{{ segment.reading }}</rt></ruby>@if (isRevealed(l, s) && isHovered(l, s)) {<span class="cards" lang="fr">@for (entry of entries(segment); track entry.character) {<app-kanji-card [entry]="entry" />}</span>}</span>
+        } @else {
+          <span class="kana">{{ segment.text }}</span>
+        }
+      }
+    </div>
+  }
+</div>
+<button type="button" class="finish" (click)="finishReading()">Terminer la lecture</button>
