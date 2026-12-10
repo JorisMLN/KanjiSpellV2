@@ -1,0 +1,11 @@
+{
+  "level": "N5",
+  "startLevel": "N5",
+  "kanji": {
+    "車": { "status": "learning", "count": 1 },
+    "今": { "status": "learning", "count": 2 },
+    "日": { "status": "toReview", "count": 0 },
+    "人": { "status": "acquired", "count": 3 }
+  },
+  "streak": { "current": 4, "lastReadingDay": "2026-12-10" }
+}

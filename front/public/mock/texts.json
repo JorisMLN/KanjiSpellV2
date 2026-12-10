@@ -1,0 +1,56 @@
+[
+  {
+    "id": "n5-0001",
+    "jlpt": "N5",
+    "theme": "transport",
+    "kanji": ["今", "日", "車", "山", "行", "人", "多"],
+    "lines": [
+      [
+        { "text": "今日", "reading": "きょう", "kanji": ["今", "日"] },
+        { "text": "は" },
+        { "text": "車", "reading": "くるま", "kanji": ["車"] },
+        { "text": "で" },
+        { "text": "山", "reading": "やま", "kanji": ["山"] },
+        { "text": "へ" },
+        { "text": "行", "reading": "い", "kanji": ["行"] },
+        { "text": "きます。" }
+      ],
+      [
+        { "text": "人", "reading": "ひと", "kanji": ["人"] },
+        { "text": "が" },
+        { "text": "多", "reading": "おお", "kanji": ["多"] },
+        { "text": "いです。" }
+      ]
+    ],
+    "translation": { "fr": "Aujourd'hui, je vais à la montagne en voiture. Il y a beaucoup de monde." }
+  },
+  {
+    "id": "n5-0002",
+    "jlpt": "N5",
+    "theme": "quotidien",
+    "kanji": ["毎", "日", "水", "飲", "今", "食", "本", "読"],
+    "lines": [
+      [
+        { "text": "毎日", "reading": "まいにち", "kanji": ["毎", "日"] },
+        { "text": "、" },
+        { "text": "水", "reading": "みず", "kanji": ["水"] },
+        { "text": "を" },
+        { "text": "飲", "reading": "の", "kanji": ["飲"] },
+        { "text": "みます。" }
+      ],
+      [
+        { "text": "今日", "reading": "きょう", "kanji": ["今", "日"] },
+        { "text": "は、パンを" },
+        { "text": "食", "reading": "た", "kanji": ["食"] },
+        { "text": "べます。" }
+      ],
+      [
+        { "text": "本", "reading": "ほん", "kanji": ["本"] },
+        { "text": "も" },
+        { "text": "読", "reading": "よ", "kanji": ["読"] },
+        { "text": "みます。" }
+      ]
+    ],
+    "translation": { "fr": "Je bois de l'eau tous les jours. Aujourd'hui, je mange du pain. Je lis aussi un livre." }
+  }
+]

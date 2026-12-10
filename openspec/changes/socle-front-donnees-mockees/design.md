@@ -121,6 +121,7 @@ Statuts : `learning` correspond à « en cours », `toReview` à « à revoir »
 Un texte est découpé en lignes, puis en segments au niveau du mot. Chaque segment qui contient des kanji porte sa lecture dans ce contexte.
 - Raison : la lecture d'un kanji dépend du mot (日 dans 今日 ou dans 日本), et certains mots se lisent d'un bloc sans se découper kanji par kanji (今日, きょう).
 - Alternative : une lecture par kanji. Rejetée, car elle ne fonctionne pas pour ces lectures d'un bloc.
+- Précision apportée à l'implémentation : un segment à kanji ne contient que la partie en kanji du mot. Les okurigana vont dans le segment en kana qui suit (行, lu い, puis きます). La lecture se place ainsi au-dessus des seuls kanji, comme un furigana.
 - Conséquence pour la phase 1 : révéler un kanji dans un mot composé affichera la lecture du mot et la fiche du kanji. Le détail de l'affichage sera tranché en phase 1.
 
 ### 7. La table des kanji à revoir est déduite du statut

@@ -1,0 +1,15 @@
+[
+  { "character": "今", "onyomi": ["コン", "キン"], "kunyomi": ["いま"], "meanings": { "fr": ["maintenant"] }, "jlpt": "N5" },
+  { "character": "日", "onyomi": ["ニチ", "ジツ"], "kunyomi": ["ひ", "か"], "meanings": { "fr": ["jour", "soleil"] }, "jlpt": "N5" },
+  { "character": "車", "onyomi": ["シャ"], "kunyomi": ["くるま"], "meanings": { "fr": ["voiture", "véhicule"] }, "jlpt": "N5" },
+  { "character": "山", "onyomi": ["サン"], "kunyomi": ["やま"], "meanings": { "fr": ["montagne"] }, "jlpt": "N5" },
+  { "character": "行", "onyomi": ["コウ", "ギョウ"], "kunyomi": ["い.く", "おこな.う"], "meanings": { "fr": ["aller", "effectuer"] }, "jlpt": "N5" },
+  { "character": "人", "onyomi": ["ジン", "ニン"], "kunyomi": ["ひと"], "meanings": { "fr": ["personne"] }, "jlpt": "N5" },
+  { "character": "多", "onyomi": ["タ"], "kunyomi": ["おお.い"], "meanings": { "fr": ["nombreux", "beaucoup"] }, "jlpt": "N5" },
+  { "character": "毎", "onyomi": ["マイ"], "kunyomi": ["ごと"], "meanings": { "fr": ["chaque"] }, "jlpt": "N5" },
+  { "character": "水", "onyomi": ["スイ"], "kunyomi": ["みず"], "meanings": { "fr": ["eau"] }, "jlpt": "N5" },
+  { "character": "飲", "onyomi": ["イン"], "kunyomi": ["の.む"], "meanings": { "fr": ["boire"] }, "jlpt": "N5" },
+  { "character": "食", "onyomi": ["ショク"], "kunyomi": ["た.べる", "く.う"], "meanings": { "fr": ["manger", "nourriture"] }, "jlpt": "N5" },
+  { "character": "本", "onyomi": ["ホン"], "kunyomi": ["もと"], "meanings": { "fr": ["livre", "origine"] }, "jlpt": "N5" },
+  { "character": "読", "onyomi": ["ドク", "トク"], "kunyomi": ["よ.む"], "meanings": { "fr": ["lire"] }, "jlpt": "N5" }
+]
