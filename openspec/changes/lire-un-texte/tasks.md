@@ -2,8 +2,8 @@
 
 ## 1. Textes mockés
 
-- [ ] 1.1 Ajouter à `front/public/mock/texts.json` trois ou quatre textes N5 sur d'autres thèmes que les deux premiers, de 2 ou 3 lignes, segmentés comme en phase 0 (la partie en kanji d'un mot seule, les okurigana dans le segment en kana qui suit), dont au moins un autre mot de plusieurs kanji, avec leur traduction en français. Ajouter à `kanji.json` les kanji N5 qui manquent. Vérifier que le test de cohérence des mocks (`mock-data.spec.ts`) passe.
-- [ ] 1.2 Mettre à jour la section « Données mockées » de `front/README.md` (nombre de textes, toujours signalés comme non relus). Vérifier que les chemins cités existent.
+- [x] 1.1 Ajouter à `front/public/mock/texts.json` trois ou quatre textes N5 sur d'autres thèmes que les deux premiers, de 2 ou 3 lignes, segmentés comme en phase 0 (la partie en kanji d'un mot seule, les okurigana dans le segment en kana qui suit), dont au moins un autre mot de plusieurs kanji, avec leur traduction en français. Ajouter à `kanji.json` les kanji N5 qui manquent. Vérifier que le test de cohérence des mocks (`mock-data.spec.ts`) passe.
+- [x] 1.2 Mettre à jour la section « Données mockées » de `front/README.md` (nombre de textes, toujours signalés comme non relus). Vérifier que les chemins cités existent.
 
 ## 2. Logique de lecture
 

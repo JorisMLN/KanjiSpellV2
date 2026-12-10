@@ -51,4 +51,6 @@ Tant qu'il n'y a pas de backend, le front lit trois fichiers JSON servis en stat
 - **Le découpage des textes** : un texte a 3 lignes au plus, découpées en segments. Un segment à kanji ne contient que les kanji du mot, avec leur lecture en contexte : `今日` lu `きょう`, ou `行` lu `い`. Les okurigana (`きます`) vont dans le segment en kana qui suit.
 - **La vérification** : [`src/app/core/mock-data.spec.ts`](src/app/core/mock-data.spec.ts) contrôle la cohérence des trois fichiers à chaque `npm test`. Après une modification des mocks, lancer les tests.
 
+Les mocks contiennent 30 kanji N5 et 5 textes N5, sur les thèmes transport, quotidien, école, météo et courses.
+
 > ⚠️ Les textes d'exemple ont été écrits pour le développement. Ils n'ont **pas** été relus par des Japonais et ne font pas partie de la bibliothèque réelle.

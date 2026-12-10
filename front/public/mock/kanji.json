@@ -11,5 +11,22 @@
   { "character": "飲", "onyomi": ["イン"], "kunyomi": ["の.む"], "meanings": { "fr": ["boire"] }, "jlpt": "N5" },
   { "character": "食", "onyomi": ["ショク"], "kunyomi": ["た.べる", "く.う"], "meanings": { "fr": ["manger", "nourriture"] }, "jlpt": "N5" },
   { "character": "本", "onyomi": ["ホン"], "kunyomi": ["もと"], "meanings": { "fr": ["livre", "origine"] }, "jlpt": "N5" },
-  { "character": "読", "onyomi": ["ドク", "トク"], "kunyomi": ["よ.む"], "meanings": { "fr": ["lire"] }, "jlpt": "N5" }
+  { "character": "読", "onyomi": ["ドク", "トク"], "kunyomi": ["よ.む"], "meanings": { "fr": ["lire"] }, "jlpt": "N5" },
+  { "character": "先", "onyomi": ["セン"], "kunyomi": ["さき"], "meanings": { "fr": ["avant", "précédent"] }, "jlpt": "N5" },
+  { "character": "生", "onyomi": ["セイ", "ショウ"], "kunyomi": ["い.きる", "う.まれる", "なま"], "meanings": { "fr": ["vie", "naître"] }, "jlpt": "N5" },
+  { "character": "学", "onyomi": ["ガク"], "kunyomi": ["まな.ぶ"], "meanings": { "fr": ["étudier", "savoir"] }, "jlpt": "N5" },
+  { "character": "校", "onyomi": ["コウ"], "kunyomi": [], "meanings": { "fr": ["école"] }, "jlpt": "N5" },
+  { "character": "友", "onyomi": ["ユウ"], "kunyomi": ["とも"], "meanings": { "fr": ["ami"] }, "jlpt": "N5" },
+  { "character": "語", "onyomi": ["ゴ"], "kunyomi": ["かた.る"], "meanings": { "fr": ["mot", "langue"] }, "jlpt": "N5" },
+  { "character": "話", "onyomi": ["ワ"], "kunyomi": ["はな.す", "はなし"], "meanings": { "fr": ["parler", "histoire"] }, "jlpt": "N5" },
+  { "character": "雨", "onyomi": ["ウ"], "kunyomi": ["あめ", "あま"], "meanings": { "fr": ["pluie"] }, "jlpt": "N5" },
+  { "character": "天", "onyomi": ["テン"], "kunyomi": ["あま", "あめ"], "meanings": { "fr": ["ciel"] }, "jlpt": "N5" },
+  { "character": "気", "onyomi": ["キ", "ケ"], "kunyomi": [], "meanings": { "fr": ["esprit", "air"] }, "jlpt": "N5" },
+  { "character": "外", "onyomi": ["ガイ", "ゲ"], "kunyomi": ["そと", "ほか"], "meanings": { "fr": ["dehors", "extérieur"] }, "jlpt": "N5" },
+  { "character": "出", "onyomi": ["シュツ"], "kunyomi": ["で.る", "だ.す"], "meanings": { "fr": ["sortir"] }, "jlpt": "N5" },
+  { "character": "百", "onyomi": ["ヒャク"], "kunyomi": ["もも"], "meanings": { "fr": ["cent"] }, "jlpt": "N5" },
+  { "character": "円", "onyomi": ["エン"], "kunyomi": ["まる.い"], "meanings": { "fr": ["yen", "cercle"] }, "jlpt": "N5" },
+  { "character": "二", "onyomi": ["ニ"], "kunyomi": ["ふた", "ふた.つ"], "meanings": { "fr": ["deux"] }, "jlpt": "N5" },
+  { "character": "一", "onyomi": ["イチ", "イツ"], "kunyomi": ["ひと", "ひと.つ"], "meanings": { "fr": ["un"] }, "jlpt": "N5" },
+  { "character": "買", "onyomi": ["バイ"], "kunyomi": ["か.う"], "meanings": { "fr": ["acheter"] }, "jlpt": "N5" }
 ]
