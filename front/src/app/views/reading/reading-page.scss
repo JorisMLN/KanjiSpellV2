@@ -9,19 +9,8 @@
   box-sizing: border-box;
 }
 
-// Le papier sur lequel se posent le texte et l'écran de fin, au-dessus de la
-// carte floutée. Style provisoire, en attendant la direction artistique.
 .sheet {
-  box-sizing: border-box;
-  max-width: 100%;
-  // Le papier tient dans la fenêtre. Dans une fenêtre trop basse, seul lui
-  // défile, jamais la page.
-  max-height: calc(100vh - 3rem);
-  overflow: auto;
-  padding: 2rem 2.5rem;
-  background: theme.$paper;
-  border-radius: 12px;
-  box-shadow: 0 18px 50px rgba(theme.$ink, 0.25);
+  @include theme.sheet;
 }
 
 // Les messages restent lisibles sur la carte.
@@ -35,12 +24,4 @@
 
 .error {
   color: theme.$ink;
-}
-
-// Le bouton posé à Tokyo, pour reprendre la lecture depuis la carte.
-.resume {
-  @include theme.button;
-  color: theme.$paper;
-  background: theme.$ink;
-  box-shadow: 0 6px 18px rgba(theme.$ink, 0.35);
 }

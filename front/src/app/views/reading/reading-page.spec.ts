@@ -6,6 +6,7 @@ import { DailyKanji, KanjiEntry, KanjiRating, Progress, ReadingText } from '../.
 import { ProgressService } from '../../core/progress.service';
 import { TextLibraryService } from '../../core/text-library.service';
 import { RANDOM, TODAY } from '../../core/tokens';
+import { View } from '../map/places';
 import { ReadingPage } from './reading-page';
 import { REVEAL_HOLD_MS } from './reveal-hold';
 import { CATALOGUE, TEXT_CAR, TEXT_DAILY, TEXT_MEET } from './testing/fixtures';
@@ -235,28 +236,7 @@ describe('ReadingPage', () => {
     });
   });
 
-  describe('carte et conteneur', () => {
-    const map = () => root.querySelector('app-japan-map')!;
-
-    it('montre tout le Japon pendant le chargement', () => {
-      setUp({ texts: () => new Promise(() => undefined) });
-      fixture.detectChanges();
-      expect(map().classList.contains('reading')).toBe(false);
-    });
-
-    it('montre tout le Japon pendant la carte d’accueil', async () => {
-      await load();
-      expect(map().classList.contains('reading')).toBe(false);
-    });
-
-    it('zoome sur le Kantō et floute la carte pendant la lecture, puis sur l’écran de fin', async () => {
-      await load();
-      click('app-welcome-card');
-      expect(map().classList.contains('reading')).toBe(true);
-      click('button.finish');
-      expect(map().classList.contains('reading')).toBe(true);
-    });
-
+  describe('conteneur et sortie', () => {
     it('pose le texte, puis l’écran de fin, dans un conteneur', async () => {
       await load();
       click('app-welcome-card');
@@ -265,41 +245,32 @@ describe('ReadingPage', () => {
       expect(root.querySelector('.sheet app-end-screen')).not.toBeNull();
     });
 
-    it('n’affiche pas de bouton de reprise pendant la lecture', async () => {
+    it('un raccourci enregistre le bilan, ferme l’écran de fin et émet le lieu', async () => {
       await load();
+      const left: View[] = [];
+      fixture.componentInstance.leave.subscribe((view) => left.push(view));
       click('app-welcome-card');
-      expect(root.querySelector('button.resume')).toBeNull();
+      reveal('車');
+      click('button.finish');
+      rate('車', 'medium');
+      [...root.querySelectorAll<HTMLElement>('button.shortcut')].find((b) => b.textContent?.trim() === 'Kana')!.click();
+      fixture.detectChanges();
+      expect(progressSave).toHaveBeenCalledTimes(1);
+      expect(lastSaved().kanji['車']).toEqual({ status: 'toReview', lastRating: 'medium' });
+      expect(left).toEqual(['kana']);
+      expect(root.querySelector('app-end-screen')).toBeNull();
     });
 
-    it('« Revenir à la carte » enregistre le bilan, dézoome et pose un bouton de reprise à Tokyo', async () => {
+    it('« Revenir à la carte » enregistre le bilan, ferme l’écran de fin et émet « overview »', async () => {
       await load();
+      const left: View[] = [];
+      fixture.componentInstance.leave.subscribe((view) => left.push(view));
       click('app-welcome-card');
       click('button.finish');
       click('button.to-map');
       expect(progressSave).toHaveBeenCalledTimes(1);
-      expect(map().classList.contains('reading')).toBe(false);
-      expect(root.querySelector('app-text-view, app-end-screen, .sheet')).toBeNull();
-      expect(root.querySelector('app-japan-map .tokyo button.resume')?.textContent?.trim()).toBe('Reprendre la lecture');
-    });
-
-    it('le bouton de Tokyo reprend la lecture au texte suivant, en zoomant', async () => {
-      await load();
-      click('app-welcome-card');
-      click('button.finish');
-      click('button.to-map');
-      click('button.resume');
-      expect(map().classList.contains('reading')).toBe(true);
-      expect(root.querySelector('button.resume')).toBeNull();
-      expect(shownText()).toBe('毎日、水をのみます。今日は食べます。');
-    });
-
-    it('revient à tout le Japon quand le palier n’a plus de texte', async () => {
-      await load();
-      click('app-welcome-card');
-      readAndGoNext();
-      readAndGoNext();
-      readAndGoNext();
-      expect(map().classList.contains('reading')).toBe(false);
+      expect(left).toEqual(['overview']);
+      expect(root.querySelector('app-end-screen')).toBeNull();
     });
   });
 

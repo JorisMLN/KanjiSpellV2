@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { RANDOM, TODAY, localDay } from './tokens';
+import { RANDOM, REDUCED_MOTION, TODAY, localDay } from './tokens';
 
 describe('tokens', () => {
   it('écrit une date en AAAA-MM-JJ, en heure locale', () => {
@@ -10,5 +10,9 @@ describe('tokens', () => {
   it('donne par défaut le jour en cours et Math.random', () => {
     expect(TestBed.inject(TODAY)()).toBe(localDay(new Date()));
     expect(TestBed.inject(RANDOM)).toBe(Math.random);
+  });
+
+  it('ne réduit pas les animations par défaut quand matchMedia n’existe pas, comme dans jsdom', () => {
+    expect(TestBed.inject(REDUCED_MOTION)).toBe(false);
   });
 });

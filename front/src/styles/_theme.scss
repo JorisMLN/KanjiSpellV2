@@ -46,3 +46,18 @@ $line-gap: 0.5rem;
     cursor: not-allowed;
   }
 }
+
+// Le papier sur lequel se posent le texte, l'écran de fin et les lieux à
+// venir, au-dessus de la carte floutée.
+@mixin sheet {
+  box-sizing: border-box;
+  max-width: 100%;
+  // Le papier tient dans la fenêtre. Dans une fenêtre trop basse, seul lui
+  // défile, jamais la page.
+  max-height: calc(100vh - 3rem);
+  overflow: auto;
+  padding: 2rem 2.5rem;
+  background: $paper;
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba($ink, 0.25);
+}

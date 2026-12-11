@@ -1,13 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { JlptLevel, KanjiRating, ReadingResult, ReadingText } from '../../core/models';
-import { EndScreen } from './end-screen';
+import { Departure, EndScreen } from './end-screen';
 import { CATALOGUE, TEXT_CAR, TEXT_DAILY, TEXT_MEET } from './testing/fixtures';
 
 describe('EndScreen', () => {
   let fixture: ComponentFixture<EndScreen>;
   let root: HTMLElement;
   let result: ReadingResult | undefined;
-  let toMap: ReadingResult | undefined;
+  let left: Departure | undefined;
 
   const render = (text: ReadingText, revealed: string[], level: JlptLevel = 'N5') => {
     fixture.componentRef.setInput('level', level);
@@ -27,14 +27,16 @@ describe('EndScreen', () => {
   };
   const next = () => root.querySelector<HTMLButtonElement>('button.next')!;
   const backToMap = () => root.querySelector<HTMLButtonElement>('button.to-map')!;
+  const shortcut = (label: string) =>
+    [...root.querySelectorAll<HTMLButtonElement>('button.shortcut')].find((b) => b.textContent?.trim() === label)!;
 
   beforeEach(() => {
     fixture = TestBed.createComponent(EndScreen);
     fixture.componentRef.setInput('catalogue', new Map(CATALOGUE.map((k) => [k.character, k])));
     fixture.componentInstance.next.subscribe((r) => (result = r));
-    fixture.componentInstance.backToMap.subscribe((r) => (toMap = r));
+    fixture.componentInstance.leave.subscribe((departure) => (left = departure));
     result = undefined;
-    toMap = undefined;
+    left = undefined;
     root = fixture.nativeElement;
   });
 
@@ -165,12 +167,38 @@ describe('EndScreen', () => {
       choose('車', 'medium');
       expect(backToMap().disabled).toBe(false);
     });
-
-    it('transmet le bilan de la lecture au clic sur « Revenir à la carte »', () => {
+    it('transmet le bilan et la destination « overview » au clic sur « Revenir à la carte »', () => {
       render(TEXT_CAR, ['車']);
       choose('車', 'unknown');
       backToMap().click();
-      expect(toMap?.kanji.find((k) => k.character === '車')).toEqual({ character: '車', rating: 'unknown', revealed: true });
+      expect(left?.to).toBe('overview');
+      expect(left?.result.kanji.find((k) => k.character === '車')).toEqual({ character: '車', rating: 'unknown', revealed: true });
+      expect(result).toBeUndefined();
+    });
+
+    it('range les actions dans l’ordre : « Revenir à la carte », « Kana », « Kanji-dex », « Texte suivant »', () => {
+      render(TEXT_CAR, []);
+      const labels = [...root.querySelectorAll('.actions button')].map((b) => b.textContent?.trim());
+      expect(labels).toEqual(['Revenir à la carte', 'Kana', 'Kanji-dex', 'Texte suivant']);
+    });
+
+    it('garde les raccourcis indisponibles tant qu’un kanji n’a pas de note', () => {
+      render(TEXT_CAR, ['車']);
+      expect(shortcut('Kana').disabled).toBe(true);
+      expect(shortcut('Kanji-dex').disabled).toBe(true);
+      choose('車', 'medium');
+      expect(shortcut('Kana').disabled).toBe(false);
+      expect(shortcut('Kanji-dex').disabled).toBe(false);
+    });
+
+    it('transmet le bilan et le lieu au clic sur un raccourci', () => {
+      render(TEXT_CAR, ['車']);
+      choose('車', 'medium');
+      shortcut('Kana').click();
+      expect(left?.to).toBe('kana');
+      expect(left?.result.kanji.find((k) => k.character === '車')).toEqual({ character: '車', rating: 'medium', revealed: true });
+      shortcut('Kanji-dex').click();
+      expect(left?.to).toBe('kanji-dex');
       expect(result).toBeUndefined();
     });
   });

@@ -15,6 +15,12 @@ export const TODAY = new InjectionToken<() => string>('TODAY', {
   factory: () => () => localDay(new Date()),
 });
 
+/** Le système demande de réduire les animations. Lu une fois ; faux sans `matchMedia`. */
+export const REDUCED_MOTION = new InjectionToken<boolean>('REDUCED_MOTION', {
+  providedIn: 'root',
+  factory: () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches,
+});
+
 /** Une date, en AAAA-MM-JJ dans l'heure locale. */
 export function localDay(date: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0');

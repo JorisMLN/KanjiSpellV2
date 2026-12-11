@@ -1,15 +1,8 @@
-<app-japan-map [mode]="mapMode()">
-  @if (paused()) {
-    <button type="button" class="resume" (click)="resume()">Reprendre la lecture</button>
-  }
-</app-japan-map>
 @if (error(); as message) {
   <p class="status error" role="alert">{{ message }}</p>
 } @else if (library(); as library) {
   @if (welcome(); as welcome) {
     <app-welcome-card [entry]="welcome.entry" [returning]="welcome.returning" (dismiss)="dismissWelcome()" />
-  } @else if (paused()) {
-    <!-- Pause sur la carte : seul le bouton posé à Tokyo est affiché. -->
   } @else if (currentText(); as text) {
     <section class="sheet">
       @if (revealed(); as revealedKanji) {
@@ -19,7 +12,7 @@
           [revealed]="revealedKanji"
           [level]="progress()!.level"
           (next)="nextText($event)"
-          (backToMap)="backToMap($event)"
+          (leave)="leaveTo($event)"
         />
       } @else {
         <app-text-view [text]="text" [catalogue]="library.catalogue" (finish)="finishReading($event)" />

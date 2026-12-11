@@ -1,0 +1,12 @@
+<app-japan-map [view]="mapView()" [labels]="labels()" (open)="goTo($event)" />
+@switch (place()) {
+  @case ('reading') {
+    <app-reading-page (leave)="goTo($event)" />
+  }
+  @case ('kana') {
+    <app-coming-soon place="kana" (leave)="goTo($event)" />
+  }
+  @case ('kanji-dex') {
+    <app-coming-soon place="kanji-dex" (leave)="goTo($event)" />
+  }
+}

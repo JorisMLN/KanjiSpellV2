@@ -1,0 +1,39 @@
+@use '../../../styles/theme';
+
+// La feuille est centrée dans la fenêtre, au-dessus de la carte floutée.
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1.5rem 2rem;
+  box-sizing: border-box;
+}
+
+.sheet {
+  @include theme.sheet;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.soon {
+  margin: 0 0 1.5rem;
+  color: theme.$ink-soft;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.to-map,
+.shortcut {
+  @include theme.button;
+}

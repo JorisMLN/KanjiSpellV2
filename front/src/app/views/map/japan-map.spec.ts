@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { JapanMap, MapMode } from './japan-map';
+import { CAMERA_MOVE_MS, JapanMap } from './japan-map';
+import { Place, View } from './places';
 
 // jsdom ouvre une fenêtre de 1024 × 768.
 describe('JapanMap', () => {
@@ -7,8 +8,8 @@ describe('JapanMap', () => {
   let host: HTMLElement;
   const image = () => host.querySelector('img')!;
 
-  const render = (mode: MapMode) => {
-    fixture.componentRef.setInput('mode', mode);
+  const render = (view: View) => {
+    fixture.componentRef.setInput('view', view);
     fixture.detectChanges();
   };
   const setWindow = (width: number, height: number) => {
@@ -31,17 +32,26 @@ describe('JapanMap', () => {
     expect(image().getAttribute('aria-hidden')).toBe('true');
   });
 
-  it('montre tout le Japon hors lecture : la carte couvre la fenêtre, sans flou', () => {
+  it('montre tout le Japon en vue d’ensemble : la carte couvre la fenêtre, sans flou', () => {
     render('overview');
     // Le navigateur note translate(-128px, 0px) sous sa forme courte.
     expect(image().style.transform).toBe('translate(-128px) scale(0.75)');
-    expect(host.classList.contains('reading')).toBe(false);
+    expect(host.classList.contains('zoomed')).toBe(false);
   });
 
-  it('zoome sur le Kantō et floute la carte pendant la lecture', () => {
-    render('reading');
-    expect(image().style.transform).toBe('translate(-3650.5px, -1956px) scale(4.5)');
-    expect(host.classList.contains('reading')).toBe(true);
+  it.each<[Place, string]>([
+    ['reading', 'translate(-3650.5px, -1956px) scale(4.5)'],
+    ['kana', 'translate(-4330px, -813px) scale(4.5)'],
+    ['kanji-dex', 'translate(-2084.5px, -2379px) scale(4.5)'],
+  ])('zoome sur le lieu %s et floute la carte', (place, transform) => {
+    render(place);
+    expect(image().style.transform).toBe(transform);
+    expect(host.classList.contains('zoomed')).toBe(true);
+  });
+
+  it('expose la durée du mouvement de caméra en propriété CSS', () => {
+    render('overview');
+    expect(host.style.getPropertyValue('--camera-move')).toBe(`${CAMERA_MOVE_MS}ms`);
   });
 
   it('se recadre quand la fenêtre change de taille', () => {
@@ -52,11 +62,34 @@ describe('JapanMap', () => {
     expect(image().style.transform).toBe('translate(0px, -22.5px) scale(1.25)');
   });
 
-  it('pose son contenu à l’emplacement de Tokyo sur la carte', () => {
-    render('overview');
-    // Tokyo est en (922, 528) dans l'image : à l'échelle 0,75, décalée de -128 px.
-    const tokyo = host.querySelector<HTMLElement>('.tokyo')!;
-    expect(tokyo.style.left).toBe('563.5px');
-    expect(tokyo.style.top).toBe('396px');
+  describe('étiquettes', () => {
+    const labels = () => [...host.querySelectorAll<HTMLButtonElement>('button')];
+    const label = (name: string) => labels().find((b) => b.textContent?.trim() === name)!;
+    const showLabels = () => {
+      fixture.componentRef.setInput('labels', true);
+      render('overview');
+    };
+
+    it('pose un bouton par section à l’ancre projetée de son île, en vue d’ensemble', () => {
+      showLabels();
+      expect(labels().map((b) => b.textContent?.trim())).toEqual(['Lecture', 'Kana', 'Kanji-dex']);
+      // Tokyo (922, 528), Hokkaido (1076, 266) et Kyushu (577, 614), à l'échelle 0,75, décalés de -128 px.
+      expect([label('Lecture').style.left, label('Lecture').style.top]).toEqual(['563.5px', '396px']);
+      expect([label('Kana').style.left, label('Kana').style.top]).toEqual(['679px', '199.5px']);
+      expect([label('Kanji-dex').style.left, label('Kanji-dex').style.top]).toEqual(['304.75px', '460.5px']);
+    });
+
+    it('émet le lieu au clic sur une étiquette', () => {
+      showLabels();
+      const opened: Place[] = [];
+      fixture.componentInstance.open.subscribe((place) => opened.push(place));
+      label('Kana').click();
+      expect(opened).toEqual(['kana']);
+    });
+
+    it('n’affiche aucune étiquette par défaut', () => {
+      render('overview');
+      expect(labels()).toEqual([]);
+    });
   });
 });

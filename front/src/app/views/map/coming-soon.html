@@ -1,0 +1,10 @@
+<section class="sheet">
+  <h1 class="title">{{ title() }}</h1>
+  <p class="soon">Bientôt</p>
+  <div class="actions">
+    <button type="button" class="to-map" (click)="leave.emit('overview')">Revenir à la carte</button>
+    @for (shortcut of shortcuts(); track shortcut.place) {
+      <button type="button" class="shortcut" (click)="leave.emit(shortcut.place)">{{ shortcut.label }}</button>
+    }
+  </div>
+</section>

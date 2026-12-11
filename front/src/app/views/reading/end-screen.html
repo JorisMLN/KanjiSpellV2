@@ -45,6 +45,9 @@
   <p>{{ translation() }}</p>
 </section>
 <div class="actions">
-  <button type="button" class="to-map" [disabled]="!complete()" (click)="goToMap()">Revenir à la carte</button>
+  <button type="button" class="to-map" [disabled]="!complete()" (click)="leaveTo('overview')">Revenir à la carte</button>
+  @for (shortcut of shortcuts; track shortcut.place) {
+    <button type="button" class="shortcut" [disabled]="!complete()" (click)="leaveTo(shortcut.place)">{{ shortcut.label }}</button>
+  }
   <button type="button" class="next" [disabled]="!complete()" (click)="goNext()">Texte suivant</button>
 </div>

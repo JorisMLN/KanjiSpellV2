@@ -1,3 +1,5 @@
+@use '../../../styles/theme';
+
 // La carte, fixe derrière toute l'interface. L'image garde sa taille d'origine,
 // et la caméra la place et la met à l'échelle par une transformation.
 :host {
@@ -20,30 +22,34 @@ img {
   max-width: none;
   transform-origin: 0 0;
   transition:
-    transform 900ms ease-in-out,
-    filter 900ms ease-in-out;
+    transform var(--camera-move) ease-in-out,
+    filter var(--camera-move) ease-in-out;
 }
 
-// En lecture, la carte s'efface derrière le texte.
-:host(.reading) img {
+// Dans un lieu, la carte s'efface derrière la feuille.
+:host(.zoomed) img {
   filter: blur(6px);
 }
 
-// Les lieux posés sur la carte passent au-dessus de l'interface, sans bloquer
-// les clics ailleurs.
-.places {
+// Les étiquettes passent au-dessus de l'interface, sans bloquer les clics
+// ailleurs.
+.labels {
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
 }
 
-.tokyo {
+.label {
+  @include theme.button;
   position: absolute;
   transform: translate(-50%, -50%);
   pointer-events: auto;
-  // Le lieu apparaît une fois la caméra arrivée.
-  animation: appear 300ms ease 900ms both;
+  color: theme.$paper;
+  background: theme.$ink;
+  box-shadow: 0 6px 18px rgba(theme.$ink, 0.35);
+  // L'étiquette apparaît une fois la caméra arrivée.
+  animation: appear 300ms ease var(--camera-move) both;
 }
 
 @keyframes appear {
@@ -57,7 +63,7 @@ img {
     transition: none;
   }
 
-  .tokyo {
+  .label {
     animation: none;
   }
 }
