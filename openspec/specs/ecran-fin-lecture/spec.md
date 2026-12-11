@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Après la lecture d'un texte, faire noter chacun de ses kanji sur 3 niveaux, montrer la traduction en récapitulatif, produire le bilan de la lecture et passer au texte suivant.
+Après la lecture d'un texte, faire noter chacun de ses kanji du palier en cours sur 3 niveaux, montrer la traduction en récapitulatif, produire le bilan de la lecture et passer au texte suivant.
 
 ## Requirements
 
@@ -14,14 +14,14 @@ L'écran de fin SHALL présenter chaque kanji du texte une seule fois, même s'i
 - **THEN** 日 apparaît une seule fois, avec sa fiche
 
 ### Requirement: Note à trois niveaux
-Chaque kanji de l'écran de fin SHALL pouvoir recevoir une note parmi « je le connais », « moyen » et « je ne le connais pas ». Un kanji SHALL avoir au plus une note à la fois.
+Chaque kanji du palier en cours présent sur l'écran de fin SHALL pouvoir recevoir une note parmi « je le connais », « moyen » et « je ne le connais pas ». Un kanji SHALL avoir au plus une note à la fois.
 
 #### Scenario: Changement de note
 - **WHEN** la personne note 車 « moyen », puis « je ne le connais pas »
 - **THEN** 車 a pour seule note « je ne le connais pas »
 
 ### Requirement: Kanji non révélés pré-notés
-Un kanji qui n'a pas été révélé pendant la lecture SHALL arriver sur l'écran de fin déjà noté « je le connais ». La personne SHALL pouvoir changer cette note.
+Un kanji du palier en cours qui n'a pas été révélé pendant la lecture SHALL arriver sur l'écran de fin déjà noté « je le connais ». La personne SHALL pouvoir changer cette note.
 
 #### Scenario: Kanji lu sans aide
 - **WHEN** l'écran de fin s'ouvre et que 山 n'a pas été révélé
@@ -32,7 +32,7 @@ Un kanji qui n'a pas été révélé pendant la lecture SHALL arriver sur l'écr
 - **THEN** 山 est noté « moyen »
 
 ### Requirement: Kanji révélés à noter
-Un kanji révélé pendant la lecture SHALL être signalé comme révélé et arriver sans note. Toutes les notes, dont « je le connais » pour une révélation par erreur, SHALL lui être permises.
+Un kanji du palier en cours révélé pendant la lecture SHALL être signalé comme révélé et arriver sans note. Toutes les notes, dont « je le connais » pour une révélation par erreur, SHALL lui être permises.
 
 #### Scenario: Kanji révélé
 - **WHEN** l'écran de fin s'ouvre et que 車 a été révélé
@@ -50,27 +50,42 @@ L'écran de fin SHALL afficher la traduction du texte, en récapitulatif. C'est 
 - **THEN** la traduction de n5-0001 est affichée
 
 ### Requirement: Bilan de lecture
-Une fois chaque kanji noté, l'écran de fin SHALL produire le bilan de la lecture : l'identifiant du texte et, pour chacun de ses kanji, sa note et s'il a été révélé. Pendant cette phase, le bilan n'est pas enregistré et la progression ne change pas.
+Une fois chaque kanji du palier en cours noté, l'écran de fin SHALL produire le bilan de la lecture : l'identifiant du texte et, pour chaque kanji du palier en cours, sa note et s'il a été révélé. Le bilan SHALL être enregistré dans la progression quand la personne passe au texte suivant.
 
 #### Scenario: Bilan complet
 - **WHEN** 車 a été révélé et noté « moyen », et que 山 n'a pas été révélé et est resté « je le connais »
 - **THEN** le bilan donne 車 noté « moyen » et révélé, et 山 noté « je le connais » et non révélé
 
 #### Scenario: Progression inchangée
-- **WHEN** le bilan est produit
-- **THEN** la progression de la personne est la même qu'avant la lecture
+- **WHEN** le bilan est produit, et que la personne n'a pas encore cliqué sur « Texte suivant »
+- **THEN** la progression de la personne est encore la même qu'avant la lecture
+
+#### Scenario: Bilan enregistré
+- **WHEN** la personne clique sur « Texte suivant » après avoir noté 車 « moyen »
+- **THEN** la progression donne 車 « à revoir », avec « moyen » comme dernière note
+
+#### Scenario: Kanji d'un palier passé hors du bilan
+- **WHEN** une personne N4 termine un texte qui contient le kanji N5 人
+- **THEN** le bilan ne contient pas 人
 
 ### Requirement: Texte suivant
-Un bouton « Texte suivant » SHALL rester indisponible tant qu'un kanji n'a pas de note. Il SHALL ouvrir le texte suivant de la bibliothèque, dans l'ordre, et le premier après le dernier. Ce passage est provisoire, en attendant la carte.
+Un bouton « Texte suivant » SHALL rester indisponible tant qu'un kanji du palier en cours n'a pas de note. Il SHALL ouvrir le texte suivant du paquet et, après le dernier texte du paquet, le premier texte d'un nouveau paquet. Ce passage reste provisoire, en attendant la carte.
 
 #### Scenario: Kanji révélé pas encore noté
 - **WHEN** 車 a été révélé et n'a pas encore de note
 - **THEN** le bouton « Texte suivant » est indisponible
 
 #### Scenario: Passage au texte suivant
-- **WHEN** tous les kanji ont une note et que la personne clique sur « Texte suivant »
-- **THEN** le texte suivant de la bibliothèque s'affiche, sans aucun mot révélé
+- **WHEN** tous les kanji du palier en cours ont une note et que la personne clique sur « Texte suivant » à la fin du 1ᵉʳ texte du paquet
+- **THEN** le 2ᵉ texte du paquet s'affiche, sans aucun mot révélé
 
 #### Scenario: Après le dernier texte
-- **WHEN** la personne clique sur « Texte suivant » à la fin du dernier texte de la bibliothèque
-- **THEN** le premier texte de la bibliothèque s'affiche
+- **WHEN** la personne clique sur « Texte suivant » à la fin du dernier texte du paquet
+- **THEN** le premier texte d'un nouveau paquet s'affiche, sans bilan de session
+
+### Requirement: Kanji des paliers passés
+Un kanji d'un niveau inférieur à celui de la personne SHALL apparaître sur l'écran de fin en plus petit que les kanji du palier en cours, avec sa fiche et la mention « acquis » suivie de son niveau. Il SHALL n'avoir aucune note.
+
+#### Scenario: Kanji N5 dans un texte N4
+- **WHEN** l'écran de fin s'ouvre pour une personne N4, après un texte qui contient le kanji N5 人
+- **THEN** 人 apparaît en plus petit, avec sa fiche et la mention « acquis N5 », sans note à choisir

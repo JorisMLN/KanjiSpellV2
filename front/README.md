@@ -56,7 +56,7 @@ C'est la phase 2 de la roadmap : la boucle d'apprentissage, simulée dans le nav
 - **Le style est provisoire** : couleurs, polices et taille du texte sont regroupées dans [`src/styles/_theme.scss`](src/styles/_theme.scss).
 - **La police du japonais** est Noto Serif JP, installée par le paquet `@fontsource-variable/noto-serif-jp` et servie avec le front : pas besoin de police japonaise sur la machine. Elle est chargée dans [`src/styles.scss`](src/styles.scss), et le navigateur ne télécharge que les morceaux dont le texte a besoin.
 
-La logique d'apprentissage (bilan, paliers, tirage des paquets, kanji du jour) est dans [`src/app/core/learning/`](src/app/core/learning/), en fonctions pures, prête à partir côté backend. Celle d'une lecture (kanji révélés, notes, bilan) est dans [`src/app/views/reading/reading-session.ts`](src/app/views/reading/reading-session.ts). Les specs sont dans [`../openspec/specs/`](../openspec/specs/), et celles de cette phase dans le change OpenSpec `boucle-apprentissage`.
+La logique d'apprentissage (bilan, paliers, tirage des paquets, kanji du jour) est dans [`src/app/core/learning/`](src/app/core/learning/), en fonctions pures, prête à partir côté backend. Celle d'une lecture (kanji révélés, notes, bilan) est dans [`src/app/views/reading/reading-session.ts`](src/app/views/reading/reading-session.ts). Les specs sont dans [`../openspec/specs/`](../openspec/specs/), et les changes archivés de chaque phase dans [`../openspec/changes/archive/`](../openspec/changes/archive/).
 
 ## Données mockées
 
