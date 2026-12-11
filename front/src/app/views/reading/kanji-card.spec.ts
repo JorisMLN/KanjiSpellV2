@@ -30,4 +30,18 @@ describe('KanjiCard', () => {
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('.kunyomi')).toBeNull();
   });
+
+  it('se resserre en variante compacte, pour les tuiles du récapitulatif', () => {
+    const fixture = TestBed.createComponent(KanjiCard);
+    fixture.componentRef.setInput('entry', CATALOGUE[0]);
+    fixture.componentRef.setInput('compact', true);
+    fixture.detectChanges();
+    const card = fixture.nativeElement as HTMLElement;
+    expect(card.classList.contains('compact')).toBe(true);
+    expect(card.querySelector('.card-kanji')?.textContent).toBe(CATALOGUE[0].character);
+  });
+
+  it('garde sa forme habituelle par défaut', () => {
+    expect(render('食').classList.contains('compact')).toBe(false);
+  });
 });

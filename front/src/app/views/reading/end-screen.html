@@ -4,28 +4,26 @@
     @let entry = catalogue().get(character);
     <li class="kanji-row" [class.revealed]="revealed().has(character)">
       @if (entry) {
-        <app-kanji-card [entry]="entry" />
+        <app-kanji-card [entry]="entry" [compact]="true" />
       }
-      <div class="rating-area">
-        @if (revealed().has(character)) {
-          <span class="revealed-badge">Révélé pendant la lecture</span>
+      @if (revealed().has(character)) {
+        <span class="revealed-badge">Révélé</span>
+      }
+      <fieldset class="rating">
+        <legend class="visually-hidden">Note de {{ character }}</legend>
+        @for (option of options; track option.value) {
+          <label>
+            <input
+              type="radio"
+              [name]="'rating-' + character"
+              [value]="option.value"
+              [checked]="ratings()[character] === option.value"
+              (change)="rate(character, option.value)"
+            />
+            {{ option.label }}
+          </label>
         }
-        <fieldset class="rating">
-          <legend class="visually-hidden">Note de {{ character }}</legend>
-          @for (option of options; track option.value) {
-            <label>
-              <input
-                type="radio"
-                [name]="'rating-' + character"
-                [value]="option.value"
-                [checked]="ratings()[character] === option.value"
-                (change)="rate(character, option.value)"
-              />
-              {{ option.label }}
-            </label>
-          }
-        </fieldset>
-      </div>
+      </fieldset>
     </li>
   }
 </ul>
@@ -35,7 +33,7 @@
       @let entry = catalogue().get(character);
       @if (entry) {
         <li class="past-row">
-          <app-kanji-card [entry]="entry" />
+          <app-kanji-card [entry]="entry" [compact]="true" />
           <span class="acquired-badge">acquis {{ entry.jlpt }}</span>
         </li>
       }
@@ -46,4 +44,7 @@
   <h2>Traduction</h2>
   <p>{{ translation() }}</p>
 </section>
-<button type="button" class="next" [disabled]="!complete()" (click)="goNext()">Texte suivant</button>
+<div class="actions">
+  <button type="button" class="to-map" [disabled]="!complete()" (click)="goToMap()">Revenir à la carte</button>
+  <button type="button" class="next" [disabled]="!complete()" (click)="goNext()">Texte suivant</button>
+</div>

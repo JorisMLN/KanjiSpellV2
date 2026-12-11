@@ -235,6 +235,74 @@ describe('ReadingPage', () => {
     });
   });
 
+  describe('carte et conteneur', () => {
+    const map = () => root.querySelector('app-japan-map')!;
+
+    it('montre tout le Japon pendant le chargement', () => {
+      setUp({ texts: () => new Promise(() => undefined) });
+      fixture.detectChanges();
+      expect(map().classList.contains('reading')).toBe(false);
+    });
+
+    it('montre tout le Japon pendant la carte d’accueil', async () => {
+      await load();
+      expect(map().classList.contains('reading')).toBe(false);
+    });
+
+    it('zoome sur le Kantō et floute la carte pendant la lecture, puis sur l’écran de fin', async () => {
+      await load();
+      click('app-welcome-card');
+      expect(map().classList.contains('reading')).toBe(true);
+      click('button.finish');
+      expect(map().classList.contains('reading')).toBe(true);
+    });
+
+    it('pose le texte, puis l’écran de fin, dans un conteneur', async () => {
+      await load();
+      click('app-welcome-card');
+      expect(root.querySelector('.sheet app-text-view')).not.toBeNull();
+      click('button.finish');
+      expect(root.querySelector('.sheet app-end-screen')).not.toBeNull();
+    });
+
+    it('n’affiche pas de bouton de reprise pendant la lecture', async () => {
+      await load();
+      click('app-welcome-card');
+      expect(root.querySelector('button.resume')).toBeNull();
+    });
+
+    it('« Revenir à la carte » enregistre le bilan, dézoome et pose un bouton de reprise à Tokyo', async () => {
+      await load();
+      click('app-welcome-card');
+      click('button.finish');
+      click('button.to-map');
+      expect(progressSave).toHaveBeenCalledTimes(1);
+      expect(map().classList.contains('reading')).toBe(false);
+      expect(root.querySelector('app-text-view, app-end-screen, .sheet')).toBeNull();
+      expect(root.querySelector('app-japan-map .tokyo button.resume')?.textContent?.trim()).toBe('Reprendre la lecture');
+    });
+
+    it('le bouton de Tokyo reprend la lecture au texte suivant, en zoomant', async () => {
+      await load();
+      click('app-welcome-card');
+      click('button.finish');
+      click('button.to-map');
+      click('button.resume');
+      expect(map().classList.contains('reading')).toBe(true);
+      expect(root.querySelector('button.resume')).toBeNull();
+      expect(shownText()).toBe('毎日、水をのみます。今日は食べます。');
+    });
+
+    it('revient à tout le Japon quand le palier n’a plus de texte', async () => {
+      await load();
+      click('app-welcome-card');
+      readAndGoNext();
+      readAndGoNext();
+      readAndGoNext();
+      expect(map().classList.contains('reading')).toBe(false);
+    });
+  });
+
   it('passe le niveau de la personne à l’écran de fin : les kanji N5 d’un texte N4 sont « acquis N5 »', async () => {
     await load({ texts: () => Promise.resolve([TEXT_MEET]), progress: () => Promise.resolve(progressOf({}, 'N4')) });
     click('app-welcome-card');

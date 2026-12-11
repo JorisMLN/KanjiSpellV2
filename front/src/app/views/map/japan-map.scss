@@ -1,0 +1,63 @@
+// La carte, fixe derrière toute l'interface. L'image garde sa taille d'origine,
+// et la caméra la place et la met à l'échelle par une transformation.
+:host {
+  display: contents;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1536px;
+  height: 1024px;
+  max-width: none;
+  transform-origin: 0 0;
+  transition:
+    transform 900ms ease-in-out,
+    filter 900ms ease-in-out;
+}
+
+// En lecture, la carte s'efface derrière le texte.
+:host(.reading) img {
+  filter: blur(6px);
+}
+
+// Les lieux posés sur la carte passent au-dessus de l'interface, sans bloquer
+// les clics ailleurs.
+.places {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tokyo {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  // Le lieu apparaît une fois la caméra arrivée.
+  animation: appear 300ms ease 900ms both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img {
+    transition: none;
+  }
+
+  .tokyo {
+    animation: none;
+  }
+}

@@ -1,0 +1,8 @@
+<div class="backdrop">
+  <img [src]="src" alt="" aria-hidden="true" [style.transform]="transform()" />
+</div>
+<div class="places">
+  <div class="tokyo" [style.left.px]="tokyo().x" [style.top.px]="tokyo().y">
+    <ng-content />
+  </div>
+</div>

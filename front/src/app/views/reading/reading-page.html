@@ -1,20 +1,30 @@
+<app-japan-map [mode]="mapMode()">
+  @if (paused()) {
+    <button type="button" class="resume" (click)="resume()">Reprendre la lecture</button>
+  }
+</app-japan-map>
 @if (error(); as message) {
   <p class="status error" role="alert">{{ message }}</p>
 } @else if (library(); as library) {
   @if (welcome(); as welcome) {
     <app-welcome-card [entry]="welcome.entry" [returning]="welcome.returning" (dismiss)="dismissWelcome()" />
+  } @else if (paused()) {
+    <!-- Pause sur la carte : seul le bouton posé à Tokyo est affiché. -->
   } @else if (currentText(); as text) {
-    @if (revealed(); as revealedKanji) {
-      <app-end-screen
-        [text]="text"
-        [catalogue]="library.catalogue"
-        [revealed]="revealedKanji"
-        [level]="progress()!.level"
-        (next)="nextText($event)"
-      />
-    } @else {
-      <app-text-view [text]="text" [catalogue]="library.catalogue" (finish)="finishReading($event)" />
-    }
+    <section class="sheet">
+      @if (revealed(); as revealedKanji) {
+        <app-end-screen
+          [text]="text"
+          [catalogue]="library.catalogue"
+          [revealed]="revealedKanji"
+          [level]="progress()!.level"
+          (next)="nextText($event)"
+          (backToMap)="backToMap($event)"
+        />
+      } @else {
+        <app-text-view [text]="text" [catalogue]="library.catalogue" (finish)="finishReading($event)" />
+      }
+    </section>
   } @else {
     <p class="status">La bibliothèque n'a pas encore de texte pour ton niveau.</p>
   }

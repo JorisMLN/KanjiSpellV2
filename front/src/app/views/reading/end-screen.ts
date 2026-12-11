@@ -13,9 +13,10 @@ const RATING_OPTIONS: readonly { value: KanjiRating; label: string }[] = [
 ];
 
 /**
- * L'écran de fin : chaque kanji du palier en cours avec sa fiche et sa note,
- * les kanji des paliers passés en plus petit et sans note, la traduction en
- * récapitulatif, et « Texte suivant », qui transmet le bilan.
+ * L'écran de fin, qui tient dans la fenêtre : chaque kanji du palier en cours
+ * dans une tuile, avec sa fiche et sa note ; les kanji des paliers passés en
+ * plus petit et sans note ; la traduction en récapitulatif ; puis les actions,
+ * « Revenir à la carte » et « Texte suivant », qui transmettent le bilan.
  * Spec : `ecran-fin-lecture`.
  */
 @Component({
@@ -34,6 +35,8 @@ export class EndScreen {
   readonly level = input.required<JlptLevel>();
   /** « Texte suivant » : le bilan de la lecture. */
   readonly next = output<ReadingResult>();
+  /** « Revenir à la carte » : le bilan de la lecture, avant la pause sur la carte. */
+  readonly backToMap = output<ReadingResult>();
 
   protected readonly options = RATING_OPTIONS;
   /** Les kanji des paliers passés : acquis définitivement, ils ne sont pas notés. */
@@ -58,9 +61,18 @@ export class EndScreen {
   }
 
   protected goNext(): void {
+    this.emitResult(this.next);
+  }
+
+  protected goToMap(): void {
+    this.emitResult(this.backToMap);
+  }
+
+  /** Les deux actions transmettent le bilan, une fois chaque kanji noté. */
+  private emitResult(action: { emit(result: ReadingResult): void }): void {
     const result = readingResult(this.text(), this.ratings(), this.revealed());
     if (result) {
-      this.next.emit(result);
+      action.emit(result);
     }
   }
 }

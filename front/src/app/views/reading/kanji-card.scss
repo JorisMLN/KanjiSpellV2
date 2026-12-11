@@ -51,3 +51,41 @@ dd[lang='ja'] {
   color: theme.$ink-soft;
   opacity: 0.65;
 }
+
+// Variante compacte, sans cadre : la tuile qui la contient fait le cadre. Les
+// tailles sont en em, pour suivre la taille de texte de la tuile.
+:host(.compact) {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  font-size: 0.85em;
+
+  .card-kanji {
+    font-size: 2.4em;
+    line-height: 1;
+  }
+
+  .card-details {
+    gap: 0.05em;
+    margin: 0;
+  }
+
+  // Les libellés restent lus par les lecteurs d'écran, sans prendre de place.
+  dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .meanings dd {
+    color: theme.$ink-soft;
+  }
+}

@@ -1,88 +1,69 @@
 @use '../../../styles/theme';
 
+// L'écran de fin tient dans la fenêtre, sans défiler : les kanji en grille de
+// tuiles, puis la traduction et les actions. Style provisoire.
 :host {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 2rem;
-  width: min(44rem, 100%);
+  gap: 0.9rem;
+  // Une largeur fixe, pour que la grille sache combien de colonnes elle peut
+  // prendre : la fenêtre moins les marges de la page (2 × 2rem) et du papier
+  // (2 × 2,5rem), jusqu'à 72rem.
+  width: min(72rem, calc(100vw - 9rem));
 }
 
 .title {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 500;
+  text-align: center;
 }
 
 .kanji-list {
   display: grid;
-  gap: 1rem;
-  width: 100%;
+  // Autant de colonnes que la largeur le permet : moins de rangées, moins de hauteur.
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 0.7rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .kanji-row {
+  position: relative;
   display: flex;
-  gap: 1.5rem;
-  align-items: center;
-}
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.55rem 0.8rem;
+  background: theme.$paper-raised;
+  border: 1px solid rgba(theme.$ink, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(theme.$ink, 0.08);
 
-// La fiche garde la même largeur d'une rangée à l'autre.
-app-kanji-card {
-  flex: 0 0 15rem;
-}
-
-.rating-area {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.revealed-badge {
-  justify-self: start;
-  font-size: 0.8rem;
-  color: theme.$accent;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  padding: 0.1rem 0.6rem;
-}
-
-// Les kanji des paliers passés : en plus petit, sans note.
-.past-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.past-row {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  color: theme.$ink-soft;
-
-  app-kanji-card {
-    flex: 0 0 auto;
-    zoom: 0.7;
+  &.revealed {
+    border-color: rgba(theme.$accent, 0.6);
   }
 }
 
-.acquired-badge {
-  font-size: 0.8rem;
-  color: theme.$ink-soft;
+.revealed-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  padding: 0.05rem 0.5rem;
+  font-size: 0.7rem;
+  color: theme.$accent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
 }
 
 .rating {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  flex-direction: column;
+  gap: 0.1rem;
   margin: 0;
   padding: 0;
   border: 0;
+  font-size: 0.85rem;
 
   label {
     display: flex;
@@ -92,6 +73,7 @@ app-kanji-card {
   }
 
   input {
+    margin: 0;
     accent-color: theme.$ink;
   }
 }
@@ -105,25 +87,59 @@ app-kanji-card {
   white-space: nowrap;
 }
 
+// Les kanji des paliers passés : en plus petit, sans note.
+.past-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.past-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 0.8rem;
+  color: theme.$ink-soft;
+}
+
+.acquired-badge {
+  color: theme.$ink-soft;
+}
+
 .translation {
-  width: 100%;
   border-top: 1px solid rgba(theme.$ink, 0.15);
-  padding-top: 1rem;
+  padding-top: 0.75rem;
 
   h2 {
-    margin: 0 0 0.5rem;
-    font-size: 0.9rem;
+    margin: 0 0 0.3rem;
+    font-size: 0.8rem;
     font-weight: 500;
     color: theme.$ink-soft;
   }
 
   p {
     margin: 0;
-    font-size: 1.2rem;
-    line-height: 1.6;
+    font-size: 1.05rem;
+    line-height: 1.5;
   }
 }
 
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.to-map,
 .next {
   @include theme.button;
+}
+
+// L'action principale est pleine.
+.next {
+  color: theme.$paper;
+  background: theme.$ink;
 }

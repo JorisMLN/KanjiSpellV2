@@ -7,6 +7,7 @@ describe('EndScreen', () => {
   let fixture: ComponentFixture<EndScreen>;
   let root: HTMLElement;
   let result: ReadingResult | undefined;
+  let toMap: ReadingResult | undefined;
 
   const render = (text: ReadingText, revealed: string[], level: JlptLevel = 'N5') => {
     fixture.componentRef.setInput('level', level);
@@ -25,12 +26,15 @@ describe('EndScreen', () => {
     fixture.detectChanges();
   };
   const next = () => root.querySelector<HTMLButtonElement>('button.next')!;
+  const backToMap = () => root.querySelector<HTMLButtonElement>('button.to-map')!;
 
   beforeEach(() => {
     fixture = TestBed.createComponent(EndScreen);
     fixture.componentRef.setInput('catalogue', new Map(CATALOGUE.map((k) => [k.character, k])));
     fixture.componentInstance.next.subscribe((r) => (result = r));
+    fixture.componentInstance.backToMap.subscribe((r) => (toMap = r));
     result = undefined;
+    toMap = undefined;
     root = fixture.nativeElement;
   });
 
@@ -137,6 +141,37 @@ describe('EndScreen', () => {
     it('n’affiche pas la liste quand le texte n’a aucun kanji d’un palier passé', () => {
       render(TEXT_CAR, []);
       expect(root.querySelector('.past-list')).toBeNull();
+    });
+  });
+
+  describe('récapitulatif en tuiles et actions', () => {
+    it('présente chaque kanji noté dans une tuile, avec sa fiche compacte', () => {
+      render(TEXT_CAR, []);
+      expect(rows().every((r) => r.querySelector('app-kanji-card.compact') !== null)).toBe(true);
+    });
+
+    it('place les actions sous le récapitulatif, après la traduction', () => {
+      render(TEXT_CAR, []);
+      const translation = root.querySelector('.translation')!;
+      const actions = root.querySelector('.actions')!;
+      expect(translation.compareDocumentPosition(actions) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(actions.contains(next())).toBe(true);
+      expect(actions.contains(backToMap())).toBe(true);
+    });
+
+    it('garde « Revenir à la carte » indisponible tant qu’un kanji n’a pas de note', () => {
+      render(TEXT_CAR, ['車']);
+      expect(backToMap().disabled).toBe(true);
+      choose('車', 'medium');
+      expect(backToMap().disabled).toBe(false);
+    });
+
+    it('transmet le bilan de la lecture au clic sur « Revenir à la carte »', () => {
+      render(TEXT_CAR, ['車']);
+      choose('車', 'unknown');
+      backToMap().click();
+      expect(toMap?.kanji.find((k) => k.character === '車')).toEqual({ character: '車', rating: 'unknown', revealed: true });
+      expect(result).toBeUndefined();
     });
   });
 });

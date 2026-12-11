@@ -8,6 +8,7 @@ import { KanjiEntry, Progress, ReadingResult, ReadingText } from '../../core/mod
 import { ProgressService } from '../../core/progress.service';
 import { TextLibraryService } from '../../core/text-library.service';
 import { RANDOM, TODAY } from '../../core/tokens';
+import { JapanMap, MapMode } from '../map/japan-map';
 import { EndScreen } from './end-screen';
 import { TextView } from './text-view';
 import { WelcomeCard } from './welcome-card';
@@ -32,7 +33,7 @@ interface Welcome {
  */
 @Component({
   selector: 'app-reading-page',
-  imports: [EndScreen, TextView, WelcomeCard],
+  imports: [EndScreen, JapanMap, TextView, WelcomeCard],
   templateUrl: './reading-page.html',
   styleUrl: './reading-page.scss',
 })
@@ -54,8 +55,14 @@ export class ReadingPage {
   protected readonly position = signal(0);
   /** `null` pendant la lecture ; les kanji révélés une fois la lecture terminée. */
   protected readonly revealed = signal<ReadonlySet<string> | null>(null);
+  /** Pause sur la carte, après « Revenir à la carte » : un bouton à Tokyo reprend la lecture. */
+  protected readonly paused = signal(false);
   /** Le texte affiché, ou `null` quand le palier n'a aucun texte. */
   protected readonly currentText = computed(() => this.pack()[this.position()] ?? null);
+  /** En lecture, texte ou écran de fin : la carte zoome sur le Kantō et se floute. */
+  protected readonly mapMode = computed<MapMode>(() =>
+    !this.error() && this.library() && !this.welcome() && !this.paused() && this.currentText() ? 'reading' : 'overview',
+  );
 
   constructor() {
     void this.load();
@@ -69,8 +76,24 @@ export class ReadingPage {
     this.revealed.set(revealed);
   }
 
-  /** Enregistre le bilan, puis passe au texte suivant du paquet, ou à un nouveau paquet. */
+  /** Enregistre le bilan, puis passe au texte suivant. */
   protected nextText(result: ReadingResult): void {
+    this.record(result);
+  }
+
+  /** Enregistre le bilan, puis fait une pause sur la carte, dézoomée. */
+  protected backToMap(result: ReadingResult): void {
+    this.record(result);
+    this.paused.set(true);
+  }
+
+  /** Le bouton de Tokyo : la lecture reprend au texte suivant. */
+  protected resume(): void {
+    this.paused.set(false);
+  }
+
+  /** Enregistre le bilan, puis avance dans le paquet, ou tire un nouveau paquet après le dernier texte. */
+  private record(result: ReadingResult): void {
     const library = this.library();
     const progress = this.progress();
     if (!library || !progress) {
