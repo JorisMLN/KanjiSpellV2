@@ -47,11 +47,12 @@ export function revealSegment(state: ReadingState, position: SegmentPosition, se
 }
 
 /**
- * Notes de départ de l'écran de fin : « je le connais » pour un kanji non
- * révélé, aucune note pour un kanji révélé.
+ * Notes de départ de l'écran de fin, pour les kanji à noter (ceux du palier en
+ * cours) : « je le connais » pour un kanji non révélé, aucune note pour un
+ * kanji révélé.
  */
-export function initialRatings(text: ReadingText, revealedKanji: ReadonlySet<string>): Ratings {
-  return Object.fromEntries(text.kanji.map((character) => [character, revealedKanji.has(character) ? null : 'known']));
+export function initialRatings(ratedKanji: readonly string[], revealedKanji: ReadonlySet<string>): Ratings {
+  return Object.fromEntries(ratedKanji.map((character) => [character, revealedKanji.has(character) ? null : 'known']));
 }
 
 /** Donne une note à un kanji, à la place de la précédente. */
@@ -64,8 +65,9 @@ export function allRated(ratings: Ratings): boolean {
 }
 
 /**
- * Le bilan de la lecture, dans l'ordre des kanji du texte, ou `null` tant
- * qu'un kanji n'a pas de note.
+ * Le bilan de la lecture : les kanji notés, dans l'ordre des kanji du texte, ou
+ * `null` tant qu'un kanji n'a pas de note. Les kanji sans note à donner (ceux
+ * des paliers passés) n'y figurent pas.
  */
 export function readingResult(
   text: ReadingText,
@@ -77,10 +79,12 @@ export function readingResult(
   }
   return {
     textId: text.id,
-    kanji: text.kanji.map((character) => ({
-      character,
-      rating: ratings[character] as KanjiRating,
-      revealed: revealedKanji.has(character),
-    })),
+    kanji: text.kanji
+      .filter((character) => character in ratings)
+      .map((character) => ({
+        character,
+        rating: ratings[character] as KanjiRating,
+        revealed: revealedKanji.has(character),
+      })),
   };
 }

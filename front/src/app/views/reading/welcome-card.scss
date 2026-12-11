@@ -1,0 +1,59 @@
+@use '../../../styles/theme';
+
+// Style provisoire, en attendant la direction artistique.
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 2.5rem;
+  background: theme.$paper-raised;
+  border: 1px solid rgba(theme.$ink, 0.15);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(theme.$ink, 0.12);
+  cursor: pointer;
+  font-family: theme.$font-ui;
+  transition: transform 150ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid theme.$accent;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.greeting {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.intro {
+  margin: 0;
+  font-size: 0.9rem;
+  color: theme.$ink-soft;
+}
+
+// La fiche s'efface derrière la carte : pas de deuxième cadre.
+app-kanji-card {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: theme.$ink-soft;
+}

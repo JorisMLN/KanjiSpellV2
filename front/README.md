@@ -38,16 +38,25 @@ Le résultat est écrit dans `dist/front/`.
 
 ## Essayer la lecture
 
-C'est la phase 1 de la roadmap : la page d'accueil affiche un texte à lire. Lancer `npm start`, puis ouvrir `http://localhost:4200/`.
+C'est la phase 2 de la roadmap : la boucle d'apprentissage, simulée dans le navigateur. Lancer `npm start`, puis ouvrir `http://localhost:4200/`.
 
+- **Le kanji du jour** : une carte d'accueil, « Bienvenue » à la première visite puis « Re-bienvenue », présente un kanji nouveau du palier avec sa fiche. Il reste le même toute la journée. Un clic sur la carte la fait partir, et la lecture commence. Il n'y a rien à répondre.
 - **Révéler un mot** : laisser la souris sur un mot à kanji. Il vibre, et au bout d'une seconde sa lecture s'affiche au-dessus, avec la fiche de chacun de ses kanji. Si la souris part avant, rien n'est révélé. Un mot de plusieurs kanji (`今日`) se révèle d'un bloc.
-- **Terminer la lecture** : le bouton sous le texte ouvre l'écran de fin. Chaque kanji y est noté sur 3 niveaux : ceux qui n'ont pas été révélés sont déjà notés « je le connais », et ceux qui l'ont été sont à noter. La traduction n'apparaît que là.
-- **Texte suivant** : une fois tous les kanji notés, ce bouton passe au texte suivant des mocks, puis revient au premier après le dernier. C'est provisoire, en attendant la carte. Les notes ne sont pas encore enregistrées : elles le seront en phase 2.
+- **Terminer la lecture** : le bouton sous le texte ouvre l'écran de fin. Chaque kanji du palier y est noté sur 3 niveaux : ceux qui n'ont pas été révélés sont déjà notés « je le connais », et ceux qui l'ont été sont à noter. Les kanji d'un palier passé apparaissent en plus petit, avec la mention « acquis N5 », sans note. La traduction n'apparaît que là.
+- **Texte suivant** enregistre le bilan : un kanji noté « je le connais » devient acquis, un kanji noté « moyen » ou « je ne le connais pas » devient à revoir. Puis le texte suivant du paquet s'affiche.
+- **Les paquets** : les textes arrivent par paquets de 3, tirés au hasard parmi les textes du palier. Un texte convient s'il contient un kanji à revoir et un kanji nouveau, et un kanji « je ne le connais pas » revient plus vite qu'un kanji « moyen ». Après le 3ᵉ texte, un nouveau paquet commence aussitôt.
+- **La progression est gardée dans le navigateur**, sous la clé `kanjispell.progress` du stockage local, et le kanji du jour sous `kanjispell.daily`. À la première visite, la progression part de [`public/mock/progress.json`](public/mock/progress.json). Recharger la page tire un nouveau paquet, mais garde la progression.
+- **Repartir de zéro** : dans les outils de développement du navigateur (onglet Application, puis Local Storage), effacer les clés `kanjispell.progress` et `kanjispell.daily`, ou lancer dans la console :
+
+  ```js
+  localStorage.removeItem('kanjispell.progress'); localStorage.removeItem('kanjispell.daily');
+  ```
+- **Le passage de niveau** n'est vérifié que par les tests unitaires : avec le hasard, il serait trop long à provoquer à la main. Si tous les kanji N5 des mocks deviennent acquis, la personne passe au N4, et la page annonce qu'il n'y a pas encore de texte pour ce niveau.
 - **Souris seulement** : sur écran tactile, rien ne se révèle. Le tactile et le mobile sont traités à part. Le geste est géré à un seul endroit, [`src/app/views/reading/reveal-hold.ts`](src/app/views/reading/reveal-hold.ts).
 - **Le style est provisoire** : couleurs, polices et taille du texte sont regroupées dans [`src/styles/_theme.scss`](src/styles/_theme.scss).
 - **La police du japonais** est Noto Serif JP, installée par le paquet `@fontsource-variable/noto-serif-jp` et servie avec le front : pas besoin de police japonaise sur la machine. Elle est chargée dans [`src/styles.scss`](src/styles.scss), et le navigateur ne télécharge que les morceaux dont le texte a besoin.
 
-La logique de la lecture (kanji révélés, notes, bilan) est dans [`src/app/views/reading/reading-session.ts`](src/app/views/reading/reading-session.ts), en fonctions pures. Les specs sont `lecture-texte` et `ecran-fin-lecture`, dans le change OpenSpec `lire-un-texte`.
+La logique d'apprentissage (bilan, paliers, tirage des paquets, kanji du jour) est dans [`src/app/core/learning/`](src/app/core/learning/), en fonctions pures, prête à partir côté backend. Celle d'une lecture (kanji révélés, notes, bilan) est dans [`src/app/views/reading/reading-session.ts`](src/app/views/reading/reading-session.ts). Les specs sont dans [`../openspec/specs/`](../openspec/specs/), et celles de cette phase dans le change OpenSpec `boucle-apprentissage`.
 
 ## Données mockées
 
@@ -57,13 +66,15 @@ Tant qu'il n'y a pas de backend, le front lit trois fichiers JSON servis en stat
 |---|---|---|
 | [`public/mock/kanji.json`](public/mock/kanji.json) | `GET /kanji` | catalogue des kanji |
 | [`public/mock/texts.json`](public/mock/texts.json) | `GET /texts` | bibliothèque de textes |
-| [`public/mock/progress.json`](public/mock/progress.json) | `GET /me/progress` | progression de la personne |
+| [`public/mock/progress.json`](public/mock/progress.json) | `GET /me/progress` | progression de départ de la personne |
 
 - **Où changer la source** : l'URL de base et les chemins sont définis dans [`src/app/core/data-source.ts`](src/app/core/data-source.ts), et nulle part ailleurs.
-- **Le format** : les types sont dans [`src/app/core/models/`](src/app/core/models/). Le format et ses choix sont expliqués dans le `design.md` du change OpenSpec `socle-front-donnees-mockees`, et les règles dans les specs `catalogue-kanji`, `bibliotheque-textes` et `progression-apprenant`.
+- **Le format** : les types sont dans [`src/app/core/models/`](src/app/core/models/). Les règles sont dans les specs `catalogue-kanji`, `bibliotheque-textes` et `progression-apprenant`, rangées dans [`../openspec/specs/`](../openspec/specs/).
+- **La progression** : elle ne contient que les kanji du palier en cours, c'est-à-dire du niveau de la personne. Chacun est `acquired` (acquis) ou `toReview` (à revoir), et un kanji à revoir garde sa dernière note, `medium` ou `unknown`. Un kanji du palier absent de la progression est nouveau. Les kanji des niveaux inférieurs sont acquis définitivement et n'y figurent pas.
+- **Le niveau d'un texte** est celui de son kanji le plus difficile : un texte N5 n'a que des kanji N5, un texte N4 a des kanji N4 et parfois N5.
 - **Le découpage des textes** : un texte a 3 lignes au plus, découpées en segments. Un segment à kanji ne contient que les kanji du mot, avec leur lecture en contexte : `今日` lu `きょう`, ou `行` lu `い`. Les okurigana (`きます`) vont dans le segment en kana qui suit.
 - **La vérification** : [`src/app/core/mock-data.spec.ts`](src/app/core/mock-data.spec.ts) contrôle la cohérence des trois fichiers à chaque `npm test`. Après une modification des mocks, lancer les tests.
 
-Les mocks contiennent 30 kanji N5 et 5 textes N5, sur les thèmes transport, quotidien, école, météo et courses.
+Les mocks contiennent 30 kanji N5 et 15 textes N5, de 2 à 9 kanji chacun. Chaque kanji apparaît dans au moins 2 textes, pour que le tirage des paquets ait le choix. La progression de départ est au N5, avec 日 et 車 à revoir, et 人 et 今 acquis.
 
 > ⚠️ Les textes d'exemple ont été écrits pour le développement. Ils n'ont **pas** été relus par des Japonais et ne font pas partie de la bibliothèque réelle.

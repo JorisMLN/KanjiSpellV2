@@ -1,23 +1,28 @@
 import { JlptLevel } from './common';
 
 /**
- * Statut d'un kanji déjà présenté :
- * - `learning` : « en cours » ;
- * - `toReview` : « à revoir » (la table des kanji à revoir) ;
- * - `acquired` : « acquis ».
+ * Statut d'un kanji du palier en cours déjà rencontré :
+ * - `acquired` : « acquis » ;
+ * - `toReview` : « à revoir ».
+ *
+ * Un kanji du palier sans ligne n'a jamais été rencontré : il est nouveau.
  */
-export const KANJI_STATUSES = ['learning', 'toReview', 'acquired'] as const;
+export const KANJI_STATUSES = ['acquired', 'toReview'] as const;
 
 export type KanjiStatus = (typeof KANJI_STATUSES)[number];
 
-/** Nombre de présentations sans révélation qui rend un kanji acquis. */
-export const ACQUISITION_COUNT = 3;
+/**
+ * Dernière note d'un kanji à revoir : `medium` (« moyen ») ou `unknown`
+ * (« je ne le connais pas »). Elle pondère le tirage des textes.
+ */
+export const REVIEW_RATINGS = ['medium', 'unknown'] as const;
 
-export interface KanjiProgress {
-  readonly status: KanjiStatus;
-  /** Présentations sans révélation : 0 si à revoir, 0 à 2 si en cours, 3 si acquis. */
-  readonly count: number;
-}
+export type ReviewRating = (typeof REVIEW_RATINGS)[number];
+
+/** Une ligne de la progression : un kanji acquis, ou à revoir avec sa dernière note. */
+export type KanjiProgress =
+  | { readonly status: 'acquired' }
+  | { readonly status: 'toReview'; readonly lastRating: ReviewRating };
 
 export interface Streak {
   /** Jours de lecture consécutifs. */
@@ -28,12 +33,13 @@ export interface Streak {
 
 /**
  * Progression de la personne (`mock/progress.json`, futur `GET /me/progress`).
- * Spec : `progression-apprenant`.
+ * Seul le palier en cours est stocké : les kanji des niveaux inférieurs sont
+ * acquis définitivement et n'y figurent pas. Spec : `progression-apprenant`.
  */
 export interface Progress {
   readonly level: JlptLevel;
   readonly startLevel: JlptLevel;
-  /** Kanji déjà présentés, par caractère. Un kanji jamais présenté est absent. */
+  /** Kanji du palier en cours déjà rencontrés, par caractère. */
   readonly kanji: Readonly<Record<string, KanjiProgress>>;
   readonly streak: Streak;
 }

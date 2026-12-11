@@ -1,6 +1,6 @@
 <h1 class="title">Fin de la lecture</h1>
 <ul class="kanji-list">
-  @for (character of text().kanji; track character) {
+  @for (character of ratedKanji(); track character) {
     @let entry = catalogue().get(character);
     <li class="kanji-row" [class.revealed]="revealed().has(character)">
       @if (entry) {
@@ -29,6 +29,19 @@
     </li>
   }
 </ul>
+@if (pastKanji().length > 0) {
+  <ul class="past-list" aria-label="Kanji des niveaux précédents, déjà acquis">
+    @for (character of pastKanji(); track character) {
+      @let entry = catalogue().get(character);
+      @if (entry) {
+        <li class="past-row">
+          <app-kanji-card [entry]="entry" />
+          <span class="acquired-badge">acquis {{ entry.jlpt }}</span>
+        </li>
+      }
+    }
+  </ul>
+}
 <section class="translation">
   <h2>Traduction</h2>
   <p>{{ translation() }}</p>

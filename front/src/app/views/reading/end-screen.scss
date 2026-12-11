@@ -48,6 +48,34 @@ app-kanji-card {
   padding: 0.1rem 0.6rem;
 }
 
+// Les kanji des paliers passés : en plus petit, sans note.
+.past-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.past-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  color: theme.$ink-soft;
+
+  app-kanji-card {
+    flex: 0 0 auto;
+    zoom: 0.7;
+  }
+}
+
+.acquired-badge {
+  font-size: 0.8rem;
+  color: theme.$ink-soft;
+}
+
 .rating {
   display: flex;
   flex-wrap: wrap;

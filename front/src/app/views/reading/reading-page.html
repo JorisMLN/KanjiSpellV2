@@ -1,11 +1,22 @@
 @if (error(); as message) {
   <p class="status error" role="alert">{{ message }}</p>
 } @else if (library(); as library) {
-  @let text = library.texts[index()];
-  @if (revealed(); as revealedKanji) {
-    <app-end-screen [text]="text" [catalogue]="library.catalogue" [revealed]="revealedKanji" (next)="nextText($event)" />
+  @if (welcome(); as welcome) {
+    <app-welcome-card [entry]="welcome.entry" [returning]="welcome.returning" (dismiss)="dismissWelcome()" />
+  } @else if (currentText(); as text) {
+    @if (revealed(); as revealedKanji) {
+      <app-end-screen
+        [text]="text"
+        [catalogue]="library.catalogue"
+        [revealed]="revealedKanji"
+        [level]="progress()!.level"
+        (next)="nextText($event)"
+      />
+    } @else {
+      <app-text-view [text]="text" [catalogue]="library.catalogue" (finish)="finishReading($event)" />
+    }
   } @else {
-    <app-text-view [text]="text" [catalogue]="library.catalogue" (finish)="finishReading($event)" />
+    <p class="status">La bibliothèque n'a pas encore de texte pour ton niveau.</p>
   }
 } @else {
   <p class="status">Chargement…</p>

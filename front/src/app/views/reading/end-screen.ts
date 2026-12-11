@@ -1,6 +1,7 @@
 import { Component, computed, input, linkedSignal, output } from '@angular/core';
 import { inDisplayLanguage } from '../../core/display';
-import { KanjiEntry, KanjiRating, ReadingResult, ReadingText } from '../../core/models';
+import { compareLevels } from '../../core/learning/levels';
+import { JlptLevel, KanjiEntry, KanjiRating, ReadingResult, ReadingText } from '../../core/models';
 import { KanjiCard } from './kanji-card';
 import { allRated, initialRatings, rate, readingResult } from './reading-session';
 
@@ -12,8 +13,9 @@ const RATING_OPTIONS: readonly { value: KanjiRating; label: string }[] = [
 ];
 
 /**
- * L'écran de fin : chaque kanji du texte avec sa fiche et sa note, la
- * traduction en récapitulatif, et « Texte suivant », qui transmet le bilan.
+ * L'écran de fin : chaque kanji du palier en cours avec sa fiche et sa note,
+ * les kanji des paliers passés en plus petit et sans note, la traduction en
+ * récapitulatif, et « Texte suivant », qui transmet le bilan.
  * Spec : `ecran-fin-lecture`.
  */
 @Component({
@@ -28,20 +30,31 @@ export class EndScreen {
   readonly catalogue = input.required<ReadonlyMap<string, KanjiEntry>>();
   /** Les kanji révélés pendant la lecture. */
   readonly revealed = input.required<ReadonlySet<string>>();
+  /** Le niveau de la personne : les kanji d'un niveau inférieur ne sont pas notés. */
+  readonly level = input.required<JlptLevel>();
   /** « Texte suivant » : le bilan de la lecture. */
   readonly next = output<ReadingResult>();
 
   protected readonly options = RATING_OPTIONS;
+  /** Les kanji des paliers passés : acquis définitivement, ils ne sont pas notés. */
+  protected readonly pastKanji = computed(() => this.text().kanji.filter((c) => this.isPast(c)));
+  /** Les kanji à noter : ceux du palier en cours. */
+  protected readonly ratedKanji = computed(() => this.text().kanji.filter((c) => !this.isPast(c)));
   /** Les notes, reparties des notes de départ à chaque nouvelle lecture. */
   protected readonly ratings = linkedSignal({
-    source: () => ({ text: this.text(), revealed: this.revealed() }),
-    computation: ({ text, revealed }) => initialRatings(text, revealed),
+    source: () => ({ rated: this.ratedKanji(), revealed: this.revealed() }),
+    computation: ({ rated, revealed }) => initialRatings(rated, revealed),
   });
   protected readonly complete = computed(() => allRated(this.ratings()));
   protected readonly translation = computed(() => inDisplayLanguage(this.text().translation) ?? '');
 
   protected rate(character: string, rating: KanjiRating): void {
     this.ratings.update((ratings) => rate(ratings, character, rating));
+  }
+
+  private isPast(character: string): boolean {
+    const entry = this.catalogue().get(character);
+    return entry !== undefined && compareLevels(entry.jlpt, this.level()) < 0;
   }
 
   protected goNext(): void {

@@ -53,24 +53,28 @@ describe('reading-session', () => {
 
   describe('notes', () => {
     it('note « je le connais » chaque kanji non révélé, et laisse sans note chaque kanji révélé', () => {
-      const ratings = initialRatings(TEXT_CAR, new Set(['車']));
+      const ratings = initialRatings(TEXT_CAR.kanji, new Set(['車']));
       expect(ratings).toEqual({ 今: 'known', 日: 'known', 車: null, 山: 'known', 行: 'known' });
     });
 
+    it('ne note que les kanji reçus : ceux du palier en cours', () => {
+      expect(initialRatings(['車', '山'], new Set(['車', '今']))).toEqual({ 車: null, 山: 'known' });
+    });
+
     it('changer une note n’en garde qu’une', () => {
-      let ratings = initialRatings(TEXT_CAR, new Set(['車']));
+      let ratings = initialRatings(TEXT_CAR.kanji, new Set(['車']));
       ratings = rate(ratings, '車', 'medium');
       ratings = rate(ratings, '車', 'unknown');
       expect(ratings['車']).toBe('unknown');
     });
 
     it('permet de changer la note d’un kanji non révélé', () => {
-      const ratings = rate(initialRatings(TEXT_CAR, new Set()), '山', 'medium');
+      const ratings = rate(initialRatings(TEXT_CAR.kanji, new Set()), '山', 'medium');
       expect(ratings['山']).toBe('medium');
     });
 
     it('sait si tous les kanji sont notés', () => {
-      const ratings = initialRatings(TEXT_CAR, new Set(['車']));
+      const ratings = initialRatings(TEXT_CAR.kanji, new Set(['車']));
       expect(allRated(ratings)).toBe(false);
       expect(allRated(rate(ratings, '車', 'known'))).toBe(true);
     });
@@ -79,7 +83,7 @@ describe('reading-session', () => {
   describe('bilan', () => {
     it('donne chaque kanji dans l’ordre du texte, avec sa note et sa révélation', () => {
       const revealed = new Set(['車']);
-      const ratings = rate(initialRatings(TEXT_CAR, revealed), '車', 'medium');
+      const ratings = rate(initialRatings(TEXT_CAR.kanji, revealed), '車', 'medium');
       expect(readingResult(TEXT_CAR, ratings, revealed)).toEqual({
         textId: 'n5-0001',
         kanji: [
@@ -92,9 +96,22 @@ describe('reading-session', () => {
       });
     });
 
+    it('ne garde que les kanji notés, dans l’ordre du texte', () => {
+      const revealed = new Set(['車', '今']);
+      const ratings = rate(initialRatings(['行', '今', '車'], revealed), '車', 'medium');
+      expect(readingResult(TEXT_CAR, rate(ratings, '今', 'known'), revealed)).toEqual({
+        textId: 'n5-0001',
+        kanji: [
+          { character: '今', rating: 'known', revealed: true },
+          { character: '車', rating: 'medium', revealed: true },
+          { character: '行', rating: 'known', revealed: false },
+        ],
+      });
+    });
+
     it('n’existe pas tant qu’un kanji n’a pas de note', () => {
       const revealed = new Set(['車']);
-      expect(readingResult(TEXT_CAR, initialRatings(TEXT_CAR, revealed), revealed)).toBeNull();
+      expect(readingResult(TEXT_CAR, initialRatings(TEXT_CAR.kanji, revealed), revealed)).toBeNull();
     });
   });
 });

@@ -22,8 +22,23 @@ describe('données mockées (public/mock)', () => {
     expect(segments.some((s) => s.text === '今日' && s.reading === 'きょう')).toBe(true);
   });
 
-  it('contiennent un kanji de chaque statut', () => {
-    const statuses = new Set(Object.values(data.progress.kanji).map((k) => k.status));
-    expect([...statuses].sort()).toEqual(['acquired', 'learning', 'toReview']);
+  it('font apparaître chaque kanji du catalogue dans au moins 2 textes, pour que le tirage ait le choix', () => {
+    const rare = data.kanji
+      .map((k) => k.character)
+      .filter((c) => data.texts.filter((t) => t.kanji.includes(c)).length < 2);
+    expect(rare).toEqual([]);
+  });
+
+  it('contiennent 15 textes N5', () => {
+    expect(data.texts.length).toBe(15);
+    expect(data.texts.every((t) => t.jlpt === 'N5')).toBe(true);
+  });
+
+  it('contiennent un kanji de chaque statut, et chaque dernière note', () => {
+    const lines = Object.values(data.progress.kanji);
+    const statuses = new Set(lines.map((k) => k.status));
+    const lastRatings = new Set(lines.flatMap((k) => (k.status === 'toReview' ? [k.lastRating] : [])));
+    expect([...statuses].sort()).toEqual(['acquired', 'toReview']);
+    expect([...lastRatings].sort()).toEqual(['medium', 'unknown']);
   });
 });

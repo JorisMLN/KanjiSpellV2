@@ -1,14 +1,15 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { KanjiRating, ReadingResult, ReadingText } from '../../core/models';
+import { JlptLevel, KanjiRating, ReadingResult, ReadingText } from '../../core/models';
 import { EndScreen } from './end-screen';
-import { CATALOGUE, TEXT_CAR, TEXT_DAILY } from './testing/fixtures';
+import { CATALOGUE, TEXT_CAR, TEXT_DAILY, TEXT_MEET } from './testing/fixtures';
 
 describe('EndScreen', () => {
   let fixture: ComponentFixture<EndScreen>;
   let root: HTMLElement;
   let result: ReadingResult | undefined;
 
-  const render = (text: ReadingText, revealed: string[]) => {
+  const render = (text: ReadingText, revealed: string[], level: JlptLevel = 'N5') => {
+    fixture.componentRef.setInput('level', level);
     fixture.componentRef.setInput('text', text);
     fixture.componentRef.setInput('revealed', new Set(revealed));
     fixture.detectChanges();
@@ -98,6 +99,44 @@ describe('EndScreen', () => {
         { character: '山', rating: 'known', revealed: false },
         { character: '行', rating: 'known', revealed: false },
       ],
+    });
+  });
+
+  describe('kanji des paliers passés', () => {
+    const pastRows = () => [...root.querySelectorAll<HTMLElement>('.past-row')];
+    const pastRow = (character: string) =>
+      pastRows().find((r) => r.querySelector('.card-kanji')?.textContent === character)!;
+
+    it('présente en plus petit les kanji N5 d’un texte lu par une personne N4, avec leur fiche et « acquis N5 »', () => {
+      render(TEXT_MEET, [], 'N4');
+      expect(root.querySelector('.past-list')).not.toBeNull();
+      expect(pastRows().map((r) => r.querySelector('.card-kanji')?.textContent)).toEqual(['今', '日']);
+      expect(pastRow('日').querySelector('.meanings')?.textContent).toContain('jour');
+      expect(pastRow('日').querySelector('.acquired-badge')?.textContent?.trim()).toBe('acquis N5');
+    });
+
+    it('ne leur propose aucune note : seuls les kanji du palier en cours sont notés', () => {
+      render(TEXT_MEET, ['日'], 'N4');
+      expect(pastRow('日').querySelector('input[type="radio"]')).toBeNull();
+      expect(rows().map((r) => r.querySelector('.card-kanji')?.textContent)).toEqual(['会']);
+    });
+
+    it('n’attend que les kanji du palier en cours pour « Texte suivant »', () => {
+      render(TEXT_MEET, ['日', '会'], 'N4');
+      expect(next().disabled).toBe(true);
+      choose('会', 'unknown');
+      expect(next().disabled).toBe(false);
+    });
+
+    it('les laisse hors du bilan', () => {
+      render(TEXT_MEET, ['日'], 'N4');
+      next().click();
+      expect(result).toEqual({ textId: 'n4-0001', kanji: [{ character: '会', rating: 'known', revealed: false }] });
+    });
+
+    it('n’affiche pas la liste quand le texte n’a aucun kanji d’un palier passé', () => {
+      render(TEXT_CAR, []);
+      expect(root.querySelector('.past-list')).toBeNull();
     });
   });
 });

@@ -1,14 +1,20 @@
-import { KanjiEntry, ReadingText } from '../../../core/models';
+import { JlptLevel, KanjiEntry, ReadingText } from '../../../core/models';
 
 // Données d'essai des tests de la lecture. Elles reprennent la forme des mocks,
 // en plus court, pour que chaque test dise exactement ce qu'il attend.
 
-const kanji = (character: string, onyomi: string[], kunyomi: string[], fr: string[]): KanjiEntry => ({
+const kanji = (
+  character: string,
+  onyomi: string[],
+  kunyomi: string[],
+  fr: string[],
+  jlpt: JlptLevel = 'N5',
+): KanjiEntry => ({
   character,
   onyomi,
   kunyomi,
   meanings: { fr },
-  jlpt: 'N5',
+  jlpt,
 });
 
 export const CATALOGUE: KanjiEntry[] = [
@@ -20,6 +26,7 @@ export const CATALOGUE: KanjiEntry[] = [
   kanji('毎', ['マイ'], ['ごと'], ['chaque']),
   kanji('水', ['スイ'], ['みず'], ['eau']),
   kanji('食', ['ショク'], ['た.べる', 'く.う'], ['manger', 'nourriture']),
+  kanji('会', ['カイ', 'エ'], ['あ.う'], ['rencontrer', 'réunion'], 'N4'),
 ];
 
 /** Une ligne : 今日は車で山へ行きます。 */
@@ -64,6 +71,23 @@ export const TEXT_DAILY: ReadingText = {
     ],
   ],
   translation: { fr: "Je bois de l'eau tous les jours. Aujourd'hui, je mange." },
+};
+
+/** Un texte N4, avec des kanji N5 : 今日、会います。 */
+export const TEXT_MEET: ReadingText = {
+  id: 'n4-0001',
+  jlpt: 'N4',
+  theme: 'rencontre',
+  kanji: ['今', '日', '会'],
+  lines: [
+    [
+      { text: '今日', reading: 'きょう', kanji: ['今', '日'] },
+      { text: '、' },
+      { text: '会', reading: 'あ', kanji: ['会'] },
+      { text: 'います。' },
+    ],
+  ],
+  translation: { fr: "Aujourd'hui, on se voit." },
 };
 
 /** Positions utiles dans les textes d'essai. */

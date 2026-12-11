@@ -1,13 +1,4 @@
-import {
-  ACQUISITION_COUNT,
-  ByLanguage,
-  JLPT_LEVELS,
-  KANJI_STATUSES,
-  KanjiEntry,
-  KanjiProgress,
-  Progress,
-  ReadingText,
-} from './models';
+import { ByLanguage, JLPT_LEVELS, KANJI_STATUSES, KanjiEntry, Progress, REVIEW_RATINGS, ReadingText } from './models';
 
 /** Les trois jeux de données, tels que servis par la source (mocks ou API). */
 export interface DataSet {
@@ -38,7 +29,7 @@ const KANJI_CHAR = /[㐀-䶿一-鿿]/g;
  * @returns la liste des incohérences, vide si tout est cohérent.
  */
 export function validateData(data: DataSet): DataIssue[] {
-  const catalogue = new Set(data.kanji.map((k) => k.character));
+  const catalogue = new Map(data.kanji.map((k) => [k.character, k]));
   return [
     ...validateKanji(data.kanji),
     ...validateTexts(data.texts, catalogue),
@@ -73,7 +64,7 @@ function validateKanji(entries: readonly KanjiEntry[]): DataIssue[] {
   return issues;
 }
 
-function validateTexts(texts: readonly ReadingText[], catalogue: ReadonlySet<string>): DataIssue[] {
+function validateTexts(texts: readonly ReadingText[], catalogue: ReadonlyMap<string, KanjiEntry>): DataIssue[] {
   const issues: DataIssue[] = [];
   const ids = new Set<string>();
 
@@ -114,40 +105,99 @@ function validateTexts(texts: readonly ReadingText[], catalogue: ReadonlySet<str
       if (!catalogue.has(c)) issue(`kanji ${c} absent du catalogue`);
     }
 
+    // Le niveau d'un texte est celui de son kanji le plus difficile.
+    if (isJlptLevel(text.jlpt)) {
+      const textRank = JLPT_LEVELS.indexOf(text.jlpt);
+      for (const c of inSegments) {
+        const level = catalogue.get(c)?.jlpt;
+        if (level && JLPT_LEVELS.indexOf(level) > textRank) {
+          issue(`kanji ${c} (${level}) plus difficile que le niveau du texte (${text.jlpt})`);
+        }
+      }
+      if (![...inSegments].some((c) => catalogue.get(c)?.jlpt === text.jlpt)) {
+        issue(`aucun kanji ${text.jlpt} : le niveau d'un texte est celui de son kanji le plus difficile`);
+      }
+    }
+
     if (!hasValueInSomeLanguage(text.translation, isFilled)) issue('aucune traduction');
   }
   return issues;
 }
 
-function validateProgress(progress: Progress, catalogue: ReadonlySet<string>): DataIssue[] {
-  const issues: DataIssue[] = [];
-  const issue = (element: string, message: string) => issues.push({ source: 'progress', element, message });
-
-  if (!isJlptLevel(progress.level)) issue('level', `niveau actuel inconnu : ${progress.level}`);
-  if (!isJlptLevel(progress.startLevel)) issue('startLevel', `niveau de départ inconnu : ${progress.startLevel}`);
-
-  for (const [c, kanjiProgress] of Object.entries(progress.kanji ?? {})) {
-    if (!catalogue.has(c)) issue(c, 'kanji absent du catalogue');
-    if (!(KANJI_STATUSES as readonly string[]).includes(kanjiProgress.status)) {
-      issue(c, `statut inconnu : ${kanjiProgress.status}`);
-    } else if (!countMatchesStatus(kanjiProgress)) {
-      issue(c, `compteur ${kanjiProgress.count} incohérent avec le statut ${kanjiProgress.status}`);
+function validateProgress(progress: Progress, catalogue: ReadonlyMap<string, KanjiEntry>): DataIssue[] {
+  const issues = validateProgressFormat(progress);
+  if (issues.length > 0 && !isRecord(progress?.kanji)) {
+    return issues;
+  }
+  for (const c of Object.keys(progress.kanji)) {
+    const entry = catalogue.get(c);
+    if (!entry) {
+      issues.push({ source: 'progress', element: c, message: 'kanji absent du catalogue' });
+    } else if (entry.jlpt !== progress.level) {
+      issues.push({
+        source: 'progress',
+        element: c,
+        message: `kanji ${entry.jlpt} hors du palier en cours (${progress.level}) : seul le palier en cours est stocké`,
+      });
     }
   }
   return issues;
 }
 
-/** 0 si à revoir, 0 à 2 si en cours, 3 si acquis. */
-function countMatchesStatus({ status, count }: KanjiProgress): boolean {
-  if (!Number.isInteger(count)) return false;
-  switch (status) {
-    case 'toReview':
-      return count === 0;
-    case 'learning':
-      return count >= 0 && count < ACQUISITION_COUNT;
-    case 'acquired':
-      return count === ACQUISITION_COUNT;
+/**
+ * Vérifie le format de la progression, sans le catalogue : niveaux, statuts,
+ * dernière note des kanji à revoir, streak. Sert aussi à contrôler une
+ * progression gardée dans le navigateur avant de s'en servir.
+ *
+ * @returns la liste des incohérences, vide si le format est respecté.
+ */
+export function validateProgressFormat(progress: Progress): DataIssue[] {
+  const issues: DataIssue[] = [];
+  const issue = (element: string, message: string) => issues.push({ source: 'progress', element, message });
+
+  if (!isRecord(progress)) {
+    issue('progress', "la progression n'est pas un objet");
+    return issues;
   }
+
+  const levelOk = isJlptLevel(progress.level);
+  const startOk = isJlptLevel(progress.startLevel);
+  if (!levelOk) issue('level', `niveau actuel inconnu : ${progress.level}`);
+  if (!startOk) issue('startLevel', `niveau de départ inconnu : ${progress.startLevel}`);
+  if (levelOk && startOk && JLPT_LEVELS.indexOf(progress.level) < JLPT_LEVELS.indexOf(progress.startLevel)) {
+    issue('level', `niveau actuel ${progress.level} inférieur au niveau de départ ${progress.startLevel}`);
+  }
+
+  if (!isRecord(progress.kanji)) {
+    issue('kanji', "la liste des kanji n'est pas un objet");
+  } else {
+    for (const [c, line] of Object.entries(progress.kanji as Record<string, unknown>)) {
+      const status: unknown = isRecord(line) ? line['status'] : undefined;
+      const lastRating: unknown = isRecord(line) ? line['lastRating'] : undefined;
+      if (!(KANJI_STATUSES as readonly unknown[]).includes(status)) {
+        issue(c, `statut inconnu : ${String(status)}`);
+      } else if (status === 'toReview' && !(REVIEW_RATINGS as readonly unknown[]).includes(lastRating)) {
+        issue(c, `kanji à revoir sans dernière note valide (« moyen » ou « je ne le connais pas ») : ${String(lastRating)}`);
+      } else if (status === 'acquired' && lastRating !== undefined) {
+        issue(c, 'kanji acquis avec une note : seul un kanji à revoir garde sa dernière note');
+      }
+    }
+  }
+
+  const streak: unknown = progress.streak;
+  if (
+    !isRecord(streak) ||
+    !Number.isInteger(streak['current']) ||
+    (streak['current'] as number) < 0 ||
+    !(streak['lastReadingDay'] === null || typeof streak['lastReadingDay'] === 'string')
+  ) {
+    issue('streak', 'streak invalide');
+  }
+  return issues;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 function isJlptLevel(value: unknown): boolean {
