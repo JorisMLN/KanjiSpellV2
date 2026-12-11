@@ -1,0 +1,86 @@
+# navigation-carte Specification
+
+## Purpose
+
+Faire de la carte du Japon la navigation du site, sans header ni menu : chaque île porte une section, on l'ouvre d'un clic, et on passe d'un lieu à l'autre en revenant par la carte.
+
+## Requirements
+
+### Requirement: Arrivée sur la lecture
+À l'ouverture de l'application, la lecture SHALL commencer directement après la carte d'accueil, sans passer par la carte de navigation.
+
+#### Scenario: Après la carte d'accueil
+- **WHEN** la personne clique sur la carte d'accueil
+- **THEN** le premier texte du paquet s'affiche, et aucune étiquette de section n'est posée sur la carte
+
+### Requirement: Étiquettes des sections
+Sur la carte de navigation, la carte SHALL porter une étiquette par section, posée sur son île :
+- « Lecture » sur Honshu, à l'emplacement de Tokyo ;
+- « Kana » sur Hokkaido ;
+- « Kanji-dex » sur Kyushu.
+
+Les étiquettes SHALL apparaître une fois la caméra arrivée. Elles SHALL être absentes partout ailleurs : carte d'accueil, lecture, lieu, trajet d'un lieu à l'autre.
+
+#### Scenario: Retour sur la carte
+- **WHEN** la personne clique sur « Revenir à la carte » sous le récapitulatif de lecture
+- **THEN** la carte montre tout le Japon, avec « Lecture » sur Tokyo, « Kana » sur Hokkaido et « Kanji-dex » sur Kyushu
+
+#### Scenario: Pendant la lecture
+- **WHEN** un texte est affiché pour la lecture
+- **THEN** aucune étiquette de section n'est posée sur la carte
+
+#### Scenario: Carte d'accueil
+- **WHEN** la carte d'accueil du kanji du jour est affichée
+- **THEN** aucune étiquette de section n'est posée sur la carte
+
+### Requirement: Ouvrir la lecture
+Un clic sur l'étiquette « Lecture » SHALL zoomer sur le Kantō et afficher le texte suivant du paquet. La carte d'accueil SHALL ne pas revenir.
+
+#### Scenario: Reprise de la lecture
+- **WHEN** la personne est revenue à la carte après le 1ᵉʳ texte du paquet, puis clique sur « Lecture »
+- **THEN** la caméra zoome sur le Kantō et le 2ᵉ texte du paquet s'affiche
+
+#### Scenario: Pas de nouvelle carte d'accueil
+- **WHEN** la personne a déjà fait partir la carte d'accueil, puis revient à la lecture depuis la carte
+- **THEN** le texte s'affiche directement, sans carte d'accueil
+
+### Requirement: Lieux à venir
+Un clic sur l'étiquette « Kana » ou « Kanji-dex » SHALL zoomer sur l'île de la section et afficher une feuille de papier avec le nom de la section et la mention « Bientôt ». Le contenu de ces sections n'existe pas encore.
+
+#### Scenario: Ouvrir les kana
+- **WHEN** la personne clique sur « Kana »
+- **THEN** la caméra zoome sur Hokkaido, et une feuille affiche « Kana » et « Bientôt »
+
+#### Scenario: Ouvrir le kanji-dex
+- **WHEN** la personne clique sur « Kanji-dex »
+- **THEN** la caméra zoome sur Kyushu, et une feuille affiche « Kanji-dex » et « Bientôt »
+
+### Requirement: Revenir à la carte depuis un lieu à venir
+Depuis le lieu Kana ou Kanji-dex, la personne SHALL pouvoir revenir à la carte de navigation de trois façons : le bouton « Revenir à la carte » de la feuille, un clic sur la carte floutée autour de la feuille, ou la touche Échap. Un clic sur la feuille elle-même SHALL ne pas quitter le lieu.
+
+#### Scenario: Bouton de la feuille
+- **WHEN** la personne est sur le lieu Kana et clique sur « Revenir à la carte »
+- **THEN** la carte montre tout le Japon, avec les étiquettes des sections
+
+#### Scenario: Clic autour de la feuille
+- **WHEN** la personne est sur le lieu Kanji-dex et clique sur la carte floutée, hors de la feuille
+- **THEN** la carte montre tout le Japon, avec les étiquettes des sections
+
+#### Scenario: Touche Échap
+- **WHEN** la personne est sur le lieu Kana et appuie sur Échap
+- **THEN** la carte montre tout le Japon, avec les étiquettes des sections
+
+#### Scenario: Clic sur la feuille
+- **WHEN** la personne est sur le lieu Kana et clique sur la feuille, hors de ses boutons
+- **THEN** la feuille Kana reste affichée
+
+### Requirement: Raccourcis entre lieux
+La feuille de chaque lieu à venir SHALL proposer un lien vers chacun des deux autres lieux, à côté de « Revenir à la carte ». Le lieu Kana propose « Lecture » et « Kanji-dex » ; le lieu Kanji-dex propose « Lecture » et « Kana ». Un lien SHALL mener au lieu choisi en passant par la carte entière.
+
+#### Scenario: Des kana au kanji-dex
+- **WHEN** la personne est sur le lieu Kana et clique sur « Kanji-dex »
+- **THEN** la feuille Kana disparaît, la caméra dézoome jusqu'à la carte entière, sans étiquette, puis zoome sur Kyushu, et la feuille Kanji-dex s'affiche
+
+#### Scenario: Du kanji-dex à la lecture
+- **WHEN** la personne est sur le lieu Kanji-dex et clique sur « Lecture »
+- **THEN** la caméra passe par la carte entière, puis zoome sur le Kantō, et le texte suivant du paquet s'affiche

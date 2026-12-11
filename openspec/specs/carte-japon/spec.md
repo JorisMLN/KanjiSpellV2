@@ -22,7 +22,7 @@ La carte du Japon SHALL être affichée en fond, fixe derrière toute l'interfac
 - **THEN** la carte se recadre et couvre toujours toute la fenêtre
 
 ### Requirement: Vue d'ensemble hors lecture
-Hors lecture, pendant la carte d'accueil, le chargement, les messages et la pause sur la carte, la carte SHALL montrer tout le Japon, sans flou. Le centre des îles principales, sans Okinawa, SHALL être au milieu de la fenêtre autant que possible sans créer de vide.
+Hors d'un lieu, pendant la carte d'accueil, le chargement, les messages, la carte de navigation et le trajet d'un lieu à l'autre, la carte SHALL montrer tout le Japon, sans flou. Le centre des îles principales, sans Okinawa, SHALL être au milieu de la fenêtre autant que possible sans créer de vide.
 
 #### Scenario: Carte d'accueil
 - **WHEN** la carte d'accueil du kanji du jour est affichée
@@ -31,6 +31,10 @@ Hors lecture, pendant la carte d'accueil, le chargement, les messages et la paus
 #### Scenario: Îles principales centrées
 - **WHEN** la fenêtre fait 900 × 1000 px
 - **THEN** le centre des îles principales est au milieu de la largeur de la fenêtre
+
+#### Scenario: Carte de navigation
+- **WHEN** la personne revient à la carte depuis un lieu
+- **THEN** la carte montre tout le Japon, nette
 
 ### Requirement: Zoom sur le Kantō en lecture
 Pendant la lecture d'un texte et sur son écran de fin, la caméra SHALL zoomer sur le Kantō, au centre de la fenêtre, et la carte SHALL être floutée.
@@ -51,7 +55,7 @@ Pendant la lecture, le texte, puis l'écran de fin, SHALL être posés sur une f
 - **THEN** il est posé sur une feuille de papier, et non directement sur la carte
 
 ### Requirement: Mouvements de caméra
-Le passage entre la vue d'ensemble et le zoom sur le Kantō SHALL être un mouvement de caméra animé, d'environ une seconde. Quand le système demande de réduire les animations, le passage SHALL être immédiat.
+Le passage entre la vue d'ensemble et un lieu, c'est-à-dire le Kantō, Hokkaido ou Kyushu, SHALL être un mouvement de caméra animé, d'environ une seconde. Quand le système demande de réduire les animations, le passage SHALL être immédiat.
 
 #### Scenario: Mouvement animé
 - **WHEN** la caméra passe de la vue d'ensemble au zoom sur le Kantō
@@ -61,17 +65,28 @@ Le passage entre la vue d'ensemble et le zoom sur le Kantō SHALL être un mouve
 - **WHEN** le système demande de réduire les animations et que la caméra change de vue
 - **THEN** la carte passe directement à la nouvelle vue
 
-### Requirement: Pause sur la carte
-Après « Revenir à la carte », la carte SHALL montrer tout le Japon, sans texte ni écran de fin, avec un bouton « Reprendre la lecture » posé à l'emplacement de Tokyo. Ce bouton SHALL relancer le zoom sur le Kantō et ouvrir le texte suivant. Il SHALL être absent pendant la lecture.
+#### Scenario: Retour à la vue d'ensemble
+- **WHEN** la caméra passe du zoom sur Hokkaido à la vue d'ensemble
+- **THEN** la carte dézoome progressivement, en une seconde environ
 
-#### Scenario: Retour à la carte
-- **WHEN** la personne clique sur « Revenir à la carte »
-- **THEN** la carte montre tout le Japon, et un bouton « Reprendre la lecture » est posé sur Tokyo
+### Requirement: Zoom sur Hokkaido et Kyushu
+Dans le lieu Kana, la caméra SHALL zoomer sur Hokkaido, au centre de la fenêtre. Dans le lieu Kanji-dex, elle SHALL zoomer sur Kyushu. Dans les deux lieux, la carte SHALL être floutée, comme en lecture.
 
-#### Scenario: Reprise de la lecture
-- **WHEN** la personne clique sur « Reprendre la lecture »
-- **THEN** la caméra zoome sur le Kantō et le texte suivant s'affiche
+#### Scenario: Lieu Kana
+- **WHEN** le lieu Kana est ouvert
+- **THEN** la caméra zoome sur Hokkaido et la carte est floutée
 
-#### Scenario: Pendant la lecture
-- **WHEN** un texte est affiché pour la lecture
-- **THEN** aucun bouton « Reprendre la lecture » n'est affiché
+#### Scenario: Lieu Kanji-dex
+- **WHEN** le lieu Kanji-dex est ouvert
+- **THEN** la caméra zoome sur Kyushu et la carte est floutée
+
+### Requirement: Trajet d'un lieu à un autre
+Pour aller d'un lieu à un autre, la caméra SHALL d'abord dézoomer jusqu'à la vue d'ensemble, puis zoomer sur le nouveau lieu. Pendant le trajet, aucune feuille ni aucune étiquette SHALL ne s'afficher. Le contenu du nouveau lieu SHALL s'afficher quand la caméra repart vers lui. Quand le système demande de réduire les animations, la caméra SHALL passer directement au nouveau lieu.
+
+#### Scenario: Trajet par la carte entière
+- **WHEN** la personne va du lieu Kana au lieu Kanji-dex
+- **THEN** la caméra dézoome jusqu'à tout le Japon en une seconde environ, puis zoome sur Kyushu
+
+#### Scenario: Trajet sans animation
+- **WHEN** le système demande de réduire les animations et que la personne va du lieu Kana au lieu Kanji-dex
+- **THEN** la caméra passe directement à Kyushu, et la feuille Kanji-dex s'affiche aussitôt

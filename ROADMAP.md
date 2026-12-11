@@ -62,18 +62,18 @@ Le détail de chaque fonctionnalité est dans [concept.md](concept.md).
 
 ## Phase 3 — La carte du Japon comme interface
 
-- La carte comme navigation, sans header ni nav classiques.
-- Les sections : Honshu pour la lecture, Hokkaido pour les kana, Kyushu pour le
-  kanji-dex.
-- **Les mouvements de caméra**, avec le flou autour :
-  - **carte entière ↔ un lieu** : depuis la carte entière, un clic sur une île
+- ~~La carte comme navigation, sans header ni nav classiques.~~
+- ~~Les sections : Honshu pour la lecture, Hokkaido pour les kana, Kyushu pour le
+  kanji-dex.~~ Leur contenu vient en phase 4.
+- ~~**Les mouvements de caméra**, avec le flou autour :~~
+  - ~~**carte entière ↔ un lieu** : depuis la carte entière, un clic sur une île
     déplace la caméra jusqu'à elle et zoome (par exemple, un clic sur Hokkaido
-    ouvre les kana). Le retour fait le mouvement inverse ;
-  - **un lieu → un autre lieu** : depuis un lieu, un raccourci mène à un autre
+    ouvre les kana). Le retour fait le mouvement inverse ;~~
+  - ~~**un lieu → un autre lieu** : depuis un lieu, un raccourci mène à un autre
     lieu. La caméra dézoome jusqu'à la carte entière, puis zoome sur le nouveau
-    lieu.
+    lieu.~~
 - Connexion simulée sur le papier blanc.
-- Retour à la carte après la lecture.
+- ~~Retour à la carte après la lecture.~~
 
 ## Phase 4 — Les sections et la gamification
 
