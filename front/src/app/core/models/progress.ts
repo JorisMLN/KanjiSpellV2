@@ -9,8 +9,6 @@ import { JlptLevel } from './common';
  */
 export const KANJI_STATUSES = ['acquired', 'toReview'] as const;
 
-export type KanjiStatus = (typeof KANJI_STATUSES)[number];
-
 /**
  * Dernière note d'un kanji à revoir : `medium` (« moyen ») ou `unknown`
  * (« je ne le connais pas »). Elle pondère le tirage des textes.

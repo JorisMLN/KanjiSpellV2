@@ -1,27 +1,5 @@
-import { kanjiState, kanjiToReview, newKanjiOfLevel } from './kanji-state';
+import { kanjiToReview, newKanjiOfLevel } from './kanji-state';
 import { ACQUIRED, MEDIUM, UNKNOWN, catalogueOf, kanji, progressOf } from './testing/builders';
-
-describe('kanjiState', () => {
-  it("rend acquis un kanji d'un palier passé : 人 (N5) pour une personne N4", () => {
-    expect(kanjiState(progressOf({}, 'N4'), kanji('人', 'N5'))).toBe('acquired');
-  });
-
-  it('rend nouveau un kanji du palier sans ligne : 川 pour une personne N5', () => {
-    expect(kanjiState(progressOf({ 日: UNKNOWN }), kanji('川'))).toBe('new');
-  });
-
-  it('rend à revoir un kanji du palier à revoir : 日', () => {
-    expect(kanjiState(progressOf({ 日: UNKNOWN }), kanji('日'))).toBe('toReview');
-  });
-
-  it('rend acquis un kanji du palier acquis : 人', () => {
-    expect(kanjiState(progressOf({ 人: ACQUIRED }), kanji('人'))).toBe('acquired');
-  });
-
-  it("rend nouveau un kanji d'un niveau supérieur : 会 (N4) pour une personne N5", () => {
-    expect(kanjiState(progressOf(), kanji('会', 'N4'))).toBe('new');
-  });
-});
 
 describe('newKanjiOfLevel', () => {
   it('donne les kanji du palier sans ligne, dans l’ordre du catalogue', () => {

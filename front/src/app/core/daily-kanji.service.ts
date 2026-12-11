@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { readJson, writeJson } from './browser-storage';
-import { DailyKanji, JLPT_LEVELS } from './models';
+import { isJlptLevel } from './learning/levels';
+import { DailyKanji } from './models';
 
 /** Clé du kanji du jour dans le stockage local du navigateur. */
 export const DAILY_KANJI_KEY = 'kanjispell.daily';
@@ -34,9 +35,5 @@ function isDailyKanji(value: unknown): value is DailyKanji {
     return false;
   }
   const { day, level, character } = value as Record<string, unknown>;
-  return (
-    typeof day === 'string' &&
-    typeof character === 'string' &&
-    (JLPT_LEVELS as readonly unknown[]).includes(level)
-  );
+  return typeof day === 'string' && typeof character === 'string' && isJlptLevel(level);
 }

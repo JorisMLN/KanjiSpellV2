@@ -1,6 +1,6 @@
 import { Component, computed, input, linkedSignal, output } from '@angular/core';
 import { inDisplayLanguage } from '../../core/display';
-import { compareLevels } from '../../core/learning/levels';
+import { isPastLevel } from '../../core/learning/levels';
 import { JlptLevel, KanjiEntry, KanjiRating, ReadingResult, ReadingText } from '../../core/models';
 import { KanjiCard } from './kanji-card';
 import { allRated, initialRatings, rate, readingResult } from './reading-session';
@@ -54,7 +54,7 @@ export class EndScreen {
 
   private isPast(character: string): boolean {
     const entry = this.catalogue().get(character);
-    return entry !== undefined && compareLevels(entry.jlpt, this.level()) < 0;
+    return entry !== undefined && isPastLevel(entry.jlpt, this.level());
   }
 
   protected goNext(): void {

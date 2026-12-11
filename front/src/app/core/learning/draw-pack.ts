@@ -22,14 +22,13 @@ export const REVIEW_WEIGHTS: Readonly<Record<ReviewRating, number>> = { unknown:
  * - s'il en manque, le paquet est complété par d'autres textes du palier.
  *
  * @param random au contrat de `Math.random`.
- * @returns au plus `size` textes distincts ; aucun si le palier n'a pas de texte.
+ * @returns au plus `PACK_SIZE` textes distincts ; aucun si le palier n'a pas de texte.
  */
 export function drawPack(
   progress: Progress,
   texts: readonly ReadingText[],
   catalogue: ReadonlyMap<string, KanjiEntry>,
   random: () => number,
-  size: number = PACK_SIZE,
 ): ReadingText[] {
   const levelTexts = texts.filter((text) => text.jlpt === progress.level);
   const reviewWeights = new Map(kanjiToReview(progress).map((k) => [k.character, REVIEW_WEIGHTS[k.lastRating]]));
@@ -41,9 +40,9 @@ export function drawPack(
   const weight = (text: ReadingText) =>
     reviewWeights.size === 0 ? 1 : text.kanji.reduce((sum, c) => sum + (reviewWeights.get(c) ?? 0), 0);
 
-  const pack = weightedSample(levelTexts.filter(suits), weight, size, random);
+  const pack = weightedSample(levelTexts.filter(suits), weight, PACK_SIZE, random);
   const others = levelTexts.filter((text) => !pack.includes(text));
-  return [...pack, ...weightedSample(others, () => 1, size - pack.length, random)];
+  return [...pack, ...weightedSample(others, () => 1, PACK_SIZE - pack.length, random)];
 }
 
 /** Tire `count` éléments distincts, chacun avec une chance proportionnelle à son poids. */

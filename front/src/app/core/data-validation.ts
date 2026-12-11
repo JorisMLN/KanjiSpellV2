@@ -1,4 +1,5 @@
-import { ByLanguage, JLPT_LEVELS, KANJI_STATUSES, KanjiEntry, Progress, REVIEW_RATINGS, ReadingText } from './models';
+import { compareLevels, isJlptLevel } from './learning/levels';
+import { ByLanguage, KANJI_STATUSES, KanjiEntry, Progress, REVIEW_RATINGS, ReadingText } from './models';
 
 /** Les trois jeux de données, tels que servis par la source (mocks ou API). */
 export interface DataSet {
@@ -107,10 +108,9 @@ function validateTexts(texts: readonly ReadingText[], catalogue: ReadonlyMap<str
 
     // Le niveau d'un texte est celui de son kanji le plus difficile.
     if (isJlptLevel(text.jlpt)) {
-      const textRank = JLPT_LEVELS.indexOf(text.jlpt);
       for (const c of inSegments) {
         const level = catalogue.get(c)?.jlpt;
-        if (level && JLPT_LEVELS.indexOf(level) > textRank) {
+        if (level && compareLevels(level, text.jlpt) > 0) {
           issue(`kanji ${c} (${level}) plus difficile que le niveau du texte (${text.jlpt})`);
         }
       }
@@ -164,7 +164,7 @@ export function validateProgressFormat(progress: Progress): DataIssue[] {
   const startOk = isJlptLevel(progress.startLevel);
   if (!levelOk) issue('level', `niveau actuel inconnu : ${progress.level}`);
   if (!startOk) issue('startLevel', `niveau de départ inconnu : ${progress.startLevel}`);
-  if (levelOk && startOk && JLPT_LEVELS.indexOf(progress.level) < JLPT_LEVELS.indexOf(progress.startLevel)) {
+  if (levelOk && startOk && compareLevels(progress.level, progress.startLevel) < 0) {
     issue('level', `niveau actuel ${progress.level} inférieur au niveau de départ ${progress.startLevel}`);
   }
 
@@ -198,10 +198,6 @@ export function validateProgressFormat(progress: Progress): DataIssue[] {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isJlptLevel(value: unknown): boolean {
-  return (JLPT_LEVELS as readonly unknown[]).includes(value);
 }
 
 function isFilled(value: unknown): boolean {

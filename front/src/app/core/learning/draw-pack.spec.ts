@@ -101,8 +101,9 @@ describe('drawPack', () => {
     const random = seededRandom(42);
     let unknownFirst = 0;
     const draws = 10_000;
+    // Le premier texte du paquet est le premier tiré.
     for (let i = 0; i < draws; i++) {
-      if (drawPack(progress, texts, CATALOGUE, random, 1)[0].id === 'inconnu') {
+      if (drawPack(progress, texts, CATALOGUE, random)[0].id === 'inconnu') {
         unknownFirst++;
       }
     }

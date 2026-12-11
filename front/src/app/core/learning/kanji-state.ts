@@ -1,32 +1,13 @@
 import { KanjiEntry, Progress, ReviewRating } from '../models';
-import { compareLevels } from './levels';
 
-// L'état d'un kanji se déduit, il ne se stocke pas (design.md, décision 3).
-// Spec : `apprentissage-par-palier`.
-
-/** État d'un kanji pour une personne. */
-export type KanjiState = 'acquired' | 'toReview' | 'new';
+// L'état d'un kanji se déduit de la progression, il ne se stocke pas : les
+// kanji nouveaux du palier et les kanji à revoir. Les kanji d'un palier passé
+// relèvent de `isPastLevel` (levels.ts). Spec : `apprentissage-par-palier`.
 
 /** Un kanji à revoir, avec sa dernière note. */
 export interface KanjiToReview {
   readonly character: string;
   readonly lastRating: ReviewRating;
-}
-
-/**
- * L'état d'un kanji : acquis s'il est d'un palier passé ; selon sa ligne s'il
- * est du palier en cours, et nouveau sans ligne ; nouveau s'il est d'un
- * palier supérieur.
- */
-export function kanjiState(progress: Progress, entry: Pick<KanjiEntry, 'character' | 'jlpt'>): KanjiState {
-  const comparison = compareLevels(entry.jlpt, progress.level);
-  if (comparison < 0) {
-    return 'acquired';
-  }
-  if (comparison > 0) {
-    return 'new';
-  }
-  return progress.kanji[entry.character]?.status ?? 'new';
 }
 
 /** Les kanji du palier en cours jamais rencontrés, dans l'ordre du catalogue. */

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DailyKanjiService } from '../../core/daily-kanji.service';
 import { KanjiCatalogService } from '../../core/kanji-catalog.service';
-import { text } from '../../core/learning/testing/builders';
+import { progressOf, text } from '../../core/learning/testing/builders';
 import { DailyKanji, KanjiEntry, KanjiRating, Progress, ReadingText } from '../../core/models';
 import { ProgressService } from '../../core/progress.service';
 import { TextLibraryService } from '../../core/text-library.service';
@@ -14,13 +14,6 @@ import { CATALOGUE, TEXT_CAR, TEXT_DAILY, TEXT_MEET } from './testing/fixtures';
 const TEXT_THIRD = text('n5-0003', '水山');
 const LIBRARY = [TEXT_CAR, TEXT_DAILY, TEXT_THIRD];
 const TODAY_VALUE = '2026-12-11';
-
-const progressOf = (kanji: Progress['kanji'] = {}, level: Progress['level'] = 'N5'): Progress => ({
-  level,
-  startLevel: 'N5',
-  kanji,
-  streak: { current: 0, lastReadingDay: null },
-});
 
 interface Options {
   texts?: () => Promise<ReadingText[]>;
