@@ -38,13 +38,24 @@ Objectif : savoir si lire de cette façon est agréable et utile.
 
 Objectif : vérifier que la progression a du sens sur plusieurs sessions.
 
-- Table des kanji à revoir, compteur d'acquisition (3 présentations sans
-  révélation), statuts « acquis » et « à revoir ».
+- Statuts « acquis » et « à revoir ». Un kanji est acquis dès qu'il est lu
+  sans révélation ou noté « je le connais ». Seuls les kanji du palier en cours
+  sont stockés.
 - Choix du paquet de 3 textes avec la combinatoire souple : au moins un kanji à
-  revoir et au moins un kanji nouveau par texte.
-- Niveau : niveau de départ, kanji des niveaux inférieurs acquis d'emblée,
-  niveau qui ne descend jamais.
+  revoir et au moins un kanji nouveau par texte, tirés au hasard, sans
+  historique des textes lus. Le tirage est pondéré : un kanji « je ne le
+  connais pas » revient plus vite qu'un kanji « moyen ».
+- Après le 3ᵉ texte, un nouveau paquet arrive tout de suite, sans bilan de
+  session.
+- Niveau par paliers : niveau de départ, paliers passés verrouillés comme
+  acquis, passage au palier suivant quand tous ses kanji sont acquis, niveau
+  qui ne descend jamais. Chaque personne reçoit les textes de son palier.
+- Écran de fin : les kanji des paliers passés apparaissent en plus petit, avec
+  leur fiche et la mention « acquis N5 », sans note.
 - Kanji du jour, en carte d'accueil.
+- Une quinzaine de textes N5 mockés, pour tester le tirage. Le passage de
+  niveau est vérifié par les tests unitaires : le hasard le rend trop long à
+  provoquer à la main.
 - L'état de la personne est gardé dans le navigateur, faute de back.
 - Cette logique est isolée dans le front : elle partira côté backend en
   phase 5.

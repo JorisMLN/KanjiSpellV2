@@ -89,10 +89,13 @@ décor de chaque section.
    toutes ses informations. On la touche, elle s'en va. Ce n'est **pas** une
    flashcard : rien à valider.
 3. **Lecture.** À la connexion, le backend envoie un paquet de **3 textes**,
-   que le front affiche dans l'ordre. Le premier s'affiche directement.
+   que le front affiche dans l'ordre. Le premier s'affiche directement. Après
+   le troisième, un nouveau paquet arrive tout de suite : **pas de bilan de
+   session**. La personne lit des textes, c'est tout. Le seul récapitulatif
+   est l'écran de fin de chaque texte, où elle s'attarde si elle le veut.
 4. **Fin de lecture.** La personne clique sur « Terminer la lecture ». Un écran
-   montre **tous les kanji du texte**, chacun avec une note à 3 niveaux :
-   « je le connais », « moyen », « je ne le connais pas ».
+   montre **tous les kanji du texte**. Chaque kanji du palier en cours a une
+   note à 3 niveaux : « je le connais », « moyen », « je ne le connais pas ».
    - Les kanji **non survolés** sont **déjà notés « je le connais »**. La
      personne n'a plus qu'à noter ceux qu'elle a survolés.
    - Elle peut changer la note d'un kanji non survolé si elle se rend compte
@@ -100,6 +103,9 @@ décor de chaque section.
    - Un survol par erreur se corrige en notant le kanji « je le connais »
      (« j'ai survolé 二 par accident, je le connais très bien ») : il n'est
      pas représenté.
+   - Les kanji d'un **palier passé**, comme un kanji N5 dans un texte N4,
+     apparaissent aussi, en plus petit, avec leur fiche et la mention « acquis
+     N5 ». Ils n'ont pas de note : rien n'est enregistré pour eux.
    - La **traduction du texte** est disponible sur cet écran, en
      récapitulatif.
 
@@ -119,15 +125,34 @@ décor de chaque section.
   vérifiés par des humains (des amis japonais). Une fois validés, on ne les
   régénère pas. Pas de génération à la volée à chaque connexion.
 - Chaque texte est étiqueté par kanji, niveau et thème.
+- **Le niveau d'un texte est celui de son kanji le plus difficile.** Un texte
+  N5 ne contient que des kanji N5. Un texte N4 contient des kanji N4, et
+  parfois des kanji N5.
+- Une personne reçoit les textes de son palier : un kanji d'un niveau supérieur
+  au sien n'apparaît donc jamais.
 
 ### Choix des textes : une combinatoire souple
 
-- À la connexion, le backend lit la **table des kanji à revoir** (voir « Suivi
-  des kanji »), cherche dans la bibliothèque 3 textes qui en contiennent, et
-  les envoie au front.
-- Un texte convient s'il contient **au moins un kanji à revoir** (quand la
-  table n'est pas vide) **et au moins un kanji nouveau**. Le reste peut être
-  déjà acquis, ça ne gêne pas.
+- **Pas d'ordre fixe.** Chacun retient les kanji à sa façon : l'apprentissage
+  doit rester souple. Les textes arrivent dans un ordre souple, et deux
+  personnes au même niveau ne connaissent pas forcément les mêmes kanji.
+- À la connexion, le backend lit les **kanji à revoir** de la personne (voir
+  « Suivi des kanji »), cherche dans la bibliothèque les textes qui en
+  contiennent, en **tire 3 au hasard** et les envoie au front, qui les affiche
+  dans l'ordre.
+- **Un tirage pondéré.** Un kanji noté « je ne le connais pas » a plus de
+  chances de revenir vite qu'un kanji noté « moyen ». C'est toujours du
+  hasard, mais orienté. Les deux deviennent acquis de la même façon, dès qu'ils
+  sont lus sans survol. Le poids exact se réglera à l'usage.
+- Un texte convient s'il contient **au moins un kanji à revoir** (quand il y en
+  a) **et au moins un kanji nouveau**. Le reste peut être déjà acquis, ça ne
+  gêne pas.
+- **Fin de palier.** Quand il ne reste plus de kanji nouveau dans le palier, on
+  n'exige plus de kanji nouveau : les textes ne contiennent plus que des kanji
+  à revoir et des kanji acquis.
+- **Pas d'historique des textes lus.** Les kanji à revoir suffisent à guider le
+  choix, et le hasard fait le reste. Un texte déjà lu peut revenir dans un
+  paquet suivant, ce n'est pas grave.
 - Exemple : un texte de 5 kanji, dont 2 à revoir, 2 jamais vus et 1 acquis.
   C'est un bon texte : il y a du nouveau.
 - La combinatoire n'est pas stricte. Il ne s'agit pas de couvrir toutes les
@@ -150,12 +175,14 @@ décor de chaque section.
 - Un kanji vu sans survol et laissé « je le connais » n'a pas besoin d'être
   remontré. Il peut retomber par hasard dans un texte, sans obligation.
 
-### La table des kanji à revoir
+### Les kanji à revoir
 
-- Un kanji **entre** dans la table quand il est noté « moyen » ou « je ne le
+- Un kanji **devient « à revoir »** quand il est noté « moyen » ou « je ne le
   connais pas » en fin de lecture, qu'il ait été survolé ou non.
-- Il en **sort** dès qu'il est revu sans survol et laissé « je le connais », ou
-  noté « je le connais ».
+- Sa ligne garde sa **dernière note**, « moyen » ou « je ne le connais pas ».
+  Elle sert au tirage des textes (voir « Choix des textes »).
+- Il **devient acquis** dès qu'il est revu sans survol et laissé « je le
+  connais », ou noté « je le connais ».
 - **Un retour par file d'attente, pas par calendrier.** On ne promet pas de
   jour précis (le lendemain, trois jours après) : une règle stricte ne pourrait
   pas toujours s'appliquer, faute de texte qui tombe juste. Un kanji de la
@@ -168,28 +195,53 @@ décor de chaque section.
 
 ### Acquisition
 
-- Un kanji passe « acquis » après **3 présentations sans survol**.
-- Chaque fois qu'il est vu sans survol et laissé « je le connais » en fin de
-  lecture, le compteur avance d'un.
-- S'il est noté « moyen » ou « je ne le connais pas », le compteur repart à
-  zéro et le kanji entre dans la table.
-- Un kanji acquis qui est survolé de nouveau, puis noté « moyen » ou « je ne le
-  connais pas », repasse « à revoir » et entre dans la table.
+- Un kanji est **acquis tout de suite** quand il est lu sans survol et laissé
+  « je le connais », ou noté « je le connais » en fin de lecture. Il n'y a pas
+  de compteur de présentations.
+- Un survol par erreur n'a donc pas de conséquence : noté « je le connais », le
+  kanji est acquis.
+- Un kanji acquis du palier en cours (voir « Niveau ») qui est survolé de
+  nouveau, puis noté « moyen » ou « je ne le connais pas », repasse « à
+  revoir ».
+
+### Ce qui est stocké : le palier en cours
+
+- On ne stocke que ce qu'on ne peut pas déduire. Garder pour toujours une ligne
+  par kanji acquis ferait jusqu'à 3 000 lignes par personne.
+- Pour chaque personne, on ne stocke que les kanji de son **palier en cours**,
+  c'est-à-dire de son niveau : ceux qui sont acquis et ceux qui sont à revoir.
+- Un kanji du palier qui n'a pas de ligne n'a jamais été rencontré : il est
+  nouveau.
+- Les kanji des paliers passés ne sont pas stockés : ils sont acquis
+  définitivement (voir « Niveau »).
+- Les kanji des paliers supérieurs ne sont pas stockés non plus : ils
+  n'apparaissent jamais dans les textes proposés (voir « Les textes »).
+- Au passage de niveau, on supprime les lignes du palier qu'on quitte. La table
+  d'une personne ne dépasse donc jamais la taille d'un niveau.
 
 ## Niveau
 
-- Le niveau est une approximation calée sur le JLPT : N5, puis N4 quand tous
-  les kanji N5 sont acquis, puis N3 quand N5 et N4 le sont, etc.
+- Le niveau est une approximation calée sur le JLPT. Chaque niveau est un
+  **palier** : N5, puis N4 quand tous les kanji N5 sont acquis, puis N3 quand
+  tous les kanji N4 le sont, etc.
+- **Une règle stricte.** Il faut que tous les kanji du palier soient acquis
+  pour passer au suivant. Le risque de blocage est faible : une seule lecture
+  sans survol suffit pour acquérir un kanji, et le tirage pondéré fait revenir
+  souvent les kanji difficiles.
 - Le niveau de départ vient de la question posée à l'inscription. Les kanji des
   niveaux inférieurs sont alors considérés comme **acquis d'emblée** : on voit
   mal quelqu'un connaître des kanji compliqués sans être passé par les kanji de
-  base, qui en sont souvent les radicaux. S'il en survole un et le note
-  « moyen » ou « je ne le connais pas », ce kanji entre dans la table comme les
-  autres.
+  base, qui en sont souvent les radicaux.
+- **Les paliers passés sont verrouillés.** Les kanji d'un niveau inférieur sont
+  acquis définitivement, qu'ils aient été appris ici ou qu'ils viennent du
+  niveau de départ. On peut toujours les survoler, par exemple pour vérifier un
+  kun'yomi : la fiche s'affiche, rien n'est masqué. Mais rien n'est enregistré.
+- Pourquoi : faire revenir en révision un kanji N5 chez une personne N2 n'a pas
+  de sens, et ça compliquerait la recherche de textes qui conviennent.
 - **Le niveau ne descend jamais.** Pas de *rollback*, ce serait dégradant. Le
   niveau est une porte qui décide quels nouveaux kanji on propose.
-- Exemple : une personne N4 survole un kanji N5. Ce kanji repasse « à revoir »
-  et revient dans la rotation, mais le niveau reste N4.
+- Exemple : une personne N4 survole un kanji N5. La fiche s'affiche, le kanji
+  reste acquis et le niveau reste N4.
 
 ## Kanji-dex
 
@@ -213,11 +265,6 @@ mieux quand c'est fun.
 
 ## Points ouverts
 
-- **Survol par erreur et acquisition** : un kanji survolé puis noté « je le
-  connais » n'entre pas dans la table. Mais compte-t-il comme une présentation
-  vers l'acquisition, ou remet-il le compteur à zéro ?
-- **« Moyen » ou « je ne le connais pas »** : les deux font entrer le kanji
-  dans la table. Faut-il les traiter différemment ?
 - **Langue de la traduction** : français, anglais, ou les deux ? Est-elle
   générée et relue avec le texte, dans la bibliothèque ?
 - **Objectif quotidien** : un texte ou les trois du paquet, et à quoi servent
@@ -226,12 +273,13 @@ mieux quand c'est fun.
   de textes pour toujours en trouver trois qui conviennent : reste à estimer
   combien il en faut par niveau. Il n'y a plus de liste officielle de kanji par
   niveau JLPT depuis 2010 : les listes courantes donnent environ 80 à 100 kanji
-  pour le N5.
+  pour le N5. Chaque kanji d'un palier doit aussi apparaître dans assez de
+  textes : sinon, il bloque le passage au niveau suivant.
 - **Profil et à propos sur la carte** : quelle île ou quel endroit pour
   chacun (Shikoku, Okinawa, autre chose) ?
 - **Évolution de la carte** : selon quoi le fond change (progression, saison,
   heure, autre) ?
-- **Enchaîner les textes** : comment la carte montre le texte suivant du paquet
-  et le bilan de la session après un texte.
+- **Enchaîner les textes** : comment la carte montre le passage d'un texte au
+  suivant. Il n'y a pas de bilan de session à montrer.
 - **Direction artistique** : la carte pose la base. Restent le style des
   textes, de l'écran de fin, de la streak et du kanji-dex.
