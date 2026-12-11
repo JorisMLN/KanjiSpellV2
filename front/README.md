@@ -45,6 +45,7 @@ C'est la phase 1 de la roadmap : la page d'accueil affiche un texte à lire. Lan
 - **Texte suivant** : une fois tous les kanji notés, ce bouton passe au texte suivant des mocks, puis revient au premier après le dernier. C'est provisoire, en attendant la carte. Les notes ne sont pas encore enregistrées : elles le seront en phase 2.
 - **Souris seulement** : sur écran tactile, rien ne se révèle. Le tactile et le mobile sont traités à part. Le geste est géré à un seul endroit, [`src/app/views/reading/reveal-hold.ts`](src/app/views/reading/reveal-hold.ts).
 - **Le style est provisoire** : couleurs, polices et taille du texte sont regroupées dans [`src/styles/_theme.scss`](src/styles/_theme.scss).
+- **La police du japonais** est Noto Serif JP, installée par le paquet `@fontsource-variable/noto-serif-jp` et servie avec le front : pas besoin de police japonaise sur la machine. Elle est chargée dans [`src/styles.scss`](src/styles.scss), et le navigateur ne télécharge que les morceaux dont le texte a besoin.
 
 La logique de la lecture (kanji révélés, notes, bilan) est dans [`src/app/views/reading/reading-session.ts`](src/app/views/reading/reading-session.ts), en fonctions pures. Les specs sont `lecture-texte` et `ecran-fin-lecture`, dans le change OpenSpec `lire-un-texte`.
 

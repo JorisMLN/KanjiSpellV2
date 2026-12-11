@@ -37,4 +37,4 @@ _Aucune : les capacités de la phase 0 (`catalogue-kanji`, `bibliotheque-textes`
 - `front/src/app/` : une première page, la lecture, avec ses composants, et la route par défaut qui l'affiche.
 - `front/public/mock/texts.json` et `kanji.json` : quelques textes N5 et les kanji qu'ils demandent.
 - Le catalogue et les textes sont lus par les services de la phase 0. La progression n'est pas utilisée.
-- Aucune nouvelle dépendance npm.
+- Une dépendance npm : `@fontsource-variable/noto-serif-jp`, la police Noto Serif JP hébergée avec le front (licence OFL-1.1).

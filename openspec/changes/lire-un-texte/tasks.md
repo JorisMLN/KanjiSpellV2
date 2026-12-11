@@ -22,6 +22,7 @@
 - [x] 4.1 Écrire les tests du composant qui affiche un texte : lignes et segments dans l'ordre ; segments à kanji en `<ruby>` avec la lecture masquée ; segments en kana sans directive ; aucune traduction dans le DOM ; une révélation affiche la lecture et les fiches de tous les kanji du mot (今日 : fiches de 今 et de 日) ; sur un mot révélé, la fiche s'affiche aussitôt au survol et se masque à la sortie, et la lecture reste visible ; révéler 毎日 laisse la lecture de 今日 masquée ; « Terminer la lecture » transmet les kanji révélés, y compris quand il n'y en a aucun. Vérifier qu'ils échouent avant l'implémentation.
 - [x] 4.2 Implémenter le composant avec la directive de 3.2 et la logique de 2.3. Vérifier que les tests de 4.1 passent.
 - [x] 4.3 Écrire les styles provisoires (design.md, décisions 5, 6, 10 et 11) : place de la lecture réservée par `visibility: hidden`, fiche en position absolue, kun'yomi avec okurigana en plus clair, vibration en CSS, repère immobile sous `prefers-reduced-motion: reduce`, police mincho du système, papier blanc et encre indigo, réglages typographiques regroupés en variables SCSS. Vérifier que `npx ng build` réussit sans avertissement de budget.
+- [x] 4.4 Ajouter Noto Serif JP, hébergée avec le front (`@fontsource-variable/noto-serif-jp`), en tête des polices du japonais (design.md, décision 11). Vérifier que `npx ng build` réussit sans avertissement de budget, que les tests passent, et que dans le navigateur le texte s'affiche en Noto Serif JP sans erreur dans la console.
 
 ## 5. Écran de fin
 

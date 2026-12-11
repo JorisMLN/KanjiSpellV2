@@ -1,3 +1,7 @@
+// Noto Serif JP, hébergée avec le front : un mincho garanti, même sans police
+// japonaise installée. Découpée par plages de caractères, elle ne charge que
+// les morceaux dont le texte affiché a besoin.
+@use '@fontsource-variable/noto-serif-jp';
 @use 'styles/theme';
 
 html,

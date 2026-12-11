@@ -125,9 +125,15 @@ La vibration est une animation CSS courte et en boucle (quelques pixels de dépl
 
 ### 11. Un style sobre et provisoire
 
-Papier blanc et encre indigo, en écho à la carte, sans la carte. Police japonaise à empattements (mincho) prise parmi les polices du système : `"Yu Mincho"`, `"Hiragino Mincho ProN"`, `"Noto Serif JP"`, puis `serif`. Texte grand et centré.
+Papier blanc et encre indigo, en écho à la carte, sans la carte. Texte grand et centré.
 - Raison : la direction artistique des textes et de l'écran de fin est un point ouvert. Ce style sert seulement à juger la lecture.
-- Alternative : une police web téléchargée. Rejetée pour l'instant : dépendance et requête de plus, pour un style qui changera.
+
+**Police : Noto Serif JP, hébergée avec le front.** Le japonais s'affiche en Noto Serif JP, une police à empattements (mincho), installée par le paquet npm `@fontsource-variable/noto-serif-jp` (licence OFL-1.1) et servie avec le front. Les mincho du système (`"Yu Mincho"`, `"Hiragino Mincho ProN"`) ne servent que de secours.
+- Raison : à l'essai, aucun mincho n'était installé sur la machine de développement. Windows n'a que Yu Gothic sans les polices japonaises supplémentaires, et le texte s'affichait donc en gothique. Une police hébergée donne le même rendu partout.
+- Version variable : un seul jeu de fichiers pour toutes les graisses, 7,8 Mo au total contre 100 Mo pour la version statique.
+- La police est découpée en 124 morceaux par plages de caractères. Le navigateur ne télécharge que ceux dont le texte affiché a besoin : 7 morceaux et 242 ko pour le premier texte mocké.
+- Alternative : les mincho du système seuls, choix d'abord retenu. Abandonnée, car le rendu dépendait des polices installées.
+- Alternative : Google Fonts. Rejetée : chaque visite enverrait une requête à un service tiers.
 
 ### 12. Une poignée de textes N5 de plus
 
