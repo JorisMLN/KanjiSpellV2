@@ -10,55 +10,55 @@ pas à l'usage, on n'aura pas passé de temps sur un back pour rien.
 Chaque étape devient un change OpenSpec quand on l'attaque. L'ordre peut bouger.
 Le détail de chaque fonctionnalité est dans [concept.md](concept.md).
 
-## Phase 0 — Mise en place
+## ~~Phase 0 — Mise en place~~
 
-- `openspec init` dans le dépôt.
-- Front en **Angular**.
-- **Format des données mockées.** On le pense dès maintenant comme ce que le
+- ~~`openspec init` dans le dépôt.~~
+- ~~Front en **Angular**.~~
+- ~~**Format des données mockées.** On le pense dès maintenant comme ce que le
   backend servira plus tard, pour que le passage au vrai back ne demande pas de
-  tout réécrire :
-  - **kanji** : caractère, on'yomi, kun'yomi, sens, niveau JLPT ;
-  - **textes** : texte, kanji contenus, niveau, thème, traduction ;
-  - **état de la personne** : niveau, statut et compteur de chaque kanji,
-    table des kanji à revoir, streak.
+  tout réécrire :~~
+  - ~~**kanji** : caractère, on'yomi, kun'yomi, sens, niveau JLPT ;~~
+  - ~~**textes** : texte, kanji contenus, niveau, thème, traduction ;~~
+  - ~~**état de la personne** : niveau, statut et compteur de chaque kanji,
+    table des kanji à revoir, streak.~~
 
-## Phase 1 — Le cœur : lire un texte
+## ~~Phase 1 — Le cœur : lire un texte~~
 
-Objectif : savoir si lire de cette façon est agréable et utile.
+~~Objectif : savoir si lire de cette façon est agréable et utile.~~
 
-- Afficher un texte de 3 lignes depuis le JSON.
-- Révéler un kanji : survol ou appui long, le kanji vibre, il faut tenir
-  1 seconde, puis sa lecture et son sens s'affichent.
-- « Terminer la lecture » et l'écran de fin : tous les kanji du texte, notés sur
+- ~~Afficher un texte de 3 lignes depuis le JSON.~~
+- ~~Révéler un kanji : survol, le kanji vibre, il faut tenir 1 seconde, puis sa
+  lecture et son sens s'affichent.~~
+- ~~« Terminer la lecture » et l'écran de fin : tous les kanji du texte, notés sur
   3 niveaux, les non révélés déjà notés « je le connais », et la traduction en
-  récapitulatif.
-- Une poignée de textes N5 mockés pour tester.
+  récapitulatif.~~
+- ~~Une poignée de textes N5 mockés pour tester.~~
 
-## Phase 2 — La boucle d'apprentissage, simulée côté front
+## ~~Phase 2 — La boucle d'apprentissage, simulée côté front~~
 
-Objectif : vérifier que la progression a du sens sur plusieurs sessions.
+~~Objectif : vérifier que la progression a du sens sur plusieurs sessions.~~
 
-- Statuts « acquis » et « à revoir ». Un kanji est acquis dès qu'il est lu
+- ~~Statuts « acquis » et « à revoir ». Un kanji est acquis dès qu'il est lu
   sans révélation ou noté « je le connais ». Seuls les kanji du palier en cours
-  sont stockés.
-- Choix du paquet de 3 textes avec la combinatoire souple : au moins un kanji à
+  sont stockés.~~
+- ~~Choix du paquet de 3 textes avec la combinatoire souple : au moins un kanji à
   revoir et au moins un kanji nouveau par texte, tirés au hasard, sans
   historique des textes lus. Le tirage est pondéré : un kanji « je ne le
-  connais pas » revient plus vite qu'un kanji « moyen ».
-- Après le 3ᵉ texte, un nouveau paquet arrive tout de suite, sans bilan de
-  session.
-- Niveau par paliers : niveau de départ, paliers passés verrouillés comme
+  connais pas » revient plus vite qu'un kanji « moyen ».~~
+- ~~Après le 3ᵉ texte, un nouveau paquet arrive tout de suite, sans bilan de
+  session.~~
+- ~~Niveau par paliers : niveau de départ, paliers passés verrouillés comme
   acquis, passage au palier suivant quand tous ses kanji sont acquis, niveau
-  qui ne descend jamais. Chaque personne reçoit les textes de son palier.
-- Écran de fin : les kanji des paliers passés apparaissent en plus petit, avec
-  leur fiche et la mention « acquis N5 », sans note.
-- Kanji du jour, en carte d'accueil.
-- Une quinzaine de textes N5 mockés, pour tester le tirage. Le passage de
+  qui ne descend jamais. Chaque personne reçoit les textes de son palier.~~
+- ~~Écran de fin : les kanji des paliers passés apparaissent en plus petit, avec
+  leur fiche et la mention « acquis N5 », sans note.~~
+- ~~Kanji du jour, en carte d'accueil.~~
+- ~~Une quinzaine de textes N5 mockés, pour tester le tirage. Le passage de
   niveau est vérifié par les tests unitaires : le hasard le rend trop long à
-  provoquer à la main.
-- L'état de la personne est gardé dans le navigateur, faute de back.
-- Cette logique est isolée dans le front : elle partira côté backend en
-  phase 5.
+  provoquer à la main.~~
+- ~~L'état de la personne est gardé dans le navigateur, faute de back.~~
+- ~~Cette logique est isolée dans le front : elle partira côté backend en
+  phase 5.~~
 
 ## Phase 3 — La carte du Japon comme interface
 
@@ -98,6 +98,17 @@ concept, ou on s'arrête.
   kanji à revoir, acquisition).
 - Le front lit l'API au lieu des fichiers JSON.
 - Piste : `72kou/equinoxe` gère déjà une streak et une collection.
+
+## Phase mobile — Le responsive et le tactile
+
+Menée à part, par un autre agent, en parallèle des autres phases. Les autres
+phases pensent d'abord à un navigateur d'ordinateur, à la souris.
+
+- Révéler un kanji par un appui long sur écran tactile : le kanji vibre, il
+  faut tenir 1 seconde, comme au survol. Le geste est géré à un seul endroit,
+  la directive de révélation (`front/src/app/views/reading/reveal-hold.ts`).
+- Le responsive : chaque écran s'adapte aux petits écrans (lecture, écran de
+  fin, carte d'accueil, puis la carte du Japon).
 
 ## En parallèle : la bibliothèque de textes
 
