@@ -182,16 +182,26 @@ describe('MapPage', () => {
     });
   });
 
-  describe('lieux à venir', () => {
-    const comingSoon = () => root.querySelector('app-coming-soon');
+  describe('lieux Kana et Kanji-dex', () => {
+    const placeSheet = () => root.querySelector('app-place-sheet');
 
     it('« Kana » affiche la feuille Kana, sans étiquette', async () => {
       await backToMap();
       label('Kana').click();
       fixture.detectChanges();
-      expect(comingSoon()?.querySelector('h1')?.textContent?.trim()).toBe('Kana');
-      expect(comingSoon()?.textContent).toContain('Bientôt');
+      expect(placeSheet()?.querySelector('h1')?.textContent?.trim()).toBe('Kana');
+      expect(placeSheet()?.querySelector('app-kana-tables [role="tab"]')).not.toBeNull();
+      expect(placeSheet()?.querySelector('app-kana-tables .kana')?.textContent?.trim()).toBe('あ');
+      expect(placeSheet()?.textContent).not.toContain('Bientôt');
       expect(labels()).toEqual([]);
+    });
+
+    it('« Kanji-dex » affiche la feuille Kanji-dex et « Bientôt »', async () => {
+      await backToMap();
+      label('Kanji-dex').click();
+      fixture.detectChanges();
+      expect(placeSheet()?.querySelector('h1')?.textContent?.trim()).toBe('Kanji-dex');
+      expect(placeSheet()?.textContent).toContain('Bientôt');
     });
 
     it('Échap revient à tout le Japon, avec les étiquettes', async () => {
@@ -200,14 +210,14 @@ describe('MapPage', () => {
       fixture.detectChanges();
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
       fixture.detectChanges();
-      expect(comingSoon()).toBeNull();
+      expect(placeSheet()).toBeNull();
       expect(transform()).toBe(OVERVIEW_TRANSFORM);
       expect(labels()).toEqual(['Lecture', 'Kana', 'Kanji-dex']);
     });
   });
 
   describe('trajet d’un lieu à un autre', () => {
-    const comingSoon = () => root.querySelector('app-coming-soon h1')?.textContent?.trim();
+    const placeSheet = () => root.querySelector('app-place-sheet h1')?.textContent?.trim();
     /** Ouvre Kana depuis la carte de navigation, avant de simuler les minuteurs. */
     const openKana = async (options: Parameters<typeof setUp>[0] = {}) => {
       await load(options);
@@ -219,7 +229,7 @@ describe('MapPage', () => {
       vi.useFakeTimers();
     };
     const shortcut = (name: string) => {
-      [...root.querySelectorAll<HTMLElement>('app-coming-soon .shortcut')].find((b) => b.textContent?.trim() === name)!.click();
+      [...root.querySelectorAll<HTMLElement>('app-place-sheet .shortcut')].find((b) => b.textContent?.trim() === name)!.click();
       fixture.detectChanges();
     };
     const elapse = (ms: number) => {
@@ -234,16 +244,16 @@ describe('MapPage', () => {
       shortcut('Kanji-dex');
       expect(transform()).toBe(OVERVIEW_TRANSFORM);
       expect(blurred()).toBe(false);
-      expect(comingSoon()).toBeUndefined();
+      expect(placeSheet()).toBeUndefined();
       expect(labels()).toEqual([]);
 
       elapse(CAMERA_MOVE_MS - 1);
       expect(transform()).toBe(OVERVIEW_TRANSFORM);
-      expect(comingSoon()).toBeUndefined();
+      expect(placeSheet()).toBeUndefined();
 
       elapse(1);
       expect(transform()).toBe(KANJI_DEX_TRANSFORM);
-      expect(comingSoon()).toBe('Kanji-dex');
+      expect(placeSheet()).toBe('Kanji-dex');
       expect(labels()).toEqual([]);
     });
 
@@ -256,11 +266,11 @@ describe('MapPage', () => {
       fixture.detectChanges();
       expect(progressSave).toHaveBeenCalledTimes(1);
       expect(transform()).toBe(OVERVIEW_TRANSFORM);
-      expect(root.querySelector('app-end-screen, app-coming-soon')).toBeNull();
+      expect(root.querySelector('app-end-screen, app-place-sheet')).toBeNull();
       expect(labels()).toEqual([]);
       elapse(CAMERA_MOVE_MS);
       expect(transform()).toBe(KANA_TRANSFORM);
-      expect(comingSoon()).toBe('Kana');
+      expect(placeSheet()).toBe('Kana');
     });
 
     it('de Kanji-dex, « Lecture » mène après le trajet au texte suivant, zoomé sur le Kantō', async () => {
@@ -279,7 +289,7 @@ describe('MapPage', () => {
       await openKana({ reducedMotion: true });
       shortcut('Kanji-dex');
       expect(transform()).toBe(KANJI_DEX_TRANSFORM);
-      expect(comingSoon()).toBe('Kanji-dex');
+      expect(placeSheet()).toBe('Kanji-dex');
     });
 
     it('annule le minuteur du trajet à la destruction de la page', async () => {

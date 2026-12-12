@@ -4,10 +4,12 @@
     <app-reading-page (leave)="goTo($event)" />
   }
   @case ('kana') {
-    <app-coming-soon place="kana" (leave)="goTo($event)" />
+    <app-place-sheet place="kana" (leave)="goTo($event)"><app-kana-tables /></app-place-sheet>
   }
   @case ('kanji-dex') {
-    <app-coming-soon place="kanji-dex" (leave)="goTo($event)" />
+    <app-place-sheet place="kanji-dex" (leave)="goTo($event)">
+      <p class="soon">Bientôt</p>
+    </app-place-sheet>
   }
 }
 @if (labels()) {

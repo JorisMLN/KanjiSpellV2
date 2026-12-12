@@ -1,9 +1,18 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ComingSoon } from './coming-soon';
+import { PlaceSheet } from './place-sheet';
 import { View } from './places';
 
-describe('ComingSoon', () => {
-  let fixture: ComponentFixture<ComingSoon>;
+@Component({
+  imports: [PlaceSheet],
+  template: `<app-place-sheet place="kana" (leave)="left.push($event)"><p class="content">Contenu du lieu</p></app-place-sheet>`,
+})
+class Host {
+  left: View[] = [];
+}
+
+describe('PlaceSheet', () => {
+  let fixture: ComponentFixture<PlaceSheet>;
   let host: HTMLElement;
   let left: View[];
 
@@ -11,7 +20,7 @@ describe('ComingSoon', () => {
   const button = (name: string) => buttons().find((b) => b.textContent?.trim() === name)!;
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ComingSoon);
+    fixture = TestBed.createComponent(PlaceSheet);
     fixture.componentRef.setInput('place', 'kana');
     left = [];
     fixture.componentInstance.leave.subscribe((view) => left.push(view));
@@ -19,9 +28,16 @@ describe('ComingSoon', () => {
     host = fixture.nativeElement;
   });
 
-  it('affiche le nom de la section et « Bientôt » sur une feuille', () => {
+  it('affiche le nom de la section sur une feuille', () => {
     expect(host.querySelector('.sheet h1')?.textContent?.trim()).toBe('Kana');
-    expect(host.querySelector('.sheet')?.textContent).toContain('Bientôt');
+  });
+
+  it('place le contenu projeté entre le titre et les actions', () => {
+    const projected = TestBed.createComponent(Host);
+    projected.detectChanges();
+    const sheet = projected.nativeElement.querySelector('.sheet') as HTMLElement;
+    const order = [...sheet.children].map((child) => child.tagName === 'H1' ? 'titre' : child.classList.contains('actions') ? 'actions' : child.textContent?.trim());
+    expect(order).toEqual(['titre', 'Contenu du lieu', 'actions']);
   });
 
   it('propose de revenir à la carte et d’aller vers les deux autres lieux', () => {

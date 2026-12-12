@@ -1,0 +1,30 @@
+<div class="tabs" role="tablist">
+  @for (item of scripts; track item.id) {
+    <button
+      type="button"
+      role="tab"
+      class="tab"
+      [attr.aria-selected]="script() === item.id"
+      (click)="script.set(item.id)"
+    >{{ item.label }}</button>
+  }
+</div>
+<div class="sections">
+  @for (section of sections; track section.title) {
+    <section class="section">
+      <h2 class="section-title">{{ section.title }}</h2>
+      <div class="grid" [style.grid-template-columns]="'repeat(' + section.columns + ', 1fr)'">
+        @for (cell of section.cells; track $index) {
+          @if (cell) {
+            <div class="cell">
+              <span class="kana" lang="ja">{{ cell[script()] }}</span>
+              <span class="romaji">{{ cell.romaji }}</span>
+            </div>
+          } @else {
+            <div class="cell empty"></div>
+          }
+        }
+      </div>
+    </section>
+  }
+</div>

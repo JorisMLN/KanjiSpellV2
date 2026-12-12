@@ -10,20 +10,30 @@
   box-sizing: border-box;
 }
 
+// Taille fixe, pour accueillir les tableaux : le titre et les actions restent
+// visibles, seul le contenu défile.
 .sheet {
   @include theme.sheet;
+  display: flex;
+  flex-direction: column;
+  width: min(64rem, calc(100vw - 6rem));
+  height: min(44rem, calc(100vh - 4rem));
+  max-height: none;
+  overflow: hidden;
   text-align: center;
 }
 
-.title {
-  margin: 0 0 0.5rem;
-  font-size: 2rem;
-  font-weight: 500;
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin-bottom: 1.5rem;
 }
 
-.soon {
-  margin: 0 0 1.5rem;
-  color: theme.$ink-soft;
+.title {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  font-weight: 500;
 }
 
 .actions {

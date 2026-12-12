@@ -2,9 +2,10 @@ import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { AccountService } from '../../core/account.service';
 import { LearningLoopService } from '../../core/learning-loop.service';
 import { REDUCED_MOTION } from '../../core/tokens';
+import { KanaTables } from '../kana/kana-tables';
 import { ReadingPage } from '../reading/reading-page';
-import { ComingSoon } from './coming-soon';
 import { CAMERA_MOVE_MS, JapanMap } from './japan-map';
+import { PlaceSheet } from './place-sheet';
 import { View } from './places';
 
 /**
@@ -14,7 +15,7 @@ import { View } from './places';
  */
 @Component({
   selector: 'app-map-page',
-  imports: [ComingSoon, JapanMap, ReadingPage],
+  imports: [JapanMap, KanaTables, PlaceSheet, ReadingPage],
   templateUrl: './map-page.html',
   styleUrl: './map-page.scss',
   // Une boucle d'apprentissage par session : détruite avec la page, à la déconnexion.
