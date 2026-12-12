@@ -4,8 +4,8 @@
   @if (welcome(); as welcome) {
     <app-welcome-card [entry]="welcome.entry" [returning]="welcome.returning" (dismiss)="dismissWelcome()" />
   } @else if (currentText(); as text) {
-    <section class="sheet">
-      @if (revealed(); as revealedKanji) {
+    @if (revealed(); as revealedKanji) {
+      <section class="sheet">
         <app-end-screen
           [text]="text"
           [catalogue]="library.catalogue"
@@ -14,10 +14,10 @@
           (next)="nextText($event)"
           (leave)="leaveTo($event)"
         />
-      } @else {
-        <app-text-view [text]="text" [catalogue]="library.catalogue" (finish)="finishReading($event)" />
-      }
-    </section>
+      </section>
+    } @else {
+      <app-text-view [text]="text" [catalogue]="library.catalogue" (finish)="finishReading($event)" />
+    }
   } @else {
     <p class="status">La bibliothèque n'a pas encore de texte pour ton niveau.</p>
   }

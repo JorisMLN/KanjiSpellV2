@@ -16,13 +16,14 @@ describe('TextView', () => {
   const lines = () => [...root.querySelectorAll<HTMLElement>('.line')];
   const words = () => [...root.querySelectorAll<HTMLElement>('.word')];
   const word = (base: string, nth = 0) => words().filter((w) => w.querySelector('ruby')?.firstChild?.textContent === base)[nth];
-  /** Le texte tel qu'on le lit, sans les lectures ni les fiches. */
+  /** Le texte tel qu'on le lit, sans les lectures. */
   const visibleText = (element: HTMLElement) => {
     const clone = element.cloneNode(true) as HTMLElement;
-    clone.querySelectorAll('rt, .cards').forEach((hidden) => hidden.remove());
+    clone.querySelectorAll('rt').forEach((hidden) => hidden.remove());
     return clone.textContent;
   };
-  const cards = (element: HTMLElement) => [...element.querySelectorAll('app-kanji-card .card-kanji')].map((c) => c.textContent);
+  /** Les kanji des fiches affichées au-dessus de la feuille, dans l'ordre. */
+  const cards = () => [...root.querySelectorAll('.revealed-cards app-kanji-card .card-kanji')].map((c) => c.textContent);
   const fire = (element: HTMLElement, type: 'mouseenter' | 'mouseleave') => {
     element.dispatchEvent(new MouseEvent(type));
     fixture.detectChanges();
@@ -60,7 +61,7 @@ describe('TextView', () => {
       render(TEXT_CAR);
       expect(words().map((w) => w.querySelector('rt')?.textContent)).toEqual(['きょう', 'くるま', 'やま', 'い']);
       expect(words().some((w) => w.classList.contains('revealed'))).toBe(false);
-      expect(root.querySelector('.cards')).toBeNull();
+      expect(cards()).toEqual([]);
     });
 
     it('laisse les segments en kana sans révélation', () => {
@@ -70,7 +71,8 @@ describe('TextView', () => {
       fire(kana, 'mouseenter');
       vi.advanceTimersByTime(2000);
       fixture.detectChanges();
-      expect(root.querySelector('.holding, .revealed, .cards')).toBeNull();
+      expect(root.querySelector('.holding, .revealed')).toBeNull();
+      expect(cards()).toEqual([]);
     });
 
     it('ne met jamais la traduction dans la page', () => {
@@ -81,35 +83,48 @@ describe('TextView', () => {
   });
 
   describe('révélation', () => {
-    it('affiche la lecture et la fiche du mot au bout d’une seconde', () => {
+    it('affiche la lecture du mot, et sa fiche au-dessus de la feuille, au bout d’une seconde', () => {
       render(TEXT_CAR);
       hold(word('車'));
       expect(word('車').classList.contains('revealed')).toBe(true);
-      expect(cards(word('車'))).toEqual(['車']);
+      expect(cards()).toEqual(['車']);
     });
 
     it('révèle un mot de plusieurs kanji d’un bloc, avec la fiche de chacun', () => {
       render(TEXT_CAR);
       hold(word('今日'));
       expect(word('今日').classList.contains('revealed')).toBe(true);
-      expect(cards(word('今日'))).toEqual(['今', '日']);
+      expect(cards()).toEqual(['今', '日']);
     });
 
-    it('masque la fiche quand le pointeur part, et garde la lecture', () => {
+    it('garde la fiche et la lecture quand le pointeur part', () => {
       render(TEXT_CAR);
       hold(word('車'));
       fire(word('車'), 'mouseleave');
-      expect(cards(word('車'))).toEqual([]);
+      expect(cards()).toEqual(['車']);
       expect(word('車').classList.contains('revealed')).toBe(true);
     });
 
-    it('réaffiche aussitôt la fiche d’un mot révélé, sans vibration', () => {
+    it('ne fait ni vibrer le mot ni doubler la fiche quand le pointeur revient sur un mot révélé', () => {
       render(TEXT_CAR);
       hold(word('車'));
       fire(word('車'), 'mouseleave');
       fire(word('車'), 'mouseenter');
-      expect(cards(word('車'))).toEqual(['車']);
+      expect(cards()).toEqual(['車']);
       expect(word('車').classList.contains('holding')).toBe(false);
+    });
+
+    it('met les fiches du mot le plus récent en premier', () => {
+      render(TEXT_CAR);
+      hold(word('車'));
+      hold(word('今日'));
+      expect(cards()).toEqual(['今', '日', '車']);
+    });
+
+    it('ne met aucune fiche dans les mots', () => {
+      render(TEXT_CAR);
+      hold(word('車'));
+      expect(root.querySelector('.word app-kanji-card')).toBeNull();
     });
 
     it('ne révèle que le mot survolé quand un kanji est dans deux mots', () => {
@@ -123,8 +138,25 @@ describe('TextView', () => {
       hold(word('車'));
       render(TEXT_DAILY);
       expect(root.querySelector('.revealed')).toBeNull();
+      expect(cards()).toEqual([]);
       finish();
       expect([...finished!]).toEqual([]);
+    });
+  });
+
+  describe('mise en page', () => {
+    it('pose les lignes et « Terminer la lecture » sur la feuille', () => {
+      render(TEXT_CAR);
+      const sheet = root.querySelector('.sheet')!;
+      expect(sheet.querySelector('.text')).not.toBeNull();
+      expect(sheet.querySelector('button.finish')).not.toBeNull();
+    });
+
+    it('pose la rangée de fiches hors de la feuille', () => {
+      render(TEXT_CAR);
+      hold(word('車'));
+      expect(root.querySelector('.revealed-cards')).not.toBeNull();
+      expect(root.querySelector('.sheet .revealed-cards')).toBeNull();
     });
   });
 

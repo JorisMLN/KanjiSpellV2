@@ -1,10 +1,52 @@
 @use '../../../styles/theme';
 
+// Deux blocs de taille fixe, centrés : la rangée des fiches, puis la feuille.
+// Rien ne bouge quand une fiche apparaît ou qu'un mot se révèle.
+$width: min(56rem, calc(100vw - 6rem));
+
 :host {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3rem;
+  gap: 1.5rem;
+}
+
+// La hauteur est réservée. Les fiches sont posées sur le bas de la rangée, et
+// celles de trop débordent vers le haut sans pousser la feuille.
+.revealed-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-end;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: $width;
+  height: 10rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.revealed-card {
+  padding: 0.4rem 0.7rem;
+  color: theme.$ink;
+  background: theme.$paper-raised;
+  border: 1px solid rgba(theme.$ink, 0.15);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(theme.$ink, 0.12);
+}
+
+// Une taille fixe, la même pour tous les textes. Seul le texte défile.
+.sheet {
+  @include theme.sheet;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: $width;
+  // 3 lignes de texte, avec leur lecture réservée, et le bouton tiennent dans
+  // 30rem sans défiler.
+  height: min(30rem, calc(100vh - 14rem));
+  overflow: hidden;
 }
 
 .text {
@@ -15,12 +57,14 @@
   font-size: theme.$text-size;
   line-height: theme.$text-line-height;
   color: theme.$ink;
+  // Centré dans la feuille, et défile seul quand il ne tient pas.
+  min-height: 0;
+  margin-block: auto;
+  overflow: auto;
 }
 
-// Un bloc en ligne : la vibration a besoin d'un élément transformable, et la
-// fiche se place par rapport au mot.
+// Un bloc en ligne : la vibration a besoin d'un élément transformable.
 .word {
-  position: relative;
   display: inline-block;
   cursor: default;
 }
@@ -70,20 +114,7 @@ rt {
   }
 }
 
-// Les fiches, sous le mot, en surimpression : elles ne déplacent pas le texte.
-.cards {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  z-index: 1;
-  display: flex;
-  gap: 0.75rem;
-  transform: translateX(-50%);
-  font-size: 1rem;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-
 .finish {
+  flex: none;
   @include theme.button;
 }

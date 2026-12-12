@@ -1,7 +1,7 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
+import { Component, computed, input, linkedSignal, output } from '@angular/core';
 import { KanjiEntry, ReadingText, Segment } from '../../core/models';
 import { KanjiCard } from './kanji-card';
-import { EMPTY_READING, SegmentPosition, isSegmentRevealed, revealSegment } from './reading-session';
+import { EMPTY_READING, isSegmentRevealed, recentKanji, revealSegment } from './reading-session';
 import { RevealHold } from './reveal-hold';
 
 /**
@@ -24,28 +24,17 @@ export class TextView {
 
   /** Ce que la lecture a révélé. Repart de zéro à chaque nouveau texte. */
   protected readonly reading = linkedSignal({ source: this.text, computation: () => EMPTY_READING });
-  /** Le mot à kanji sous le pointeur. */
-  protected readonly hovered = linkedSignal<ReadingText, SegmentPosition | null>({
-    source: this.text,
-    computation: () => null,
-  });
+  /** Les fiches des kanji révélés, au-dessus de la feuille : la plus récente d'abord. */
+  protected readonly shownCards = computed(() =>
+    recentKanji(this.reading(), this.text()).flatMap((character) => this.catalogue().get(character) ?? []),
+  );
 
   protected isRevealed(line: number, segment: number): boolean {
     return isSegmentRevealed(this.reading(), { line, segment });
   }
 
-  protected isHovered(line: number, segment: number): boolean {
-    const hovered = this.hovered();
-    return hovered?.line === line && hovered.segment === segment;
-  }
-
   protected reveal(line: number, segment: number, content: Segment): void {
     this.reading.update((state) => revealSegment(state, { line, segment }, content));
-  }
-
-  /** Les fiches des kanji d'un mot, dans l'ordre du mot. */
-  protected entries(content: Segment): KanjiEntry[] {
-    return (content.kanji ?? []).flatMap((character) => this.catalogue().get(character) ?? []);
   }
 
   protected finishReading(): void {

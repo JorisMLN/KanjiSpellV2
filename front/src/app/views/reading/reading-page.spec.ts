@@ -64,10 +64,10 @@ describe('ReadingPage', () => {
     await new Promise((resolve) => setTimeout(resolve));
     fixture.detectChanges();
   };
-  /** Le texte affiché, sans les lectures ni les fiches. */
+  /** Le texte affiché, sans les lectures. */
   const shownText = () => {
     const clone = root.querySelector('app-text-view .text')?.cloneNode(true) as HTMLElement | undefined;
-    clone?.querySelectorAll('rt, .cards').forEach((hidden) => hidden.remove());
+    clone?.querySelectorAll('rt').forEach((hidden) => hidden.remove());
     return clone?.textContent ?? null;
   };
   const click = (selector: string) => {
@@ -239,10 +239,11 @@ describe('ReadingPage', () => {
   });
 
   describe('conteneur et sortie', () => {
-    it('pose le texte, puis l’écran de fin, dans un conteneur', async () => {
+    it('laisse la feuille de la lecture à la vue du texte, puis pose l’écran de fin dans celle de la page', async () => {
       await load();
       click('app-welcome-card');
-      expect(root.querySelector('.sheet app-text-view')).not.toBeNull();
+      expect(root.querySelector('app-text-view .sheet')).not.toBeNull();
+      expect(root.querySelector('.sheet app-text-view')).toBeNull();
       click('button.finish');
       expect(root.querySelector('.sheet app-end-screen')).not.toBeNull();
     });

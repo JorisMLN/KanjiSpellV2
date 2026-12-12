@@ -5,6 +5,7 @@ import {
   isSegmentRevealed,
   rate,
   readingResult,
+  recentKanji,
   revealSegment,
 } from './reading-session';
 import { AT, TEXT_CAR, TEXT_DAILY } from './testing/fixtures';
@@ -48,6 +49,25 @@ describe('reading-session', () => {
       revealSegment(EMPTY_READING, AT.car.kuruma, segmentAt(TEXT_CAR, AT.car.kuruma));
       expect(EMPTY_READING.revealedKanji.size).toBe(0);
       expect(isSegmentRevealed(EMPTY_READING, AT.car.kuruma)).toBe(false);
+    });
+  });
+
+  describe('fiches des kanji révélés', () => {
+    const revealAll = (text: typeof TEXT_CAR, ...positions: { line: number; segment: number }[]) =>
+      positions.reduce((state, at) => revealSegment(state, at, segmentAt(text, at)), EMPTY_READING);
+
+    it('ne donne aucun kanji quand aucun mot n’est révélé', () => {
+      expect(recentKanji(EMPTY_READING, TEXT_CAR)).toEqual([]);
+    });
+
+    it('met les kanji du mot le plus récent en premier, dans l’ordre du mot', () => {
+      const state = revealAll(TEXT_CAR, AT.car.kuruma, AT.car.kyou);
+      expect(recentKanji(state, TEXT_CAR)).toEqual(['今', '日', '車']);
+    });
+
+    it('ne donne qu’une fois un kanji révélé dans deux mots', () => {
+      const state = revealAll(TEXT_DAILY, AT.daily.mainichi, AT.daily.kyou);
+      expect(recentKanji(state, TEXT_DAILY)).toEqual(['今', '日', '毎']);
     });
   });
 

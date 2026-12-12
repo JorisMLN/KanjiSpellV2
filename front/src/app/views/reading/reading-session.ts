@@ -47,6 +47,19 @@ export function revealSegment(state: ReadingState, position: SegmentPosition, se
 }
 
 /**
+ * Les kanji des fiches affichées : ceux du mot révélé le plus récent d'abord,
+ * dans l'ordre du mot, puis ceux des mots plus anciens. Un kanji n'a qu'une
+ * fiche, à sa première place.
+ */
+export function recentKanji(state: ReadingState, text: ReadingText): string[] {
+  const kanji = [...state.revealedSegments].reverse().flatMap((segmentKey) => {
+    const [line, segment] = segmentKey.split(':').map(Number);
+    return text.lines[line][segment].kanji ?? [];
+  });
+  return [...new Set(kanji)];
+}
+
+/**
  * Notes de départ de l'écran de fin, pour les kanji à noter (ceux du palier en
  * cours) : « je le connais » pour un kanji non révélé, aucune note pour un
  * kanji révélé.
