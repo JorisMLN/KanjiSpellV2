@@ -48,18 +48,18 @@ Un clic sur l'étiquette « Lecture » SHALL zoomer sur le Kantō et afficher le
 - **WHEN** la personne a déjà fait partir la carte d'accueil, puis revient à la lecture depuis la carte
 - **THEN** le texte s'affiche directement, sans carte d'accueil
 
-### Requirement: Lieux à venir
-Un clic sur l'étiquette « Kana » ou « Kanji-dex » SHALL zoomer sur l'île de la section et afficher une feuille de papier avec le nom de la section et la mention « Bientôt ». Le contenu de ces sections n'existe pas encore.
+### Requirement: Ouvrir Kana et Kanji-dex
+Un clic sur l'étiquette « Kana » SHALL zoomer sur Hokkaido et ouvrir la section Kana sur une feuille de papier. Un clic sur l'étiquette « Kanji-dex » SHALL zoomer sur Kyushu et afficher une feuille de papier avec le nom de la section et la mention « Bientôt » : le contenu du kanji-dex n'existe pas encore.
 
 #### Scenario: Ouvrir les kana
 - **WHEN** la personne clique sur « Kana »
-- **THEN** la caméra zoome sur Hokkaido, et une feuille affiche « Kana » et « Bientôt »
+- **THEN** la caméra zoome sur Hokkaido, et une feuille affiche « Kana » avec les tableaux des kana
 
 #### Scenario: Ouvrir le kanji-dex
 - **WHEN** la personne clique sur « Kanji-dex »
 - **THEN** la caméra zoome sur Kyushu, et une feuille affiche « Kanji-dex » et « Bientôt »
 
-### Requirement: Revenir à la carte depuis un lieu à venir
+### Requirement: Revenir à la carte depuis Kana ou Kanji-dex
 Depuis le lieu Kana ou Kanji-dex, la personne SHALL pouvoir revenir à la carte de navigation de trois façons : le bouton « Revenir à la carte » de la feuille, un clic sur la carte floutée autour de la feuille, ou la touche Échap. Un clic sur la feuille elle-même SHALL ne pas quitter le lieu.
 
 #### Scenario: Bouton de la feuille
@@ -79,7 +79,7 @@ Depuis le lieu Kana ou Kanji-dex, la personne SHALL pouvoir revenir à la carte 
 - **THEN** la feuille Kana reste affichée
 
 ### Requirement: Raccourcis entre lieux
-La feuille de chaque lieu à venir SHALL proposer un lien vers chacun des deux autres lieux, à côté de « Revenir à la carte ». Le lieu Kana propose « Lecture » et « Kanji-dex » ; le lieu Kanji-dex propose « Lecture » et « Kana ». Un lien SHALL mener au lieu choisi en passant par la carte entière.
+La feuille des lieux Kana et Kanji-dex SHALL proposer un lien vers chacun des deux autres lieux, à côté de « Revenir à la carte ». Le lieu Kana propose « Lecture » et « Kanji-dex » ; le lieu Kanji-dex propose « Lecture » et « Kana ». Un lien SHALL mener au lieu choisi en passant par la carte entière.
 
 #### Scenario: Des kana au kanji-dex
 - **WHEN** la personne est sur le lieu Kana et clique sur « Kanji-dex »

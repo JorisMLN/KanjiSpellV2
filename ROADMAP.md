@@ -79,7 +79,7 @@ Le détail de chaque fonctionnalité est dans [concept.md](concept.md).
 ## Phase 4 — Les sections et la gamification
 
 - Kanji-dex (Kyushu) : la collection des kanji acquis.
-- Kana (Hokkaido) : hiragana et katakana, en consultation passive.
+- ~~Kana (Hokkaido) : hiragana et katakana, en consultation passive.~~
 - Inscription : disclaimer sur les kana, question de niveau non académique,
   explication de la révélation.
 - Daily et streak.
