@@ -27,7 +27,7 @@ interface Welcome {
  * paquet est tiré après le dernier texte. L'état vit ici, et non dans la page
  * de lecture, pour survivre aux allers-retours entre les lieux de la carte.
  */
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class LearningLoopService {
   private readonly textLibrary = inject(TextLibraryService);
   private readonly kanjiCatalog = inject(KanjiCatalogService);

@@ -1,4 +1,5 @@
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { AccountService } from '../../core/account.service';
 import { LearningLoopService } from '../../core/learning-loop.service';
 import { REDUCED_MOTION } from '../../core/tokens';
 import { ReadingPage } from '../reading/reading-page';
@@ -15,8 +16,12 @@ import { View } from './places';
   selector: 'app-map-page',
   imports: [ComingSoon, JapanMap, ReadingPage],
   templateUrl: './map-page.html',
+  styleUrl: './map-page.scss',
+  // Une boucle d'apprentissage par session : détruite avec la page, à la déconnexion.
+  providers: [LearningLoopService],
 })
 export class MapPage {
+  protected readonly account = inject(AccountService);
   private readonly loop = inject(LearningLoopService);
   private readonly reducedMotion = inject(REDUCED_MOTION);
 

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DailyKanjiService } from '../../core/daily-kanji.service';
 import { KanjiCatalogService } from '../../core/kanji-catalog.service';
+import { LearningLoopService } from '../../core/learning-loop.service';
 import { progressOf, text } from '../../core/learning/testing/builders';
 import { DailyKanji, KanjiEntry, KanjiRating, Progress, ReadingText } from '../../core/models';
 import { ProgressService } from '../../core/progress.service';
@@ -35,6 +36,7 @@ describe('ReadingPage', () => {
     dailySave = vi.fn();
     TestBed.configureTestingModule({
       providers: [
+        LearningLoopService,
         { provide: TextLibraryService, useValue: { getAll: options.texts ?? (() => Promise.resolve(LIBRARY)) } },
         { provide: KanjiCatalogService, useValue: { getAll: options.catalogue ?? (() => Promise.resolve(CATALOGUE)) } },
         {

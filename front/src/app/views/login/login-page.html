@@ -1,0 +1,10 @@
+<app-japan-map view="overview" />
+<div class="veil" aria-hidden="true"></div>
+<section class="block">
+  <img class="logo" src="brand/logo-full.png" alt="KanjiSpell" />
+  <form (submit)="enter(); $event.preventDefault()">
+    <label for="pseudo">Ton pseudo</label>
+    <input id="pseudo" type="text" autocomplete="off" [value]="pseudo()" (input)="pseudo.set($any($event.target).value)" />
+    <button type="submit" [disabled]="empty()">Entrer</button>
+  </form>
+</section>

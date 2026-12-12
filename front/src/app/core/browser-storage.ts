@@ -31,6 +31,15 @@ export function writeJson(key: string, value: unknown): void {
   }
 }
 
+/** Efface une valeur gardée. */
+export function removeStored(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch (error) {
+    console.warn(`Le stockage du navigateur n'a pas pu être effacé (${key}).`, error);
+  }
+}
+
 /** Une valeur est-elle gardée sous cette clé ? */
 export function hasStored(key: string): boolean {
   try {

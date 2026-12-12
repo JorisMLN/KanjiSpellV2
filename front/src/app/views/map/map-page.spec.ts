@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { AccountService } from '../../core/account.service';
 import { DailyKanjiService } from '../../core/daily-kanji.service';
 import { KanjiCatalogService } from '../../core/kanji-catalog.service';
 import { progressOf, text } from '../../core/learning/testing/builders';
@@ -22,9 +23,11 @@ describe('MapPage', () => {
   let fixture: ComponentFixture<MapPage>;
   let root: HTMLElement;
   let progressSave: ReturnType<typeof vi.fn>;
+  let logout: ReturnType<typeof vi.fn>;
 
   const setUp = (options: { texts?: typeof LIBRARY; progress?: () => Promise<Progress>; hang?: boolean; reducedMotion?: boolean } = {}) => {
     progressSave = vi.fn();
+    logout = vi.fn();
     TestBed.configureTestingModule({
       providers: [
         {
@@ -37,6 +40,7 @@ describe('MapPage', () => {
           useValue: { get: options.progress ?? (() => Promise.resolve(progressOf())), save: progressSave, hasSavedProgress: () => false },
         },
         { provide: DailyKanjiService, useValue: { get: () => null, save: vi.fn() } },
+        { provide: AccountService, useValue: { logout } },
         { provide: RANDOM, useValue: () => 0 },
         { provide: TODAY, useValue: () => '2026-12-11' },
         { provide: REDUCED_MOTION, useValue: options.reducedMotion ?? false },
@@ -146,6 +150,35 @@ describe('MapPage', () => {
       expect(transform()).toBe(KANA_TRANSFORM);
       expect(blurred()).toBe(true);
       expect(labels()).toEqual([]);
+    });
+  });
+
+  describe('déconnexion', () => {
+    const logoutButton = () => root.querySelector<HTMLButtonElement>('button.logout');
+
+    it('est absente pendant la carte d’accueil et la lecture', async () => {
+      await load();
+      expect(logoutButton()).toBeNull();
+      click('app-welcome-card');
+      expect(logoutButton()).toBeNull();
+    });
+
+    it('« Se déconnecter » est présent sur la carte de navigation', async () => {
+      await backToMap();
+      expect(logoutButton()?.textContent?.trim()).toBe('Se déconnecter');
+    });
+
+    it('est absente dans le lieu Kana', async () => {
+      await backToMap();
+      label('Kana').click();
+      fixture.detectChanges();
+      expect(logoutButton()).toBeNull();
+    });
+
+    it('un clic sur « Se déconnecter » déconnecte le compte', async () => {
+      await backToMap();
+      logoutButton()!.click();
+      expect(logout).toHaveBeenCalledTimes(1);
     });
   });
 

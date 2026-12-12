@@ -10,3 +10,6 @@
     <app-coming-soon place="kanji-dex" (leave)="goTo($event)" />
   }
 }
+@if (labels()) {
+  <button type="button" class="logout" (click)="account.logout()">Se déconnecter</button>
+}

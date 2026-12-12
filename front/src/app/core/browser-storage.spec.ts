@@ -1,4 +1,4 @@
-import { hasStored, readJson, writeJson } from './browser-storage';
+import { hasStored, readJson, removeStored, writeJson } from './browser-storage';
 
 describe('browser-storage', () => {
   beforeEach(() => localStorage.clear());
@@ -42,6 +42,23 @@ describe('browser-storage', () => {
       throw new Error('quota dépassé');
     });
     expect(() => writeJson('cle', 1)).not.toThrow();
+    expect(warn).toHaveBeenCalled();
+  });
+
+  it('efface une valeur gardée, sans toucher aux autres', () => {
+    writeJson('cle', 1);
+    writeJson('autre', 2);
+    removeStored('cle');
+    expect(hasStored('cle')).toBe(false);
+    expect(readJson('autre')).toBe(2);
+  });
+
+  it("ne plante pas quand le stockage refuse l'effacement", () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
+      throw new Error('stockage refusé');
+    });
+    expect(() => removeStored('cle')).not.toThrow();
     expect(warn).toHaveBeenCalled();
   });
 });

@@ -8,7 +8,7 @@ Chaque tâche suit le TDD de CLAUDE.md : le test d'abord, vu en échec, puis le 
 
 ## 1. Le compte
 
-- [ ] 1.1 Créer `front/src/app/core/account.service.ts` (design.md, décision 1) :
+- [x] 1.1 Créer `front/src/app/core/account.service.ts` (design.md, décision 1) :
   - le signal `id` ;
   - `login(pseudo)` et `logout()` ;
   - la clé `kanjispell.account` ;
@@ -23,27 +23,27 @@ Chaque tâche suit le TDD de CLAUDE.md : le test d'abord, vu en échec, puis le 
   - `storageKey('kanjispell.progress')` donne `'kanjispell.progress.kenji'`, et lève une erreur sans compte.
 
   `logout()` efface la clé par `removeStored` de `browser-storage.ts`, qui avertit au lieu de lever une erreur quand le navigateur refuse le stockage, comme `readJson` et `writeJson`. Vérifié par `browser-storage.spec.ts`.
-- [ ] 1.2 Faire lire et écrire à `ProgressService` la clé du compte connecté (design.md, décision 2). Dans `progress.service.spec.ts`, les tests existants connectent un compte avant chaque test et lisent la clé du compte. Vérifié par les tests existants et par trois nouveaux tests :
+- [x] 1.2 Faire lire et écrire à `ProgressService` la clé du compte connecté (design.md, décision 2). Dans `progress.service.spec.ts`, les tests existants connectent un compte avant chaque test et lisent la clé du compte. Vérifié par les tests existants et par trois nouveaux tests :
   - la progression gardée sous l'ancienne clé `kanjispell.progress` n'est pas lue : la source de données est demandée ;
   - la progression de `kenji` n'est pas lue pour `aiko` ;
   - `hasSavedProgress()` est vrai pour `kenji` et faux pour `aiko`.
-- [ ] 1.3 Faire de même pour `DailyKanjiService`. Vérifié par `daily-kanji.service.spec.ts` :
+- [x] 1.3 Faire de même pour `DailyKanjiService`. Vérifié par `daily-kanji.service.spec.ts` :
   - le kanji du jour est gardé sous `kanjispell.daily.kenji` ;
   - celui de `kenji` n'est pas lu pour `aiko` ;
   - l'ancienne clé `kanjispell.daily` n'est pas lue.
 
 ## 2. Une boucle d'apprentissage par session
 
-- [ ] 2.1 Retirer `providedIn: 'root'` de `LearningLoopService` et le déclarer dans les `providers` de `MapPage` (design.md, décision 3). `reading-page.spec.ts` et `learning-loop.service.spec.ts` ajoutent `LearningLoopService` à leurs `providers`. Vérifié : toute la suite passe, sans autre changement dans ces tests.
+- [x] 2.1 Retirer `providedIn: 'root'` de `LearningLoopService` et le déclarer dans les `providers` de `MapPage` (design.md, décision 3). `reading-page.spec.ts` et `learning-loop.service.spec.ts` ajoutent `LearningLoopService` à leurs `providers`. Vérifié : toute la suite passe, sans autre changement dans ces tests.
 
 ## 3. Le logo
 
-- [ ] 3.1 Copier `Assets/logo_full_1024.png` dans `front/public/brand/logo-full.png` (design.md, décision 4). Vérifié : `npx ng build` copie l'image dans `dist/front/browser/brand/`.
-- [ ] 3.2 Retirer de `JapanMap` l'entrée `pin`, son contenu projeté et ses tests, et le point `HONSHU` de `places.ts`. Une première version posait le formulaire sur Honshu ; depuis que le bloc de connexion est centré, plus rien ne s'en sert (règle YAGNI de CLAUDE.md). Vérifié : `japan-map.spec.ts` passe, avec ses tests des étiquettes.
+- [x] 3.1 Copier `Assets/logo_full_1024.png` dans `front/public/brand/logo-full.png` (design.md, décision 4). Vérifié : `npx ng build` copie l'image dans `dist/front/browser/brand/`.
+- [x] 3.2 Retirer de `JapanMap` l'entrée `pin`, son contenu projeté et ses tests, et le point `HONSHU` de `places.ts`. Une première version posait le formulaire sur Honshu ; depuis que le bloc de connexion est centré, plus rien ne s'en sert (règle YAGNI de CLAUDE.md). Vérifié : `japan-map.spec.ts` passe, avec ses tests des étiquettes.
 
 ## 4. La page de connexion
 
-- [ ] 4.1 Créer `views/login/login-page` (design.md, décision 5). Vérifié par `login-page.spec.ts` :
+- [x] 4.1 Créer `views/login/login-page` (design.md, décision 5). Vérifié par `login-page.spec.ts` :
   - le voile couvre la fenêtre, au-dessus de la carte ;
   - le bloc de connexion montre le logo, avec le texte de remplacement « KanjiSpell » et la source `brand/logo-full.png`, puis le champ et le bouton ;
   - le libellé « Ton pseudo » est relié au champ ;
@@ -54,12 +54,12 @@ Chaque tâche suit le TDD de CLAUDE.md : le test d'abord, vu en échec, puis le 
 
 ## 5. La page d'accueil et la déconnexion
 
-- [ ] 5.1 Ajouter à `MapPage` le bouton « Se déconnecter », affiché quand `labels()` est vrai et fixé dans le coin bas droit (design.md, décision 6). Vérifié par `map-page.spec.ts` :
+- [x] 5.1 Ajouter à `MapPage` le bouton « Se déconnecter », affiché quand `labels()` est vrai et fixé dans le coin bas droit (design.md, décision 6). Vérifié par `map-page.spec.ts` :
   - le bouton est absent pendant la carte d'accueil et la lecture ;
   - il est présent après « Revenir à la carte » ;
   - il est absent dans le lieu Kana ;
   - un clic appelle `logout()`.
-- [ ] 5.2 Créer `views/home-page`, et faire pointer la route par défaut de `app.routes.ts` vers elle (design.md, décision 3). Vérifié par `home-page.spec.ts`, avec les doublures de données de `map-page.spec.ts` et un vrai `AccountService` sur un stockage vidé :
+- [x] 5.2 Créer `views/home-page`, et faire pointer la route par défaut de `app.routes.ts` vers elle (design.md, décision 3). Vérifié par `home-page.spec.ts`, avec les doublures de données de `map-page.spec.ts` et un vrai `AccountService` sur un stockage vidé :
   - sans compte, le champ de connexion s'affiche, sans carte d'accueil ;
   - après la connexion de « Kenji », la carte d'accueil s'affiche ;
   - avec `kanjispell.account` déjà gardé, la carte d'accueil s'affiche directement, sans champ ;
@@ -67,15 +67,15 @@ Chaque tâche suit le TDD de CLAUDE.md : le test d'abord, vu en échec, puis le 
 
 ## 6. Documentation et vérifications
 
-- [ ] 6.1 Mettre à jour `front/README.md` :
+- [x] 6.1 Mettre à jour `front/README.md` :
   - la connexion par pseudo, dans le bloc centré sur la carte voilée ;
   - la session gardée et le bouton « Se déconnecter » ;
   - les clés par compte, `kanjispell.account`, `kanjispell.progress.<compte>` et `kanjispell.daily.<compte>` ;
   - la commande pour repartir de zéro, qui efface toutes les clés commençant par `kanjispell.`.
 
   Vérifié : le README ne donne plus `kanjispell.progress` ni `kanjispell.daily` comme clés à effacer. La commande elle-même est essayée en 6.3.
-- [ ] 6.2 Lancer les vérifications d'ensemble. Vérifié : `npx ng build` réussit sans avertissement de budget, toute la suite de tests passe, et `openspec validate connexion-simulee --strict` réussit depuis la racine du dépôt.
-- [ ] 6.3 Vérifier dans le navigateur, par la session principale :
+- [x] 6.2 Lancer les vérifications d'ensemble. Vérifié : `npx ng build` réussit sans avertissement de budget, toute la suite de tests passe, et `openspec validate connexion-simulee --strict` réussit depuis la racine du dépôt.
+- [x] 6.3 Vérifier dans le navigateur, par la session principale :
   - le voile flou et nacré sur toute la carte ;
   - le bloc vertical centré dans la fenêtre, avec le logo ;
   - la connexion, puis la carte d'accueil « Bienvenue » ;

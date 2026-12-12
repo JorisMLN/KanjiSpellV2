@@ -1,9 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { AccountService } from './account.service';
 import { readJson, writeJson } from './browser-storage';
 import { isJlptLevel } from './learning/levels';
 import { DailyKanji } from './models';
 
-/** Clé du kanji du jour dans le stockage local du navigateur. */
+/** Préfixe de la clé du kanji du jour : la clé réelle est propre à chaque compte. */
 export const DAILY_KANJI_KEY = 'kanjispell.daily';
 
 /**
@@ -12,9 +13,11 @@ export const DAILY_KANJI_KEY = 'kanjispell.daily';
  */
 @Injectable({ providedIn: 'root' })
 export class DailyKanjiService {
+  private readonly account = inject(AccountService);
+
   /** Le kanji du jour gardé, ou `null` si rien n'est gardé ou si la valeur n'a pas la bonne forme. */
   get(): DailyKanji | null {
-    const saved = readJson(DAILY_KANJI_KEY);
+    const saved = readJson(this.key());
     if (saved === null) {
       return null;
     }
@@ -26,7 +29,11 @@ export class DailyKanjiService {
   }
 
   save(daily: DailyKanji): void {
-    writeJson(DAILY_KANJI_KEY, daily);
+    writeJson(this.key(), daily);
+  }
+
+  private key(): string {
+    return this.account.storageKey(DAILY_KANJI_KEY);
   }
 }
 

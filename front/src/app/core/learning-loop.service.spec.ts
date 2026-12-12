@@ -21,6 +21,7 @@ describe('LearningLoopService', () => {
   const create = (options: Options = {}) => {
     TestBed.configureTestingModule({
       providers: [
+        LearningLoopService,
         { provide: TextLibraryService, useValue: { getAll: options.texts ?? (() => Promise.resolve(LIBRARY)) } },
         { provide: KanjiCatalogService, useValue: { getAll: options.catalogue ?? (() => Promise.resolve(CATALOGUE)) } },
         {

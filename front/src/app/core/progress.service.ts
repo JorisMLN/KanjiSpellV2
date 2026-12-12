@@ -1,16 +1,17 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+import { AccountService } from './account.service';
 import { hasStored, readJson, writeJson } from './browser-storage';
 import { validateProgressFormat } from './data-validation';
 import { DATA_PATHS } from './data-source';
 import { Progress } from './models';
 
-/** Clé de la progression dans le stockage local du navigateur. */
+/** Préfixe de la clé de la progression : la clé réelle est propre à chaque compte. */
 export const PROGRESS_KEY = 'kanjispell.progress';
 
 /**
- * La progression de la personne, gardée dans le navigateur faute de backend
+ * La progression du compte connecté, gardée dans le navigateur faute de backend
  * (design.md, décision 6). À la première visite, elle part de la source de
  * données. Spec : `progression-apprenant`.
  *
@@ -19,6 +20,7 @@ export const PROGRESS_KEY = 'kanjispell.progress';
 @Injectable({ providedIn: 'root' })
 export class ProgressService {
   private readonly http = inject(HttpClient);
+  private readonly account = inject(AccountService);
 
   /**
    * La progression du navigateur si elle respecte le format, sinon celle de la
@@ -26,7 +28,7 @@ export class ProgressService {
    * elle n'est jamais remplacée par une progression vide.
    */
   get(): Promise<Progress> {
-    const saved = readJson(PROGRESS_KEY);
+    const saved = readJson(this.key());
     if (saved !== null) {
       const issues = validateProgressFormat(saved as Progress);
       if (issues.length === 0) {
@@ -39,11 +41,15 @@ export class ProgressService {
 
   /** Garde la progression mise à jour dans le navigateur. */
   save(progress: Progress): void {
-    writeJson(PROGRESS_KEY, progress);
+    writeJson(this.key(), progress);
   }
 
-  /** Le navigateur garde-t-il déjà une progression ? Sinon, c'est la première visite. */
+  /** Le navigateur garde-t-il déjà une progression pour ce compte ? Sinon, c'est la première visite. */
   hasSavedProgress(): boolean {
-    return hasStored(PROGRESS_KEY);
+    return hasStored(this.key());
+  }
+
+  private key(): string {
+    return this.account.storageKey(PROGRESS_KEY);
   }
 }
