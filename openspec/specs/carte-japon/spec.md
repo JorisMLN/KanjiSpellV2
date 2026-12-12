@@ -22,7 +22,7 @@ La carte du Japon SHALL être affichée en fond, fixe derrière toute l'interfac
 - **THEN** la carte se recadre et couvre toujours toute la fenêtre
 
 ### Requirement: Vue d'ensemble hors lecture
-Hors d'un lieu, pendant la carte d'accueil, le chargement, les messages, la carte de navigation et le trajet d'un lieu à l'autre, la carte SHALL montrer tout le Japon, sans flou. Le centre des îles principales, sans Okinawa, SHALL être au milieu de la fenêtre autant que possible sans créer de vide.
+Hors d'un lieu, pendant la carte d'accueil, le chargement, les messages, la carte de navigation et le trajet d'un lieu à l'autre, la carte SHALL montrer tout le Japon, sans flou. Pendant la connexion, elle SHALL montrer tout le Japon sous un voile flou et nacré. Le centre des îles principales, sans Okinawa, SHALL être au milieu de la fenêtre autant que possible sans créer de vide.
 
 #### Scenario: Carte d'accueil
 - **WHEN** la carte d'accueil du kanji du jour est affichée
@@ -35,6 +35,10 @@ Hors d'un lieu, pendant la carte d'accueil, le chargement, les messages, la cart
 #### Scenario: Carte de navigation
 - **WHEN** la personne revient à la carte depuis un lieu
 - **THEN** la carte montre tout le Japon, nette
+
+#### Scenario: Connexion
+- **WHEN** le champ de connexion est affiché
+- **THEN** la carte montre tout le Japon, sous un voile flou et nacré
 
 ### Requirement: Zoom sur le Kantō en lecture
 Pendant la lecture d'un texte et sur son écran de fin, la caméra SHALL zoomer sur le Kantō, au centre de la fenêtre, et la carte SHALL être floutée.

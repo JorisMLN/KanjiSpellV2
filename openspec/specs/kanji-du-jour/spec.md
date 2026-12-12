@@ -7,22 +7,30 @@ Accueillir la personne à chaque visite avec un kanji nouveau de son palier, pr�
 ## Requirements
 
 ### Requirement: Carte d'accueil
-À chaque ouverture de l'application, avant le premier texte, une carte d'accueil SHALL présenter le kanji du jour avec sa fiche : caractère, on'yomi, kun'yomi et sens.
+Après chaque connexion, et à chaque ouverture de l'application quand un compte est déjà connecté, avant le premier texte, une carte d'accueil SHALL présenter le kanji du jour avec sa fiche : caractère, on'yomi, kun'yomi et sens.
 
 #### Scenario: Ouverture de l'application
-- **WHEN** la personne ouvre l'application et que son palier contient des kanji nouveaux
+- **WHEN** la personne ouvre l'application avec un compte déjà connecté, et que son palier contient des kanji nouveaux
+- **THEN** une carte d'accueil présente le kanji du jour avec sa fiche, et aucun texte n'est encore affiché
+
+#### Scenario: Après la connexion
+- **WHEN** la personne se connecte, et que son palier contient des kanji nouveaux
 - **THEN** une carte d'accueil présente le kanji du jour avec sa fiche, et aucun texte n'est encore affiché
 
 ### Requirement: Bienvenue ou re-bienvenue
-La carte d'accueil SHALL dire « Bienvenue » à la première visite, quand le navigateur ne garde encore aucune progression, et « Re-bienvenue » aux visites suivantes.
+La carte d'accueil SHALL dire « Bienvenue » à la première visite d'un compte, quand le navigateur ne garde encore aucune progression pour lui, et « Re-bienvenue » aux visites suivantes de ce compte. Le kanji du jour SHALL être gardé pour chaque compte.
 
 #### Scenario: Première visite
-- **WHEN** la personne ouvre l'application pour la première fois dans ce navigateur
+- **WHEN** la personne se connecte pour la première fois avec ce pseudo dans ce navigateur
 - **THEN** la carte d'accueil dit « Bienvenue »
 
 #### Scenario: Visite suivante
-- **WHEN** la personne revient, et que le navigateur garde sa progression
+- **WHEN** la personne revient avec un compte dont le navigateur garde la progression
 - **THEN** la carte d'accueil dit « Re-bienvenue »
+
+#### Scenario: Kanji du jour d'un autre compte
+- **WHEN** « Kenji » a vu 川 comme kanji du jour, se déconnecte, et « Aiko » se connecte le même jour
+- **THEN** le kanji du jour gardé pour Kenji n'est pas lu, et un kanji du jour est tiré pour Aiko
 
 ### Requirement: Un kanji nouveau du palier
 Le kanji du jour SHALL être un kanji nouveau du palier de la personne, tiré au hasard.

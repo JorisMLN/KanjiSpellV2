@@ -7,7 +7,7 @@ Faire de la carte du Japon la navigation du site, sans header ni menu : chaque �
 ## Requirements
 
 ### Requirement: Arrivée sur la lecture
-À l'ouverture de l'application, la lecture SHALL commencer directement après la carte d'accueil, sans passer par la carte de navigation.
+Après la connexion, et à l'ouverture de l'application quand un compte est déjà connecté, la lecture SHALL commencer directement après la carte d'accueil, sans passer par la carte de navigation.
 
 #### Scenario: Après la carte d'accueil
 - **WHEN** la personne clique sur la carte d'accueil
@@ -19,7 +19,7 @@ Sur la carte de navigation, la carte SHALL porter une étiquette par section, po
 - « Kana » sur Hokkaido ;
 - « Kanji-dex » sur Kyushu.
 
-Les étiquettes SHALL apparaître une fois la caméra arrivée. Elles SHALL être absentes partout ailleurs : carte d'accueil, lecture, lieu, trajet d'un lieu à l'autre.
+Les étiquettes SHALL apparaître une fois la caméra arrivée. Elles SHALL être absentes partout ailleurs : connexion, carte d'accueil, lecture, lieu, trajet d'un lieu à l'autre.
 
 #### Scenario: Retour sur la carte
 - **WHEN** la personne clique sur « Revenir à la carte » sous le récapitulatif de lecture
@@ -31,6 +31,10 @@ Les étiquettes SHALL apparaître une fois la caméra arrivée. Elles SHALL êtr
 
 #### Scenario: Carte d'accueil
 - **WHEN** la carte d'accueil du kanji du jour est affichée
+- **THEN** aucune étiquette de section n'est posée sur la carte
+
+#### Scenario: Connexion
+- **WHEN** le champ de connexion est affiché
 - **THEN** aucune étiquette de section n'est posée sur la carte
 
 ### Requirement: Ouvrir la lecture

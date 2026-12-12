@@ -60,7 +60,7 @@ Le détail de chaque fonctionnalité est dans [concept.md](concept.md).
 - ~~Cette logique est isolée dans le front : elle partira côté backend en
   phase 5.~~
 
-## Phase 3 — La carte du Japon comme interface
+## ~~Phase 3 — La carte du Japon comme interface~~
 
 - ~~La carte comme navigation, sans header ni nav classiques.~~
 - ~~Les sections : Honshu pour la lecture, Hokkaido pour les kana, Kyushu pour le
@@ -72,7 +72,8 @@ Le détail de chaque fonctionnalité est dans [concept.md](concept.md).
   - ~~**un lieu → un autre lieu** : depuis un lieu, un raccourci mène à un autre
     lieu. La caméra dézoome jusqu'à la carte entière, puis zoome sur le nouveau
     lieu.~~
-- Connexion simulée sur le papier blanc.
+- ~~Connexion simulée sur le papier blanc.~~ Le bloc de connexion est finalement
+  centré sur la carte voilée, avec le logo.
 - ~~Retour à la carte après la lecture.~~
 
 ## Phase 4 — Les sections et la gamification
