@@ -1,0 +1,92 @@
+@use '../../../styles/theme';
+
+// Trois couleurs pour distinguer les groupes. Provisoires : la direction
+// artistique les reprendra.
+$unknown: #8c2f39;
+$medium: #d9822b;
+$acquired: #4f8a4b;
+
+.status {
+  margin: 0;
+  color: theme.$ink-soft;
+}
+
+.dex {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.collection {
+  flex: 1;
+  min-width: 0;
+}
+
+// La fiche reste en haut de la feuille quand la grille défile.
+.card-place {
+  position: sticky;
+  top: 0;
+  flex: none;
+  width: 16rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font: 0.9rem theme.$font-ui;
+  color: theme.$ink-soft;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.1rem;
+  border-radius: 50%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr));
+  gap: 0.5rem;
+}
+
+.kanji {
+  padding: 0.4rem 0;
+  font: 2rem/1.3 theme.$font-ja;
+  color: theme.$ink;
+  border: 2px solid;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid theme.$accent;
+    outline-offset: 2px;
+  }
+
+  // Le kanji choisi : un anneau d'encre autour de sa bordure.
+  &.selected {
+    box-shadow: 0 0 0 3px theme.$ink;
+  }
+}
+
+// Fond pâle et bordure de la couleur du groupe : le caractère reste à l'encre.
+@mixin standing($name, $color) {
+  .kanji.#{$name} {
+    background: rgba($color, 0.15);
+    border-color: $color;
+  }
+
+  .swatch.#{$name} {
+    background: $color;
+  }
+}
+
+@include standing(unknown, $unknown);
+@include standing(medium, $medium);
+@include standing(acquired, $acquired);

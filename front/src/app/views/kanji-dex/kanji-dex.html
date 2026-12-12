@@ -1,0 +1,38 @@
+@if (error(); as message) {
+  <p role="alert">{{ message }}</p>
+} @else if (!collection()) {
+  <p class="status">Chargement…</p>
+} @else if (collection()!.length === 0) {
+  <p class="status">Tu n'as encore rencontré aucun kanji.</p>
+} @else {
+  <div class="dex">
+    <div class="collection">
+      <ul class="legend">
+        @for (item of standings; track item.standing) {
+          <li><span class="swatch" [class]="item.standing"></span>{{ item.label }}</li>
+        }
+      </ul>
+      <div class="grid">
+        @for (item of collection(); track item.entry.character) {
+          <button
+            type="button"
+            lang="ja"
+            class="kanji"
+            [class]="item.standing"
+            [class.selected]="item.entry.character === selected()"
+            [attr.aria-pressed]="item.entry.character === selected()"
+            [attr.aria-label]="item.entry.character + ', ' + label(item.standing).toLowerCase()"
+            (click)="selected.set(item.entry.character)"
+          >{{ item.entry.character }}</button>
+        }
+      </div>
+    </div>
+    <div class="card-place">
+      @if (selectedEntry(); as entry) {
+        <app-kanji-card [entry]="entry" />
+      } @else {
+        <p class="status">Choisis un kanji pour voir sa fiche.</p>
+      }
+    </div>
+  </div>
+}

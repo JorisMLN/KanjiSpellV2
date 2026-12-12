@@ -196,12 +196,25 @@ describe('MapPage', () => {
       expect(labels()).toEqual([]);
     });
 
-    it('« Kanji-dex » affiche la feuille Kanji-dex et « Bientôt »', async () => {
+    it('« Kanji-dex » affiche la feuille Kanji-dex avec la grille, sans « Bientôt »', async () => {
       await backToMap();
       label('Kanji-dex').click();
       fixture.detectChanges();
       expect(placeSheet()?.querySelector('h1')?.textContent?.trim()).toBe('Kanji-dex');
-      expect(placeSheet()?.textContent).toContain('Bientôt');
+      expect(placeSheet()?.querySelector('app-kanji-dex .grid')).not.toBeNull();
+      expect(placeSheet()?.textContent).not.toContain('Bientôt');
+    });
+
+    it('ouvrir le kanji-dex et cliquer sur deux kanji n’enregistre pas de progression', async () => {
+      await backToMap();
+      progressSave.mockClear();
+      label('Kanji-dex').click();
+      fixture.detectChanges();
+      const buttons = [...root.querySelectorAll<HTMLElement>('app-kanji-dex .grid button')];
+      expect(buttons.length).toBeGreaterThanOrEqual(2);
+      buttons.slice(0, 2).forEach((b) => b.click());
+      fixture.detectChanges();
+      expect(progressSave).not.toHaveBeenCalled();
     });
 
     it('Échap revient à tout le Japon, avec les étiquettes', async () => {
@@ -271,6 +284,18 @@ describe('MapPage', () => {
       elapse(CAMERA_MOVE_MS);
       expect(transform()).toBe(KANA_TRANSFORM);
       expect(placeSheet()).toBe('Kana');
+    });
+
+    it('après une lecture sans révélation, le raccourci « Kanji-dex » de l’écran de fin montre 山 parmi les acquis', async () => {
+      await load();
+      click('app-welcome-card');
+      click('button.finish');
+      vi.useFakeTimers();
+      [...root.querySelectorAll<HTMLElement>('app-end-screen .shortcut')].find((b) => b.textContent?.trim() === 'Kanji-dex')!.click();
+      fixture.detectChanges();
+      elapse(CAMERA_MOVE_MS);
+      const mountain = [...root.querySelectorAll<HTMLElement>('app-kanji-dex .grid button')].find((b) => b.textContent?.trim() === '山');
+      expect(mountain?.classList).toContain('acquired');
     });
 
     it('de Kanji-dex, « Lecture » mène après le trajet au texte suivant, zoomé sur le Kantō', async () => {

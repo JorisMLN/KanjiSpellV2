@@ -7,9 +7,7 @@
     <app-place-sheet place="kana" (leave)="goTo($event)"><app-kana-tables /></app-place-sheet>
   }
   @case ('kanji-dex') {
-    <app-place-sheet place="kanji-dex" (leave)="goTo($event)">
-      <p class="soon">Bientôt</p>
-    </app-place-sheet>
+    <app-place-sheet place="kanji-dex" (leave)="goTo($event)"><app-kanji-dex /></app-place-sheet>
   }
 }
 @if (labels()) {
