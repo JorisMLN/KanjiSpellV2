@@ -83,7 +83,7 @@ Le détail de chaque fonctionnalité est dans [concept.md](concept.md).
 - ~~Kana (Hokkaido) : hiragana et katakana, en consultation passive.~~
 - ~~Inscription : disclaimer sur les kana, question de niveau non académique,
   explication de la révélation.~~
-- Daily et streak.
+- ~~Daily et streak.~~ Un texte lu valide la journée ; pas encore de points.
 - Profil et à propos.
 
 ## Point de décision : le concept tient-il ?
