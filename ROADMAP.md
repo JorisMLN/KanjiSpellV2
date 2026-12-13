@@ -117,8 +117,15 @@ phases pensent d'abord à un navigateur d'ordinateur, à la souris.
 Elle ne dépend pas du back et la relecture humaine prend du temps, donc elle
 peut avancer dès la phase 1.
 
+- ~~Mettre en place le circuit : un agent rédacteur (Sonnet) et un agent
+  relecteur (Opus), qui travaillent par lots dans `bibliotheque/`, avec les
+  commandes `verifier`, `couverture` et `assembler`. Le catalogue N5 compte
+  123 kanji.~~
 - Générer les textes par IA, avec les kanji autorisés, 3 lignes maximum et un
-  thème.
-- Les faire relire par des amis japonais, avec leur traduction.
-- Les étiqueter par kanji, niveau et thème, dans le format JSON de la phase 0.
+  thème, en français et en anglais, lot par lot, jusqu'à couvrir les 123 kanji
+  N5.
+- Les faire relire par des amis japonais, avec leur traduction : un lot relu
+  passe à l'état `relu-humain`.
+- ~~Les étiqueter par kanji, niveau et thème, dans le format JSON de la
+  phase 0.~~ Chaque lot respecte ce format, contrôlé par `verifier`.
 - Commencer par le N5, puis le N4, etc.
