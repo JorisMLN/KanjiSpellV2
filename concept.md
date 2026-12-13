@@ -116,7 +116,8 @@ décor de chaque section.
 - **3 lignes maximum**, le genre de texte qu'on lit tranquillement dans le
   métro. Jamais de texte de 20 lignes : si on lit vite, on passe au suivant.
 - Chaque texte a du sens. Ce n'est pas une suite de phrases alignées.
-- **Traduction.** Chaque texte a sa traduction. Elle n'est **jamais
+- **Traduction.** Chaque texte a sa traduction, en français et en anglais,
+  écrite avec le texte et relue avec lui. Elle n'est **jamais
   disponible pendant la lecture** : on ne peut l'afficher qu'après avoir
   cliqué sur « Terminer la lecture », sur l'écran de fin, en récapitulatif.
   Pendant la lecture, elle remplacerait l'effort de lecture et donnerait le
@@ -126,6 +127,12 @@ décor de chaque section.
 - **Une bibliothèque générée une fois.** Les textes sont générés par IA, puis
   vérifiés par des humains (des amis japonais). Une fois validés, on ne les
   régénère pas. Pas de génération à la volée à chaque connexion.
+- **Un agent écrit, un autre relit.** Un agent rédacteur (Sonnet) écrit les
+  textes par lots. Un agent relecteur (Opus), qui ne voit pas le raisonnement
+  du rédacteur, juge chaque texte. Le rédacteur corrige, jusqu'à ce que le lot
+  soit accepté. La relecture par des Japonais vient ensuite, en dernier.
+- **Le catalogue N5** compte 123 kanji, repris de la première version de
+  KanjiSpell, avec leurs sens en français et en anglais.
 - Chaque texte est étiqueté par kanji, niveau et thème.
 - **Le niveau d'un texte est celui de son kanji le plus difficile.** Un texte
   N5 ne contient que des kanji N5. Un texte N4 contient des kanji N4, et
@@ -273,14 +280,13 @@ mieux quand c'est fun.
 
 ## Points ouverts
 
-- **Langue de la traduction** : français, anglais, ou les deux ? Est-elle
-  générée et relue avec le texte, dans la bibliothèque ?
 - **Volume de la bibliothèque.** Avec la règle souple, il suffit d'avoir assez
   de textes pour toujours en trouver trois qui conviennent : reste à estimer
   combien il en faut par niveau. Il n'y a plus de liste officielle de kanji par
   niveau JLPT depuis 2010 : les listes courantes donnent environ 80 à 100 kanji
-  pour le N5. Chaque kanji d'un palier doit aussi apparaître dans assez de
-  textes : sinon, il bloque le passage au niveau suivant.
+  pour le N5, et le catalogue retenu en compte 123. Chaque kanji d'un palier
+  doit aussi apparaître dans assez de textes : sinon, il bloque le passage au
+  niveau suivant.
 - **Évolution de la carte** : selon quoi le fond change (progression, saison,
   heure, autre) ?
 - **Enchaîner les textes** : comment la carte montre le passage d'un texte au
