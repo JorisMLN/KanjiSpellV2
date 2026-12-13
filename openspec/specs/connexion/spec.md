@@ -25,15 +25,19 @@ Le bouton « Entrer » SHALL rester indisponible tant que le pseudo est vide. Un
 - **THEN** le bouton « Entrer » est disponible
 
 ### Requirement: Entrer
-Un clic sur « Entrer », ou la touche Entrée dans le champ, SHALL connecter le compte du pseudo saisi. Le parcours habituel SHALL commencer : la carte d'accueil, puis la lecture.
+Un clic sur « Entrer », ou la touche Entrée dans le champ, SHALL connecter le compte du pseudo saisi. Pour un compte qui n'a aucune progression gardée dans le navigateur, l'inscription SHALL commencer. Pour un compte déjà inscrit, le parcours habituel SHALL commencer : la carte d'accueil, puis la lecture.
 
 #### Scenario: Connexion par le bouton
-- **WHEN** la personne saisit « Kenji » et clique sur « Entrer »
+- **WHEN** la personne saisit « Kenji », dont le navigateur garde la progression, et clique sur « Entrer »
 - **THEN** le champ disparaît et la carte d'accueil du kanji du jour s'affiche
 
 #### Scenario: Connexion par la touche Entrée
-- **WHEN** la personne saisit « Kenji » et appuie sur Entrée dans le champ
+- **WHEN** la personne saisit « Kenji », dont le navigateur garde la progression, et appuie sur Entrée dans le champ
 - **THEN** le champ disparaît et la carte d'accueil du kanji du jour s'affiche
+
+#### Scenario: Nouveau compte
+- **WHEN** la personne saisit « Aiko », que ce navigateur n'a jamais vu, et clique sur « Entrer »
+- **THEN** le champ disparaît et la première étape de l'inscription s'affiche
 
 ### Requirement: Session gardée
 Le compte connecté SHALL rester connecté d'une visite à l'autre dans le même navigateur, jusqu'à la déconnexion.
@@ -43,11 +47,11 @@ Le compte connecté SHALL rester connecté d'une visite à l'autre dans le même
 - **THEN** le champ de connexion ne s'affiche pas, et la carte d'accueil, ou le premier texte, s'affiche directement
 
 ### Requirement: Une progression par compte
-Chaque compte SHALL avoir sa propre progression et son propre kanji du jour, gardés dans le navigateur. Un compte SHALL être reconnu par son pseudo, sans tenir compte des majuscules ni des espaces autour. Un nouveau compte SHALL partir de la progression de la source de données.
+Chaque compte SHALL avoir sa propre progression et son propre kanji du jour, gardés dans le navigateur. Un compte SHALL être reconnu par son pseudo, sans tenir compte des majuscules ni des espaces autour. La progression d'un nouveau compte SHALL être créée par l'inscription.
 
 #### Scenario: Deux comptes
-- **WHEN** « Kenji » a noté 車 « je ne le connais pas », se déconnecte, et « Aiko » se connecte
-- **THEN** la progression d'Aiko est celle de la source de données, sans la note de Kenji
+- **WHEN** « Kenji » a noté 車 « je ne le connais pas », se déconnecte, et « Aiko » se connecte pour la première fois
+- **THEN** Aiko passe par l'inscription, et sa progression ne contient pas la note de Kenji
 
 #### Scenario: Retour d'un compte
 - **WHEN** « Kenji » se reconnecte après la visite d'Aiko

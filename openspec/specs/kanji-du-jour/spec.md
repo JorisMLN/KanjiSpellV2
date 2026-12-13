@@ -18,14 +18,14 @@ Après chaque connexion, et à chaque ouverture de l'application quand un compte
 - **THEN** une carte d'accueil présente le kanji du jour avec sa fiche, et aucun texte n'est encore affiché
 
 ### Requirement: Bienvenue ou re-bienvenue
-La carte d'accueil SHALL dire « Bienvenue » à la première visite d'un compte, quand le navigateur ne garde encore aucune progression pour lui, et « Re-bienvenue » aux visites suivantes de ce compte. Le kanji du jour SHALL être gardé pour chaque compte.
+La carte d'accueil SHALL dire « Bienvenue » juste après l'inscription d'un compte, et « Re-bienvenue » quand le compte arrive avec une progression déjà gardée dans le navigateur : à la connexion d'un compte déjà inscrit, ou à la réouverture de l'application. Le kanji du jour SHALL être gardé pour chaque compte.
 
 #### Scenario: Première visite
-- **WHEN** la personne se connecte pour la première fois avec ce pseudo dans ce navigateur
+- **WHEN** la personne termine son inscription en cliquant sur « Commencer »
 - **THEN** la carte d'accueil dit « Bienvenue »
 
 #### Scenario: Visite suivante
-- **WHEN** la personne revient avec un compte dont le navigateur garde la progression
+- **WHEN** la personne revient avec un compte dont le navigateur garde la progression, par la connexion ou en rouvrant l'application
 - **THEN** la carte d'accueil dit « Re-bienvenue »
 
 #### Scenario: Kanji du jour d'un autre compte

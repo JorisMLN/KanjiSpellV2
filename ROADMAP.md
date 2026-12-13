@@ -81,8 +81,8 @@ Le détail de chaque fonctionnalité est dans [concept.md](concept.md).
 - ~~Kanji-dex (Kyushu) : la collection des kanji acquis.~~ Il montre finalement tous les kanji
   rencontrés, rangés par statut.
 - ~~Kana (Hokkaido) : hiragana et katakana, en consultation passive.~~
-- Inscription : disclaimer sur les kana, question de niveau non académique,
-  explication de la révélation.
+- ~~Inscription : disclaimer sur les kana, question de niveau non académique,
+  explication de la révélation.~~
 - Daily et streak.
 - Profil et à propos.
 
