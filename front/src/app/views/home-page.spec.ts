@@ -56,6 +56,13 @@ describe('HomePage', () => {
   const welcome = () => root.querySelector('app-welcome-card');
   const greeting = () => welcome()?.querySelector('.greeting')?.textContent?.trim();
   const signUp = () => root.querySelector('app-sign-up-page');
+  /** Ouvre le profil depuis la carte de navigation, puis se déconnecte. */
+  const logOutFromProfile = async () => {
+    [...root.querySelectorAll<HTMLElement>('app-japan-map .label')].find((b) => b.textContent?.trim() === 'Profil')!.click();
+    fixture.detectChanges();
+    click('app-profile-page button.logout');
+    await settle();
+  };
   const logIn = async (pseudo: string) => {
     const input = root.querySelector<HTMLInputElement>('app-login-page input')!;
     input.value = pseudo;
@@ -132,8 +139,7 @@ describe('HomePage', () => {
       click('app-welcome-card');
       click('button.finish');
       click('button.to-map');
-      click('button.logout');
-      await settle();
+      await logOutFromProfile();
       await logIn('Mei');
       expect(signUp()).not.toBeNull();
       expect(welcome()).toBeNull();
@@ -147,8 +153,7 @@ describe('HomePage', () => {
     click('app-welcome-card');
     click('button.finish');
     click('button.to-map');
-    click('button.logout');
-    await settle();
+    await logOutFromProfile();
     expect(loginField()).not.toBeNull();
     expect(welcome()).toBeNull();
     expect(root.querySelector('app-map-page')).toBeNull();

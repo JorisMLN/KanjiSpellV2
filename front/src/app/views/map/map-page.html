@@ -3,16 +3,21 @@
   @case ('reading') {
     <app-reading-page [firstVisit]="firstVisit()" (leave)="goTo($event)" />
   }
+  @case ('profile') {
+    <app-place-sheet place="profile" (leave)="goTo($event)"><app-profile-page /></app-place-sheet>
+  }
   @case ('kana') {
     <app-place-sheet place="kana" (leave)="goTo($event)"><app-kana-tables /></app-place-sheet>
   }
   @case ('kanji-dex') {
     <app-place-sheet place="kanji-dex" (leave)="goTo($event)"><app-kanji-dex /></app-place-sheet>
   }
+  @case ('about') {
+    <app-place-sheet place="about" (leave)="goTo($event)"><app-about-page /></app-place-sheet>
+  }
 }
 @if (labels()) {
   @if (streakLabel(); as streak) {
     <p class="streak">{{ streak }}</p>
   }
-  <button type="button" class="logout" (click)="account.logout()">Se déconnecter</button>
 }

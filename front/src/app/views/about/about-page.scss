@@ -1,0 +1,91 @@
+@use '../../../styles/theme';
+
+:host {
+  display: block;
+  text-align: left;
+}
+
+.intro {
+  max-width: 46rem;
+  margin: 0 auto 1.5rem;
+  font: 1.05rem/1.6 theme.$font-ui;
+  color: theme.$ink-soft;
+  text-align: center;
+}
+
+// Quatre cartes étroites, d'égale largeur, côte à côte.
+.cards {
+  display: flex;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 0.6rem;
+  border: 1px solid rgba(theme.$ink, 0.2);
+  border-radius: 10px;
+  // L'aquarelle arrive par [style.background-image] depuis le gabarit.
+  background: white bottom / cover no-repeat;
+}
+
+// Halo blanc : détache le texte des vagues de l'aquarelle sans la masquer.
+%halo {
+  text-shadow:
+    0 0 4px rgba(255, 255, 255, 0.95),
+    0 0 10px rgba(255, 255, 255, 0.85),
+    0 0 18px rgba(255, 255, 255, 0.7);
+}
+
+// Le titre seul est vertical : les hiragana à gauche, le kanji à droite.
+.title {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.3rem;
+  min-height: 6.5rem;
+  margin: 0;
+  font-weight: 400;
+}
+
+.kanji {
+  @extend %halo;
+  writing-mode: vertical-rl;
+  font-family: theme.$font-ja;
+  font-size: 2rem;
+  letter-spacing: 0.15em;
+  color: theme.$ink;
+}
+
+.hiragana {
+  @extend %halo;
+  writing-mode: vertical-rl;
+  font-family: theme.$font-ja;
+  font-size: 0.9rem;
+  padding-top: 0.2rem;
+  color: theme.$ink-soft;
+}
+
+.name {
+  @extend %halo;
+  margin: 0;
+  font: 500 1.05rem theme.$font-ui;
+  color: theme.$ink;
+}
+
+// Un voile de papier sous le texte : il reste lisible sur les vagues les plus
+// foncées, et l'aquarelle se voit tout autour.
+.text {
+  @extend %halo;
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  font: 0.95rem/1.5 theme.$font-ui;
+  color: theme.$ink;
+  background: rgba(theme.$paper, 0.72);
+  border-radius: 6px;
+}

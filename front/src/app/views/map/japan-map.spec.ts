@@ -72,8 +72,8 @@ describe('JapanMap', () => {
 
     it('pose un bouton par section à l’ancre projetée de son île, en vue d’ensemble', () => {
       showLabels();
-      expect(labels().map((b) => b.textContent?.trim())).toEqual(['Lecture', 'Kana', 'Kanji-dex']);
-      // Tokyo (922, 528), Hokkaido (1076, 266) et Kyushu (577, 614), à l'échelle 0,75, décalés de -128 px.
+      expect(labels().map((b) => b.textContent?.trim())).toEqual(['Lecture', 'Profil', 'Kana', 'Kanji-dex', 'À propos']);
+      // Tokyo (922, 528), Hokkaido (1076, 266) et Kyushu (577, 614), Kansai (780, 568) et Shikoku (692, 600), à l'échelle 0,75, décalés de -128 px.
       expect([label('Lecture').style.left, label('Lecture').style.top]).toEqual(['563.5px', '396px']);
       expect([label('Kana').style.left, label('Kana').style.top]).toEqual(['679px', '199.5px']);
       expect([label('Kanji-dex').style.left, label('Kanji-dex').style.top]).toEqual(['304.75px', '460.5px']);

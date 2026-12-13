@@ -1,0 +1,33 @@
+<section class="identity">
+  <div class="portrait"><app-avatar [avatarId]="avatar.avatarId()" /></div>
+  <p class="pseudo">{{ account.id() }}</p>
+</section>
+
+@if (standing(); as standing) {
+  <section class="standing">
+    <p class="level">{{ standing.level }}</p>
+    @if (standing.streak) {
+      <p class="streak">{{ standing.streak }}</p>
+    }
+    <p class="summary">Kanji du palier : {{ standing.summary.acquired }} acquis · {{ standing.summary.toReview }} à revoir · {{ standing.summary.fresh }} nouveaux</p>
+  </section>
+}
+
+<section class="choice">
+  <h2>Ton avatar</h2>
+  <div class="avatars">
+    @for (choice of avatars; track choice.id) {
+      <button
+        type="button"
+        [attr.aria-label]="choice.label"
+        [attr.aria-pressed]="avatar.avatarId() === choice.id"
+        [class.selected]="avatar.avatarId() === choice.id"
+        (click)="avatar.choose(choice.id)"
+      >
+        <app-avatar [avatarId]="choice.id" />
+      </button>
+    }
+  </div>
+</section>
+
+<button type="button" class="logout" (click)="account.logout()">Se déconnecter</button>

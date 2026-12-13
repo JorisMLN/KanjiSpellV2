@@ -1,5 +1,5 @@
-import { kanjiToReview, newKanjiOfLevel } from './kanji-state';
-import { ACQUIRED, MEDIUM, UNKNOWN, catalogueOf, kanji, progressOf } from './testing/builders';
+import { kanjiToReview, levelSummary, newKanjiOfLevel } from './kanji-state';
+import { ACQUIRED, MEDIUM, UNKNOWN, catalogueOf, kanji, levelCatalogue, progressOf } from './testing/builders';
 
 describe('newKanjiOfLevel', () => {
   it('donne les kanji du palier sans ligne, dans l’ordre du catalogue', () => {
@@ -24,5 +24,13 @@ describe('kanjiToReview', () => {
 
   it("donne une liste vide quand aucun kanji n'est à revoir", () => {
     expect(kanjiToReview(progressOf({ 人: ACQUIRED }))).toEqual([]);
+  });
+});
+
+describe('levelSummary', () => {
+  it('compte les kanji acquis, à revoir et nouveaux du palier', () => {
+    const catalogue = catalogueOf(...levelCatalogue('日車川人山水'));
+    const progress = progressOf({ 日: ACQUIRED, 人: ACQUIRED, 車: MEDIUM });
+    expect(levelSummary(progress, catalogue)).toEqual({ acquired: 2, toReview: 1, fresh: 3 });
   });
 });

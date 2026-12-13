@@ -43,12 +43,12 @@ La motivation est dans proposal.md, section « Why ». Les exigences sont dans l
 
 `Place` devient `'reading' | 'kana' | 'kanji-dex' | 'profile' | 'about'`.
 
-`PLACES` gagne deux entrées, au zoom 6 comme les autres. Leurs points sont estimés au centre des terres sur l'image, puis vérifiés dans le navigateur par la session principale :
+`PLACES` gagne deux entrées, au zoom 6 comme les autres. La caméra vise le centre des terres. Les points d'étiquette ont été ajustés dans le navigateur par la session principale : au centre des terres, « Profil » touchait « Lecture », et « À propos » chevauchait « Kanji-dex » sur la carte entière.
 
-| Lieu | Étiquette | Région | Point de mire et d'étiquette |
-|---|---|---|---|
-| `profile` | « Profil » | le Kansai | (780, 568) |
-| `about` | « À propos » | Shikoku | (692, 600) |
+| Lieu | Étiquette | Région | Point de mire | Point d'étiquette |
+|---|---|---|---|---|
+| `profile` | « Profil » | le Kansai | (780, 568) | (775, 520), au nord du Kansai |
+| `about` | « À propos » | Shikoku | (692, 600) | (740, 650), au sud-est de Shikoku |
 
 `places.ts` déclare **`MAIN_PLACES`** : `['reading', 'kana', 'kanji-dex']`, les lieux qui ont des raccourcis, dans l'ordre où ils s'affichent. `otherPlaces(place)` rend `MAIN_PLACES` sans `place`. Ainsi :
 - les feuilles Kana et Kanji-dex et l'écran de fin gardent leurs raccourcis ;

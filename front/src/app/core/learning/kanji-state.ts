@@ -23,3 +23,19 @@ export function kanjiToReview(progress: Progress): KanjiToReview[] {
     line.status === 'toReview' ? [{ character, lastRating: line.lastRating }] : [],
   );
 }
+
+/** Les comptes du palier en cours : kanji acquis, à revoir et nouveaux. */
+export interface LevelSummary {
+  readonly acquired: number;
+  readonly toReview: number;
+  readonly fresh: number;
+}
+
+/** Les kanji du palier en cours, comptés par état. Spec : `profil`. */
+export function levelSummary(progress: Progress, catalogue: ReadonlyMap<string, KanjiEntry>): LevelSummary {
+  return {
+    acquired: Object.values(progress.kanji).filter((line) => line.status === 'acquired').length,
+    toReview: kanjiToReview(progress).length,
+    fresh: newKanjiOfLevel(progress, catalogue).length,
+  };
+}

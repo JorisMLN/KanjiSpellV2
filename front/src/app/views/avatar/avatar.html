@@ -1,0 +1,5 @@
+@if (avatar(); as chosen) {
+  <img [src]="chosen.src" [alt]="chosen.label" />
+} @else {
+  <span class="empty"></span>
+}

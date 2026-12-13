@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AccountService } from '../../core/account.service';
 import { DailyKanjiService } from '../../core/daily-kanji.service';
@@ -18,6 +19,9 @@ const OVERVIEW_TRANSFORM = 'translate(-128px) scale(0.75)';
 const READING_TRANSFORM = 'translate(-3650.5px, -1956px) scale(4.5)';
 const KANA_TRANSFORM = 'translate(-4330px, -813px) scale(4.5)';
 const KANJI_DEX_TRANSFORM = 'translate(-2084.5px, -2379px) scale(4.5)';
+const PROFILE_TRANSFORM = 'translate(-2998px, -2172px) scale(4.5)';
+const ABOUT_TRANSFORM = 'translate(-2602px, -2316px) scale(4.5)';
+const ALL_LABELS = ['Lecture', 'Profil', 'Kana', 'Kanji-dex', 'À propos'];
 
 describe('MapPage', () => {
   let fixture: ComponentFixture<MapPage>;
@@ -40,7 +44,7 @@ describe('MapPage', () => {
           useValue: { get: options.progress ?? (() => Promise.resolve(progressOf())), save: progressSave },
         },
         { provide: DailyKanjiService, useValue: { get: () => null, save: vi.fn() } },
-        { provide: AccountService, useValue: { logout } },
+        { provide: AccountService, useValue: { id: signal('kenji'), storageKey: (base: string) => `${base}.kenji`, logout } },
         { provide: RANDOM, useValue: () => 0 },
         { provide: TODAY, useValue: () => '2026-12-11' },
         { provide: REDUCED_MOTION, useValue: options.reducedMotion ?? false },
@@ -114,12 +118,12 @@ describe('MapPage', () => {
   });
 
   describe('carte de navigation', () => {
-    it('« Revenir à la carte » enregistre le bilan et montre tout le Japon avec les trois étiquettes', async () => {
+    it('« Revenir à la carte » enregistre le bilan et montre tout le Japon avec les cinq étiquettes', async () => {
       await backToMap();
       expect(progressSave).toHaveBeenCalledTimes(1);
       expect(transform()).toBe(OVERVIEW_TRANSFORM);
       expect(blurred()).toBe(false);
-      expect(labels()).toEqual(['Lecture', 'Kana', 'Kanji-dex']);
+      expect(labels()).toEqual(ALL_LABELS);
       expect(root.querySelector('app-reading-page, app-end-screen, .sheet')).toBeNull();
     });
 
@@ -152,7 +156,7 @@ describe('MapPage', () => {
       }
       click('app-reading-page button.to-map');
       expect(transform()).toBe(OVERVIEW_TRANSFORM);
-      expect(labels()).toEqual(['Lecture', 'Kana', 'Kanji-dex']);
+      expect(labels()).toEqual(ALL_LABELS);
       expect(root.querySelector('app-reading-page')).toBeNull();
     });
 
@@ -176,9 +180,10 @@ describe('MapPage', () => {
       expect(logoutButton()).toBeNull();
     });
 
-    it('« Se déconnecter » est présent sur la carte de navigation', async () => {
+    it('est absente de la carte de navigation', async () => {
       await backToMap();
-      expect(logoutButton()?.textContent?.trim()).toBe('Se déconnecter');
+      expect(logoutButton()).toBeNull();
+      expect(root.textContent).not.toContain('Se déconnecter');
     });
 
     it('est absente dans le lieu Kana', async () => {
@@ -188,8 +193,11 @@ describe('MapPage', () => {
       expect(logoutButton()).toBeNull();
     });
 
-    it('un clic sur « Se déconnecter » déconnecte le compte', async () => {
+    it('est dans le profil, et déconnecte le compte', async () => {
       await backToMap();
+      label('Profil').click();
+      fixture.detectChanges();
+      expect(logoutButton()?.textContent?.trim()).toBe('Se déconnecter');
       logoutButton()!.click();
       expect(logout).toHaveBeenCalledTimes(1);
     });
@@ -238,7 +246,78 @@ describe('MapPage', () => {
       fixture.detectChanges();
       expect(placeSheet()).toBeNull();
       expect(transform()).toBe(OVERVIEW_TRANSFORM);
-      expect(labels()).toEqual(['Lecture', 'Kana', 'Kanji-dex']);
+      expect(labels()).toEqual(ALL_LABELS);
+    });
+  });
+
+  describe('lieux Profil et À propos', () => {
+    const sheetTitle = () => root.querySelector('app-place-sheet h1')?.textContent?.trim();
+    const sheetButtons = () => [...root.querySelectorAll<HTMLElement>('app-place-sheet .actions button')].map((b) => b.textContent?.trim());
+
+    it('« Profil » zoome sur le Kansai, floute la carte et ouvre la feuille Profil, sans étiquette', async () => {
+      await backToMap();
+      label('Profil').click();
+      fixture.detectChanges();
+      expect(transform()).toBe(PROFILE_TRANSFORM);
+      expect(blurred()).toBe(true);
+      expect(sheetTitle()).toBe('Profil');
+      expect(labels()).toEqual([]);
+    });
+
+    it('« À propos » zoome sur Shikoku, floute la carte et ouvre la feuille À propos, sans étiquette', async () => {
+      await backToMap();
+      label('À propos').click();
+      fixture.detectChanges();
+      expect(transform()).toBe(ABOUT_TRANSFORM);
+      expect(blurred()).toBe(true);
+      expect(sheetTitle()).toBe('À propos');
+      expect(labels()).toEqual([]);
+    });
+
+    it('la feuille Profil montre le pseudo et la grille des avatars', async () => {
+      await backToMap();
+      label('Profil').click();
+      fixture.detectChanges();
+      expect(root.querySelector('app-profile-page .pseudo')?.textContent?.trim()).toBe('kenji');
+      expect(root.querySelectorAll('app-profile-page .avatars button')).toHaveLength(10);
+    });
+
+    it('la feuille À propos montre les quatre cartes', async () => {
+      await backToMap();
+      label('À propos').click();
+      fixture.detectChanges();
+      expect(root.querySelectorAll('app-about-page .card')).toHaveLength(4);
+    });
+
+    it('la feuille Profil propose « Lecture », « Kana » et « Kanji-dex »', async () => {
+      await backToMap();
+      label('Profil').click();
+      fixture.detectChanges();
+      expect(sheetButtons()).toEqual(['Revenir à la carte', 'Lecture', 'Kana', 'Kanji-dex']);
+    });
+
+    it('la feuille À propos propose « Lecture », « Kana » et « Kanji-dex »', async () => {
+      await backToMap();
+      label('À propos').click();
+      fixture.detectChanges();
+      expect(sheetButtons()).toEqual(['Revenir à la carte', 'Lecture', 'Kana', 'Kanji-dex']);
+    });
+
+    it('la feuille Kana ne propose ni « Profil » ni « À propos »', async () => {
+      await backToMap();
+      label('Kana').click();
+      fixture.detectChanges();
+      expect(sheetButtons()).toEqual(['Revenir à la carte', 'Lecture', 'Kanji-dex']);
+    });
+
+    it('Échap revient à tout le Japon depuis le profil, avec les étiquettes', async () => {
+      await backToMap();
+      label('Profil').click();
+      fixture.detectChanges();
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      fixture.detectChanges();
+      expect(transform()).toBe(OVERVIEW_TRANSFORM);
+      expect(labels()).toEqual(ALL_LABELS);
     });
   });
 
@@ -366,7 +445,7 @@ describe('MapPage', () => {
       await load({ texts: [TEXT_MEET], progress: () => Promise.resolve(lost) });
       click('app-welcome-card');
       click('app-reading-page button.to-map');
-      expect(labels()).toEqual(['Lecture', 'Kana', 'Kanji-dex']);
+      expect(labels()).toEqual(ALL_LABELS);
       expect(progressSave).not.toHaveBeenCalled();
       expect(streakCounter()).toBeNull();
     });

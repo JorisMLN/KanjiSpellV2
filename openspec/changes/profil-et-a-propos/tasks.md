@@ -8,7 +8,7 @@ Chaque tâche suit le TDD de CLAUDE.md : le test d'abord, vu en échec, puis le 
 
 ## 1. Les lieux
 
-- [ ] 1.1 Ajouter `profile` et `about` à `Place` et à `PLACES`, avec les points de design.md, et déclarer `MAIN_PLACES` pour `otherPlaces` (design.md, décision 1). Tant que les tâches 4 et 5 ne sont pas faites, `MapPage` montre pour ces deux lieux une feuille vide. Vérifié :
+- [x] 1.1 Ajouter `profile` et `about` à `Place` et à `PLACES`, avec les points de design.md, et déclarer `MAIN_PLACES` pour `otherPlaces` (design.md, décision 1). Tant que les tâches 4 et 5 ne sont pas faites, `MapPage` montre pour ces deux lieux une feuille vide. Vérifié :
   - `places.spec.ts` :
     - cinq lieux, avec les étiquettes « Profil » et « À propos » ;
     - `otherPlaces('kana')` vaut `['reading', 'kanji-dex']` ;
@@ -21,17 +21,17 @@ Chaque tâche suit le TDD de CLAUDE.md : le test d'abord, vu en échec, puis le 
 
 ## 2. L'avatar
 
-- [ ] 2.1 Copier les dix JPEG d'avatar d'EvenSpell dans `front/public/avatars/`, avec les mêmes noms, et créer `views/avatar/avatars.ts` avec `AVATARS` et `avatarById` (design.md, décision 2). Vérifié par `avatars.spec.ts` :
+- [x] 2.1 Copier les dix JPEG d'avatar d'EvenSpell dans `front/public/avatars/`, avec les mêmes noms, et créer `views/avatar/avatars.ts` avec `AVATARS` et `avatarById` (design.md, décision 2). Vérifié par `avatars.spec.ts` :
   - dix avatars, d'identifiants 1 à 10, dans l'ordre bird1, bird2, cat1, cat2, dog1, dog2, fish1, fish2, insect1, insect2 ;
   - des libellés tous différents ;
   - `avatarById(3)` a pour libellé « Chat 1 » ;
   - `avatarById(11)` et `avatarById(null)` valent `null`.
 
   Les dix fichiers sont présents dans `front/public/avatars/`.
-- [ ] 2.2 Créer le composant `views/avatar/avatar` (design.md, décision 2). Vérifié par `avatar.spec.ts` :
+- [x] 2.2 Créer le composant `views/avatar/avatar` (design.md, décision 2). Vérifié par `avatar.spec.ts` :
   - une image ronde, de texte alternatif « Chat 1 », pour l'identifiant 3 ;
   - un cercle vide, avec la classe `empty` et sans image, pour `null` et pour 11.
-- [ ] 2.3 Créer `core/avatar.service.ts` (design.md, décision 2). Vérifié par `avatar.service.spec.ts` :
+- [x] 2.3 Créer `core/avatar.service.ts` (design.md, décision 2). Vérifié par `avatar.service.spec.ts` :
   - `avatarId()` vaut `null` sans avatar gardé ;
   - `choose(3)` écrit 3 sous `kanjispell.avatar.<compte>` et met `avatarId()` à 3 ;
   - après une connexion à un autre compte, `avatarId()` vaut l'avatar de ce compte ;
@@ -39,11 +39,11 @@ Chaque tâche suit le TDD de CLAUDE.md : le test d'abord, vu en échec, puis le 
 
 ## 3. Les kanji du palier
 
-- [ ] 3.1 Ajouter `levelSummary` à `core/learning/kanji-state.ts` (design.md, décision 3). Vérifié par `kanji-state.spec.ts` : avec un catalogue N5 de six kanji, deux acquis et un à revoir, `levelSummary` vaut `{ acquired: 2, toReview: 1, fresh: 3 }`.
+- [x] 3.1 Ajouter `levelSummary` à `core/learning/kanji-state.ts` (design.md, décision 3). Vérifié par `kanji-state.spec.ts` : avec un catalogue N5 de six kanji, deux acquis et un à revoir, `levelSummary` vaut `{ acquired: 2, toReview: 1, fresh: 3 }`.
 
 ## 4. Le profil
 
-- [ ] 4.1 Créer `views/profile/profile-page` et le placer dans la feuille du lieu `profile`. Retirer de `MapPage` le bouton `.logout` et ses styles (design.md, décision 4). Vérifié :
+- [x] 4.1 Créer `views/profile/profile-page` et le placer dans la feuille du lieu `profile`. Retirer de `MapPage` le bouton `.logout` et ses styles (design.md, décision 4). Vérifié :
   - `profile-page.spec.ts` :
     - le pseudo ;
     - le cercle vide, puis l'avatar après un clic dans la grille, avec `selected` et `aria-pressed` sur lui seul ;
@@ -56,7 +56,7 @@ Chaque tâche suit le TDD de CLAUDE.md : le test d'abord, vu en échec, puis le 
 
 ## 5. L'à-propos
 
-- [ ] 5.1 Copier `about1.png` à `about4.png` de 72kou dans `front/public/about/`. Créer `views/about/about-page` avec l'introduction et les quatre cartes de design.md, et le placer dans la feuille du lieu `about` (design.md, décision 5). Vérifié :
+- [x] 5.1 Copier `about1.png` à `about4.png` de 72kou dans `front/public/about/`. Créer `views/about/about-page` avec l'introduction et les quatre cartes de design.md, et le placer dans la feuille du lieu `about` (design.md, décision 5). Vérifié :
   - `about-page.spec.ts` :
     - l'introduction ;
     - quatre cartes dans l'ordre 読む, 仕組み, 開発中 et 謝辞, avec よむ, しくみ, かいはつちゅう et しゃじ, et les noms « La méthode », « Le fonctionnement », « Le projet » et « Les crédits » ;
@@ -67,7 +67,7 @@ Chaque tâche suit le TDD de CLAUDE.md : le test d'abord, vu en échec, puis le 
 
 ## 6. Documentation et vérifications
 
-- [ ] 6.1 Mettre à jour `front/README.md` :
+- [x] 6.1 Mettre à jour `front/README.md` :
   - les cinq lieux ;
   - le profil et le choix de l'avatar, sous `kanjispell.avatar.<compte>` ;
   - la déconnexion depuis le profil ;
@@ -75,8 +75,8 @@ Chaque tâche suit le TDD de CLAUDE.md : le test d'abord, vu en échec, puis le 
   - la provenance des avatars et des aquarelles.
 
   Vérifié : le README ne place plus « Se déconnecter » sur la carte de navigation.
-- [ ] 6.2 Lancer les vérifications d'ensemble. Vérifié : `npx ng build` réussit sans avertissement de budget, toute la suite de tests passe, et `openspec validate profil-et-a-propos --strict` réussit depuis la racine du dépôt.
-- [ ] 6.3 Vérifier dans le navigateur, par la session principale, en 1024 × 768 :
+- [x] 6.2 Lancer les vérifications d'ensemble. Vérifié : `npx ng build` réussit sans avertissement de budget, toute la suite de tests passe, et `openspec validate profil-et-a-propos --strict` réussit depuis la racine du dépôt.
+- [x] 6.3 Vérifier dans le navigateur, par la session principale, en 1024 × 768 :
   - les cinq étiquettes lisibles, sans chevauchement. Ajuster les points du Kansai et de Shikoku au besoin ;
   - le profil : l'identité, le niveau, la streak, les kanji du palier, le choix d'un avatar gardé après rechargement, la déconnexion ;
   - l'à-propos : les quatre cartes lisibles sur leurs aquarelles ;

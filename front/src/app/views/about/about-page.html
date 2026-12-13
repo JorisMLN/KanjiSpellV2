@@ -1,0 +1,15 @@
+<p class="intro">
+  KanjiSpell t'apprend les kanji en lisant de courts textes japonais. Pas de flashcards : tu lis, tu hésites parfois, et les kanji s'installent à force de les rencontrer.
+</p>
+<div class="cards">
+  @for (card of cards; track card.kanji) {
+    <article class="card" [style.background-image]="'url(' + card.image + ')'">
+      <h2 class="title">
+        <span class="hiragana" lang="ja">{{ card.hiragana }}</span>
+        <span class="kanji" lang="ja">{{ card.kanji }}</span>
+      </h2>
+      <p class="name">{{ card.name }}</p>
+      <p class="text">{{ card.text }}</p>
+    </article>
+  }
+</div>
