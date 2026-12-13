@@ -70,4 +70,51 @@ describe('LearningLoopService', () => {
       expect(loop.reading()).toBe(false);
     });
   });
+
+  describe('streak', () => {
+    const result = { textId: TEXT_CAR.id, kanji: TEXT_CAR.kanji.map((character) => ({ character, rating: 'known' as const, revealed: false })) };
+    const saved = () => vi.mocked(TestBed.inject(ProgressService).save).mock.calls.map(([progress]) => progress);
+    const streakProgress = (current: number, lastReadingDay: string | null): Progress => ({
+      ...progressOf(),
+      streak: { current, lastReadingDay },
+    });
+
+    it('garde une streak à 1 pour le jour fixé, en partant d’une progression sans jour', async () => {
+      const loop = create();
+      await loaded();
+      loop.record(result);
+      expect(saved().at(-1)?.streak).toEqual({ current: 1, lastReadingDay: '2026-12-11' });
+    });
+
+    it('passe de 4 à 5 quand le dernier jour est la veille', async () => {
+      const loop = create({ progress: () => Promise.resolve(streakProgress(4, '2026-12-10')) });
+      await loaded();
+      loop.record(result);
+      expect(saved().at(-1)?.streak).toEqual({ current: 5, lastReadingDay: '2026-12-11' });
+    });
+
+    it('ne change pas la streak au deuxième bilan du même jour', async () => {
+      const loop = create();
+      await loaded();
+      loop.record(result);
+      loop.record({ ...result, textId: TEXT_DAILY.id });
+      expect(saved().at(-1)?.streak).toEqual({ current: 1, lastReadingDay: '2026-12-11' });
+    });
+
+    it('expose une streak à 0 avant tout bilan, puis à 1', async () => {
+      const loop = create();
+      await loaded();
+      expect(loop.streak()).toBe(0);
+      loop.record(result);
+      expect(loop.streak()).toBe(1);
+    });
+
+    it('expose la streak du prochain bilan tant que la journée n’est pas validée, puis null', async () => {
+      const loop = create();
+      await loaded();
+      expect(loop.dayToValidate()).toBe(1);
+      loop.record(result);
+      expect(loop.dayToValidate()).toBeNull();
+    });
+  });
 });

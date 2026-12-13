@@ -11,5 +11,8 @@
   }
 }
 @if (labels()) {
+  @if (streakLabel(); as streak) {
+    <p class="streak">{{ streak }}</p>
+  }
   <button type="button" class="logout" (click)="account.logout()">Se déconnecter</button>
 }

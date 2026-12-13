@@ -1,6 +1,7 @@
 import { Component, computed, input, linkedSignal, output } from '@angular/core';
 import { inDisplayLanguage } from '../../core/display';
 import { isPastLevel } from '../../core/learning/levels';
+import { daysInARow } from '../../core/learning/streak';
 import { JlptLevel, KanjiEntry, KanjiRating, ReadingResult, ReadingText } from '../../core/models';
 import { PLACES, View, otherPlaces } from '../map/places';
 import { KanjiCard } from './kanji-card';
@@ -41,11 +42,14 @@ export class EndScreen {
   readonly revealed = input.required<ReadonlySet<string>>();
   /** Le niveau de la personne : les kanji d'un niveau inférieur ne sont pas notés. */
   readonly level = input.required<JlptLevel>();
+  /** La streak que donnera le bilan, si ce texte est le premier du jour ; sinon `null`. */
+  readonly validatedStreak = input<number | null>(null);
   /** « Texte suivant » : le bilan de la lecture. */
   readonly next = output<ReadingResult>();
   /** Un départ vers la carte ou un autre lieu : le bilan de la lecture, et la destination. */
   readonly leave = output<Departure>();
 
+  protected readonly daysInARow = daysInARow;
   protected readonly options = RATING_OPTIONS;
   /** Les raccourcis vers les autres lieux que la lecture. */
   protected readonly shortcuts = otherPlaces('reading').map((place) => ({ place, label: PLACES[place].label }));

@@ -26,6 +26,7 @@ export class ReadingPage {
 
   protected readonly library = this.loop.library;
   protected readonly progress = this.loop.progress;
+  protected readonly dayToValidate = this.loop.dayToValidate;
   protected readonly error = this.loop.error;
   protected readonly welcome = this.loop.welcome;
   protected readonly currentText = this.loop.currentText;

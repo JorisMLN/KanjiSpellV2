@@ -11,6 +11,7 @@
           [catalogue]="library.catalogue"
           [revealed]="revealedKanji"
           [level]="progress()!.level"
+          [validatedStreak]="dayToValidate()"
           (next)="nextText($event)"
           (leave)="leaveTo($event)"
         />

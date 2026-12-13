@@ -1,4 +1,7 @@
 <h1 class="title">Fin de la lecture</h1>
+@if (validatedStreak(); as streak) {
+  <p class="day-validated">Journée validée · {{ daysInARow(streak) }}</p>
+}
 <ul class="kanji-list">
   @for (character of ratedKanji(); track character) {
     @let entry = catalogue().get(character);

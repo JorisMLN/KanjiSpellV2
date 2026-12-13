@@ -4,6 +4,7 @@ import { KanjiCatalogService } from './kanji-catalog.service';
 import { dailyKanji } from './learning/daily-kanji';
 import { drawPack } from './learning/draw-pack';
 import { recordReading } from './learning/record-reading';
+import { currentStreak, streakAfterReading, validatesDay } from './learning/streak';
 import { KanjiEntry, Progress, ReadingResult, ReadingText } from './models';
 import { ProgressService } from './progress.service';
 import { TextLibraryService } from './text-library.service';
@@ -51,6 +52,18 @@ export class LearningLoopService {
   readonly currentText = computed(() => this.pack()[this.position()] ?? null);
   /** Un texte est à lire : bibliothèque chargée, sans erreur, sans carte d'accueil. */
   readonly reading = computed(() => !this.error() && !!this.library() && !this.welcome() && !!this.currentText());
+  /** La streak en cours, 0 sans progression ou une fois perdue. */
+  readonly streak = computed(() => {
+    const progress = this.progress();
+    return progress ? currentStreak(progress.streak, this.today()) : 0;
+  });
+  /** La streak que donnera le prochain bilan, tant qu'il valide la journée ; sinon `null`. */
+  readonly dayToValidate = computed(() => {
+    const progress = this.progress();
+    return progress && validatesDay(progress.streak, this.today())
+      ? streakAfterReading(progress.streak, this.today()).current
+      : null;
+  });
 
   constructor() {
     void this.load();
@@ -67,7 +80,10 @@ export class LearningLoopService {
     if (!library || !progress) {
       return;
     }
-    const updated = recordReading(progress, result, library.catalogue);
+    const updated = {
+      ...recordReading(progress, result, library.catalogue),
+      streak: streakAfterReading(progress.streak, this.today()),
+    };
     this._progress.set(updated);
     this.progressService.save(updated);
 

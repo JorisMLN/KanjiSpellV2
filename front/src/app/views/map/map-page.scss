@@ -9,3 +9,14 @@
   z-index: 1;
   background: theme.$paper;
 }
+
+// Le compteur de streak, en miroir de « Se déconnecter ». Style provisoire.
+.streak {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1;
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  background: theme.$paper;
+}

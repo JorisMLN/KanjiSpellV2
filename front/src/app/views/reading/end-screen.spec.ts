@@ -202,4 +202,21 @@ describe('EndScreen', () => {
       expect(result).toBeUndefined();
     });
   });
+
+  describe('journée validée', () => {
+    const announcement = () => root.querySelector('.day-validated');
+
+    it('annonce la journée validée sous le titre quand une streak est donnée', () => {
+      fixture.componentRef.setInput('validatedStreak', 5);
+      render(TEXT_CAR, []);
+      expect(announcement()?.textContent?.trim()).toBe("Journée validée · 5 jours d'affilée");
+      expect(root.querySelector('.title')!.nextElementSibling).toBe(announcement());
+    });
+
+    it('n’annonce rien sans streak à valider', () => {
+      fixture.componentRef.setInput('validatedStreak', null);
+      render(TEXT_CAR, []);
+      expect(announcement()).toBeNull();
+    });
+  });
 });

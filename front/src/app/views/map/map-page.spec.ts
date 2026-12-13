@@ -7,7 +7,7 @@ import { Progress } from '../../core/models';
 import { ProgressService } from '../../core/progress.service';
 import { TextLibraryService } from '../../core/text-library.service';
 import { RANDOM, REDUCED_MOTION, TODAY } from '../../core/tokens';
-import { CATALOGUE, TEXT_CAR, TEXT_DAILY } from '../reading/testing/fixtures';
+import { CATALOGUE, TEXT_CAR, TEXT_DAILY, TEXT_MEET } from '../reading/testing/fixtures';
 import { CAMERA_MOVE_MS } from './japan-map';
 import { MapPage } from './map-page';
 
@@ -337,6 +337,38 @@ describe('MapPage', () => {
       expect(vi.getTimerCount()).toBe(before + 1);
       fixture.destroy();
       expect(vi.getTimerCount()).toBe(before);
+    });
+  });
+
+  describe('compteur de streak', () => {
+    const streakCounter = () => root.querySelector('.streak')?.textContent?.trim() ?? null;
+
+    it('dit « 1 jour d’affilée » sur la carte après une première lecture', async () => {
+      await backToMap();
+      expect(streakCounter()).toBe("1 jour d'affilée");
+    });
+
+    it('n’existe ni pendant la lecture ni dans le lieu Kana', async () => {
+      await load();
+      expect(streakCounter()).toBeNull();
+      click('app-welcome-card');
+      expect(streakCounter()).toBeNull();
+      click('button.finish');
+      click('button.to-map');
+      label('Kana').click();
+      fixture.detectChanges();
+      expect(streakCounter()).toBeNull();
+    });
+
+    it('n’existe pas pour une streak perdue, avant tout nouveau bilan', async () => {
+      const lost: Progress = { ...progressOf(), streak: { current: 4, lastReadingDay: '2026-12-09' } };
+      // Un seul texte N4 : le palier N5 n'a aucun texte, et « Revenir à la carte » n'enregistre rien.
+      await load({ texts: [TEXT_MEET], progress: () => Promise.resolve(lost) });
+      click('app-welcome-card');
+      click('app-reading-page button.to-map');
+      expect(labels()).toEqual(['Lecture', 'Kana', 'Kanji-dex']);
+      expect(progressSave).not.toHaveBeenCalled();
+      expect(streakCounter()).toBeNull();
     });
   });
 });

@@ -1,6 +1,7 @@
 import { Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { AccountService } from '../../core/account.service';
 import { LearningLoopService } from '../../core/learning-loop.service';
+import { daysInARow } from '../../core/learning/streak';
 import { REDUCED_MOTION } from '../../core/tokens';
 import { KanaTables } from '../kana/kana-tables';
 import { KanjiDex } from '../kanji-dex/kanji-dex';
@@ -26,6 +27,12 @@ export class MapPage {
   protected readonly account = inject(AccountService);
   private readonly loop = inject(LearningLoopService);
   private readonly reducedMotion = inject(REDUCED_MOTION);
+
+  /** Le compteur de streak : le libellé à afficher, ou `null` quand la streak vaut 0. */
+  protected readonly streakLabel = computed(() => {
+    const streak = this.loop.streak();
+    return streak > 0 ? daysInARow(streak) : null;
+  });
 
   /** La personne vient de s'inscrire : la lecture commence par « Bienvenue ». */
   readonly firstVisit = input(false);

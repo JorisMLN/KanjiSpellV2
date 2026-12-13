@@ -300,4 +300,18 @@ describe('ReadingPage', () => {
     const past = [...root.querySelectorAll('.past-row .card-kanji')].map((c) => c.textContent);
     expect(past).toEqual(['今', '日']);
   });
+
+  describe('journée validée', () => {
+    const announcement = () => root.querySelector('app-end-screen .day-validated')?.textContent?.trim() ?? null;
+
+    it('annonce la journée validée sur l’écran de fin du premier texte, pas sur celui du deuxième', async () => {
+      await load();
+      click('app-welcome-card');
+      click('button.finish');
+      expect(announcement()).toBe("Journée validée · 1 jour d'affilée");
+      click('button.next');
+      click('button.finish');
+      expect(announcement()).toBeNull();
+    });
+  });
 });
