@@ -76,7 +76,7 @@ Le détail de chaque fonctionnalité est dans [concept.md](concept.md).
   centré sur la carte voilée, avec le logo.
 - ~~Retour à la carte après la lecture.~~
 
-## Phase 4 — Les sections et la gamification
+## ~~Phase 4 — Les sections et la gamification~~
 
 - ~~Kanji-dex (Kyushu) : la collection des kanji acquis.~~ Il montre finalement tous les kanji
   rencontrés, rangés par statut.
@@ -84,7 +84,7 @@ Le détail de chaque fonctionnalité est dans [concept.md](concept.md).
 - ~~Inscription : disclaimer sur les kana, question de niveau non académique,
   explication de la révélation.~~
 - ~~Daily et streak.~~ Un texte lu valide la journée ; pas encore de points.
-- Profil et à propos.
+- ~~Profil et à propos.~~ Le profil au Kansai, avec la déconnexion ; l'à-propos à Shikoku.
 
 ## Point de décision : le concept tient-il ?
 
