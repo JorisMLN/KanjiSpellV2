@@ -35,9 +35,11 @@ décor de chaque section.
   la carte.
 - **Navigation.** Quand on ne lit pas, on voit la carte entière, qui sert de
   navigation. Chaque île est une section du site :
-  - **Honshu** : la lecture principale ;
+  - **Honshu** : la lecture principale, dans le Kantō ;
+  - **le Kansai**, sur Honshu : le profil, avec la déconnexion ;
   - **Hokkaido** : les kana (hiragana et katakana) ;
-  - **Kyushu** : le kanji-dex.
+  - **Kyushu** : le kanji-dex ;
+  - **Shikoku** : l'à-propos.
 - **Mouvements de caméra.** On passe d'un endroit à l'autre par un mouvement
   de caméra, avec un léger flou autour. Il y en a deux :
   - **Carte entière ↔ un lieu.** Depuis la carte entière, cliquer sur une île
@@ -255,10 +257,16 @@ décor de chaque section.
 La gamification sert dans les deux sens : elle aide à fidéliser, et on apprend
 mieux quand c'est fun.
 
-- **Daily.** On se connecte, on lit un ou plusieurs textes, et on gagne quelques
-  points.
-- **Streak.** Un compteur de jours consécutifs. Après une absence, la streak est
-  perdue, et ce n'est pas grave.
+- **Daily.** Un texte lu dans la journée valide la journée. Il n'y a pas de
+  points pour l'instant.
+- **Streak.** Un compteur de jours consécutifs avec au moins un texte lu, qui
+  ne fait qu'attester de l'assiduité. Après une absence, la streak est perdue,
+  et ce n'est pas grave.
+- **Plus tard : des points et des ligues.** On pourrait reprendre les ligues
+  hebdomadaires d'EvenSpell, classées par les points de la semaine, sans
+  boutique ni monnaie. Barème d'exemple : 10 points pour la connexion du jour,
+  20 pour le premier texte lu, 20 de plus au 3ᵉ, puis 5 par texte à partir du
+  4ᵉ.
 - **Pas d'autre pénalité.** Après plusieurs jours sans connexion, on reprend là
   où on en était, sans rien rejouer : ne pas se connecter trois jours ne veut
   pas dire avoir oublié ses kanji.
@@ -267,16 +275,12 @@ mieux quand c'est fun.
 
 - **Langue de la traduction** : français, anglais, ou les deux ? Est-elle
   générée et relue avec le texte, dans la bibliothèque ?
-- **Objectif quotidien** : un texte ou les trois du paquet, et à quoi servent
-  les points du daily.
 - **Volume de la bibliothèque.** Avec la règle souple, il suffit d'avoir assez
   de textes pour toujours en trouver trois qui conviennent : reste à estimer
   combien il en faut par niveau. Il n'y a plus de liste officielle de kanji par
   niveau JLPT depuis 2010 : les listes courantes donnent environ 80 à 100 kanji
   pour le N5. Chaque kanji d'un palier doit aussi apparaître dans assez de
   textes : sinon, il bloque le passage au niveau suivant.
-- **Profil et à propos sur la carte** : quelle île ou quel endroit pour
-  chacun (Shikoku, Okinawa, autre chose) ?
 - **Évolution de la carte** : selon quoi le fond change (progression, saison,
   heure, autre) ?
 - **Enchaîner les textes** : comment la carte montre le passage d'un texte au
