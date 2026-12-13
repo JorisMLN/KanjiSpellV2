@@ -22,6 +22,20 @@
   border-radius: 8px;
 }
 
+// L'annonce du palier sans texte, et le bouton qui ramène à la carte.
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+// Le fond papier le garde lisible sur la carte, comme « Se déconnecter ».
+.to-map {
+  @include theme.button;
+  background: theme.$paper;
+}
+
 .error {
   color: theme.$ink;
 }

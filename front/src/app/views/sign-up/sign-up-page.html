@@ -1,0 +1,33 @@
+<app-veiled-screen>
+  @switch (step()) {
+    @case ('kana') {
+      <h1>Avant de commencer</h1>
+      <p>Pour utiliser KanjiSpell, il faut connaître les hiragana et les katakana : les textes supposent que tu les lis déjà.</p>
+      <p>Leurs tableaux sont sur Hokkaido, dans la section Kana de la carte, pour les réviser ou les apprendre.</p>
+      <button type="button" (click)="toLevelQuestion()">Continuer</button>
+    }
+    @case ('level') {
+      <h1>Ton point de départ</h1>
+      <p>Est-ce que tu connais des kanji ?</p>
+      @if (knowsKanji()) {
+        <p>Combien, à peu près ?</p>
+        <div class="choices">
+          @for (count of counts; track count) {
+            <button type="button" (click)="answerCount(count)">{{ count }}</button>
+          }
+        </div>
+      } @else {
+        <div class="choices">
+          <button type="button" (click)="answerYes()">Oui</button>
+          <button type="button" (click)="answerNo()">Non</button>
+        </div>
+      }
+    }
+    @case ('reveal') {
+      <h1>Quand tu hésites</h1>
+      <p>Si tu as besoin de vérifier la lecture ou le sens d'un kanji, garde la souris une seconde sur son mot : le kanji est révélé.</p>
+      <p>Cela montre que tu as eu besoin de vérifier. Un texte avec ce kanji reviendra plus tard, et le kanji ne sera pas validé.</p>
+      <button type="button" (click)="start()">Commencer</button>
+    }
+  }
+</app-veiled-screen>

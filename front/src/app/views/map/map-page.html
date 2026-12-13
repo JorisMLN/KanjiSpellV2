@@ -1,7 +1,7 @@
 <app-japan-map [view]="mapView()" [labels]="labels()" (open)="goTo($event)" />
 @switch (place()) {
   @case ('reading') {
-    <app-reading-page (leave)="goTo($event)" />
+    <app-reading-page [firstVisit]="firstVisit()" (leave)="goTo($event)" />
   }
   @case ('kana') {
     <app-place-sheet place="kana" (leave)="goTo($event)"><app-kana-tables /></app-place-sheet>

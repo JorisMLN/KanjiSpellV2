@@ -1,0 +1,40 @@
+@use '../../../styles/theme';
+
+// L'écran couvre la fenêtre et centre le bloc.
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+// Un voile flou et nacré sur toute la carte : un blanc translucide, avec des
+// reflets rose, lilas et bleu pâle. Couleurs provisoires, en attendant la
+// direction artistique.
+.veil {
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(10px) saturate(1.1);
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(255, 220, 238, 0.55), transparent 60%),
+    radial-gradient(ellipse at 90% 25%, rgba(212, 228, 255, 0.6), transparent 55%),
+    radial-gradient(ellipse at 70% 95%, rgba(228, 214, 255, 0.55), transparent 60%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(240, 246, 255, 0.4));
+}
+
+// Le bloc, plus haut que large, au-dessus du voile.
+.block {
+  @include theme.sheet;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 20rem;
+  min-height: 30rem;
+  padding: 2rem 2.25rem 2.5rem;
+  font-family: theme.$font-ui;
+  color: theme.$ink;
+}

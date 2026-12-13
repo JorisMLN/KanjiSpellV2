@@ -13,6 +13,4 @@ export const DATA_PATHS = {
   kanji: `${DATA_BASE_URL}/kanji.json`,
   /** Bibliothèque de textes — futur `GET /texts`. */
   texts: `${DATA_BASE_URL}/texts.json`,
-  /** Progression de la personne — futur `GET /me/progress`. */
-  progress: `${DATA_BASE_URL}/progress.json`,
 } as const;

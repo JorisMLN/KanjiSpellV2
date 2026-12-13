@@ -1,15 +1,15 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { AccountService } from '../../core/account.service';
-import { JapanMap } from '../map/japan-map';
+import { VeiledScreen } from '../veiled-screen/veiled-screen';
 
 /**
- * La connexion simulée : tout le Japon sous un voile flou et nacré, et au
- * centre un bloc vertical avec le logo, un champ « Ton pseudo » et un bouton
- * « Entrer ». Toute valeur non vide est acceptée. Spec : `connexion`.
+ * La connexion simulée : sur l'écran voilé, un bloc vertical avec le logo, un
+ * champ « Ton pseudo » et un bouton « Entrer ». Toute valeur non vide est
+ * acceptée. Spec : `connexion`.
  */
 @Component({
   selector: 'app-login-page',
-  imports: [JapanMap],
+  imports: [VeiledScreen],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',
 })

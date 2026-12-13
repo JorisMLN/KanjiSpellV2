@@ -1,4 +1,4 @@
-import { Component, inject, output, signal } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { LearningLoopService } from '../../core/learning-loop.service';
 import { ReadingResult } from '../../core/models';
 import { View } from '../map/places';
@@ -20,6 +20,9 @@ import { WelcomeCard } from './welcome-card';
 })
 export class ReadingPage {
   private readonly loop = inject(LearningLoopService);
+
+  /** La personne vient de s'inscrire : la carte d'accueil dit « Bienvenue ». */
+  readonly firstVisit = input(false);
 
   protected readonly library = this.loop.library;
   protected readonly progress = this.loop.progress;

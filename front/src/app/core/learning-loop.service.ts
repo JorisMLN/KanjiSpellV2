@@ -17,8 +17,6 @@ interface Library {
 
 interface Welcome {
   readonly entry: KanjiEntry;
-  /** La personne est déjà venue : le navigateur gardait sa progression. */
-  readonly returning: boolean;
 }
 
 /**
@@ -82,8 +80,6 @@ export class LearningLoopService {
   }
 
   private async load(): Promise<void> {
-    // Avant tout enregistrement : la carte d'accueil en tire sa salutation.
-    const returning = this.progressService.hasSavedProgress();
     const [texts, kanji, progress] = await Promise.allSettled([
       this.textLibrary.getAll(),
       this.kanjiCatalog.getAll(),
@@ -98,16 +94,16 @@ export class LearningLoopService {
     } else if (texts.value.length === 0) {
       this._error.set('La bibliothèque ne contient aucun texte.');
     } else {
-      this.start({ texts: texts.value, catalogue: new Map(kanji.value.map((e) => [e.character, e])) }, progress.value, returning);
+      this.start({ texts: texts.value, catalogue: new Map(kanji.value.map((e) => [e.character, e])) }, progress.value);
     }
   }
 
-  private start(library: Library, progress: Progress, returning: boolean): void {
+  private start(library: Library, progress: Progress): void {
     const daily = dailyKanji(progress, library.catalogue, this.today(), this.dailyKanjiService.get(), this.random);
     const entry = daily && library.catalogue.get(daily.character);
     if (daily && entry) {
       this.dailyKanjiService.save(daily);
-      this._welcome.set({ entry, returning });
+      this._welcome.set({ entry });
     }
     this.pack.set(drawPack(progress, library.texts, library.catalogue, this.random));
     this.position.set(0);

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { AccountService } from '../../core/account.service';
 import { LearningLoopService } from '../../core/learning-loop.service';
 import { REDUCED_MOTION } from '../../core/tokens';
@@ -26,6 +26,9 @@ export class MapPage {
   protected readonly account = inject(AccountService);
   private readonly loop = inject(LearningLoopService);
   private readonly reducedMotion = inject(REDUCED_MOTION);
+
+  /** La personne vient de s'inscrire : la lecture commence par « Bienvenue ». */
+  readonly firstVisit = input(false);
 
   /** Le minuteur du trajet en cours. */
   private trip: ReturnType<typeof setTimeout> | undefined;

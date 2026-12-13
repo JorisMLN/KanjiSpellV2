@@ -23,7 +23,7 @@ import { KanjiCard } from './kanji-card';
 export class WelcomeCard {
   /** Le kanji du jour. */
   readonly entry = input.required<KanjiEntry>();
-  /** `true` si la personne est déjà venue : le navigateur garde sa progression. */
+  /** `true` si la personne est déjà venue : elle ne vient pas de s'inscrire. */
   readonly returning = input.required<boolean>();
   /** La carte part : la lecture commence. */
   readonly dismiss = output<void>();

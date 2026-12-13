@@ -30,9 +30,11 @@ export interface Streak {
 }
 
 /**
- * Progression de la personne (`mock/progress.json`, futur `GET /me/progress`).
- * Seul le palier en cours est stocké : les kanji des niveaux inférieurs sont
- * acquis définitivement et n'y figurent pas. Spec : `progression-apprenant`.
+ * Progression de la personne, créée par l'inscription et gardée dans le
+ * navigateur (futur `GET /me/progress`). `mock/progress.json` en est un exemple
+ * vérifié, que le front ne lit pas. Seul le palier en cours est stocké : les
+ * kanji des niveaux inférieurs sont acquis définitivement et n'y figurent pas.
+ * Spec : `progression-apprenant`.
  */
 export interface Progress {
   readonly level: JlptLevel;

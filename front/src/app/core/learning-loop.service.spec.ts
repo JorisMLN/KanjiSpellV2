@@ -26,7 +26,7 @@ describe('LearningLoopService', () => {
         { provide: KanjiCatalogService, useValue: { getAll: options.catalogue ?? (() => Promise.resolve(CATALOGUE)) } },
         {
           provide: ProgressService,
-          useValue: { get: options.progress ?? (() => Promise.resolve(progressOf())), save: vi.fn(), hasSavedProgress: () => false },
+          useValue: { get: options.progress ?? (() => Promise.resolve(progressOf())), save: vi.fn() },
         },
         { provide: DailyKanjiService, useValue: { get: () => null, save: vi.fn() } },
         { provide: RANDOM, useValue: () => 0 },

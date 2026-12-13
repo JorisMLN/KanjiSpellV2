@@ -37,7 +37,7 @@ describe('MapPage', () => {
         { provide: KanjiCatalogService, useValue: { getAll: () => Promise.resolve(CATALOGUE) } },
         {
           provide: ProgressService,
-          useValue: { get: options.progress ?? (() => Promise.resolve(progressOf())), save: progressSave, hasSavedProgress: () => false },
+          useValue: { get: options.progress ?? (() => Promise.resolve(progressOf())), save: progressSave },
         },
         { provide: DailyKanjiService, useValue: { get: () => null, save: vi.fn() } },
         { provide: AccountService, useValue: { logout } },
@@ -141,6 +141,19 @@ describe('MapPage', () => {
         click('button.next');
       }
       expect(transform()).toBe(OVERVIEW_TRANSFORM);
+    });
+
+    it('sans texte au niveau de la personne, « Revenir à la carte » mène à la carte de navigation et ses étiquettes', async () => {
+      await load();
+      click('app-welcome-card');
+      for (let read = 0; read < 3; read++) {
+        click('button.finish');
+        click('button.next');
+      }
+      click('app-reading-page button.to-map');
+      expect(transform()).toBe(OVERVIEW_TRANSFORM);
+      expect(labels()).toEqual(['Lecture', 'Kana', 'Kanji-dex']);
+      expect(root.querySelector('app-reading-page')).toBeNull();
     });
 
     it('« Kana » met la carte en vue kana, floutée, sans étiquette', async () => {

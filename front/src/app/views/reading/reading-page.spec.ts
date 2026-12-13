@@ -21,7 +21,7 @@ interface Options {
   texts?: () => Promise<ReadingText[]>;
   catalogue?: () => Promise<KanjiEntry[]>;
   progress?: () => Promise<Progress>;
-  returning?: boolean;
+  firstVisit?: boolean;
   savedDaily?: DailyKanji | null;
 }
 
@@ -44,7 +44,6 @@ describe('ReadingPage', () => {
           useValue: {
             get: options.progress ?? (() => Promise.resolve(progressOf())),
             save: progressSave,
-            hasSavedProgress: () => options.returning ?? false,
           },
         },
         { provide: DailyKanjiService, useValue: { get: () => options.savedDaily ?? null, save: dailySave } },
@@ -55,6 +54,7 @@ describe('ReadingPage', () => {
       ],
     });
     fixture = TestBed.createComponent(ReadingPage);
+    fixture.componentRef.setInput('firstVisit', options.firstVisit ?? false);
     root = fixture.nativeElement;
   };
   const load = async (options: Options = {}) => {
@@ -132,16 +132,16 @@ describe('ReadingPage', () => {
   });
 
   describe('carte d’accueil', () => {
-    it('dit « Bienvenue » à la première visite, avec un kanji nouveau du palier, avant tout texte', async () => {
-      await load();
+    it('dit « Bienvenue » juste après l’inscription, avec un kanji nouveau du palier, avant tout texte', async () => {
+      await load({ firstVisit: true });
       expect(root.querySelector('app-welcome-card .greeting')?.textContent?.trim()).toBe('Bienvenue');
       expect(root.querySelector('app-welcome-card .card-kanji')?.textContent).toBe('今');
       expect(root.querySelector('app-text-view')).toBeNull();
       expect(dailySave).toHaveBeenCalledWith({ day: TODAY_VALUE, level: 'N5', character: '今' });
     });
 
-    it('dit « Re-bienvenue » quand le navigateur garde déjà une progression', async () => {
-      await load({ returning: true });
+    it('dit « Re-bienvenue » quand ce n’est pas la visite qui suit l’inscription', async () => {
+      await load();
       expect(root.querySelector('app-welcome-card .greeting')?.textContent?.trim()).toBe('Re-bienvenue');
     });
 
@@ -235,6 +235,22 @@ describe('ReadingPage', () => {
       expect(lastSaved().level).toBe('N4');
       expect(root.querySelector('app-text-view')).toBeNull();
       expect(root.textContent).toContain("La bibliothèque n'a pas encore de texte pour ton niveau.");
+    });
+
+    it('propose « Revenir à la carte » sous l’annonce du palier sans texte, qui émet « overview »', async () => {
+      await load();
+      const left: View[] = [];
+      fixture.componentInstance.leave.subscribe((view) => left.push(view));
+      click('app-welcome-card');
+      readAndGoNext();
+      readAndGoNext();
+      readAndGoNext();
+      const status = root.querySelector('.status')!;
+      const button = root.querySelector<HTMLButtonElement>('button.to-map')!;
+      expect(button.textContent?.trim()).toBe('Revenir à la carte');
+      expect(status.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      click('button.to-map');
+      expect(left).toEqual(['overview']);
     });
   });
 

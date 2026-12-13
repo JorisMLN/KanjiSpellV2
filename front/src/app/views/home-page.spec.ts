@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { AccountService } from '../core/account.service';
 import { DailyKanjiService } from '../core/daily-kanji.service';
 import { KanjiCatalogService } from '../core/kanji-catalog.service';
 import { progressOf, text } from '../core/learning/testing/builders';
@@ -15,12 +16,23 @@ describe('HomePage', () => {
   let root: HTMLElement;
 
   // Les données sont doublées, comme dans map-page.spec.ts ; le compte, lui, est réel.
-  const setUp = () => {
+  // `savedAccounts` : les comptes dont le navigateur garde déjà une progression. Un autre
+  // compte est nouveau, et l'inscription la garde en appelant `save`.
+  const setUp = (savedAccounts: string[] = ['kenji']) => {
+    const saved = new Set(savedAccounts);
+    const progressService = () => {
+      const account = TestBed.inject(AccountService);
+      return {
+        get: () => Promise.resolve(progressOf()),
+        save: vi.fn(() => saved.add(account.id()!)),
+        hasSavedProgress: () => saved.has(account.id()!),
+      };
+    };
     TestBed.configureTestingModule({
       providers: [
         { provide: TextLibraryService, useValue: { getAll: () => Promise.resolve(LIBRARY) } },
         { provide: KanjiCatalogService, useValue: { getAll: () => Promise.resolve(CATALOGUE) } },
-        { provide: ProgressService, useValue: { get: () => Promise.resolve(progressOf()), save: vi.fn(), hasSavedProgress: () => false } },
+        { provide: ProgressService, useFactory: progressService },
         { provide: DailyKanjiService, useValue: { get: () => null, save: vi.fn() } },
         { provide: RANDOM, useValue: () => 0 },
         { provide: TODAY, useValue: () => '2026-12-11' },
@@ -42,6 +54,8 @@ describe('HomePage', () => {
   };
   const loginField = () => root.querySelector('app-login-page input');
   const welcome = () => root.querySelector('app-welcome-card');
+  const greeting = () => welcome()?.querySelector('.greeting')?.textContent?.trim();
+  const signUp = () => root.querySelector('app-sign-up-page');
   const logIn = async (pseudo: string) => {
     const input = root.querySelector<HTMLInputElement>('app-login-page input')!;
     input.value = pseudo;
@@ -67,6 +81,7 @@ describe('HomePage', () => {
     await logIn('Kenji');
     expect(loginField()).toBeNull();
     expect(welcome()).not.toBeNull();
+    expect(greeting()).toBe('Re-bienvenue');
   });
 
   it('avec un compte déjà gardé, affiche la carte d’accueil directement, sans champ', async () => {
@@ -75,6 +90,54 @@ describe('HomePage', () => {
     await settle();
     expect(loginField()).toBeNull();
     expect(welcome()).not.toBeNull();
+  });
+
+  describe('nouveau compte', () => {
+    const press = (label: string) => {
+      [...root.querySelectorAll<HTMLButtonElement>('app-sign-up-page button')].find((b) => b.textContent?.trim() === label)!.click();
+      fixture.detectChanges();
+    };
+    const signUpAs = async (pseudo: string) => {
+      await logIn(pseudo);
+      press('Continuer');
+      press('Non');
+      press('Commencer');
+      await settle();
+    };
+
+    it('voit l’inscription après « Entrer », sans carte ni carte d’accueil', async () => {
+      setUp();
+      await settle();
+      await logIn('Aiko');
+      expect(loginField()).toBeNull();
+      expect(signUp()).not.toBeNull();
+      expect(welcome()).toBeNull();
+      expect(root.querySelector('app-map-page')).toBeNull();
+    });
+
+    it('à la fin de l’inscription, voit la carte de navigation et la carte d’accueil', async () => {
+      setUp();
+      await settle();
+      await signUpAs('Aiko');
+      expect(signUp()).toBeNull();
+      expect(root.querySelector('app-map-page')).not.toBeNull();
+      expect(welcome()).not.toBeNull();
+      expect(greeting()).toBe('Bienvenue');
+    });
+
+    it('après une déconnexion, un autre nouveau compte voit de nouveau l’inscription', async () => {
+      setUp();
+      await settle();
+      await signUpAs('Aiko');
+      click('app-welcome-card');
+      click('button.finish');
+      click('button.to-map');
+      click('button.logout');
+      await settle();
+      await logIn('Mei');
+      expect(signUp()).not.toBeNull();
+      expect(welcome()).toBeNull();
+    });
   });
 
   it('après la lecture, « Revenir à la carte » puis « Se déconnecter », le champ de connexion revient', async () => {
