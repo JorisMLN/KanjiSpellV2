@@ -22,15 +22,33 @@ describe('données mockées (public/mock)', () => {
     expect(segments.some((s) => s.text === '今日' && s.reading === 'きょう')).toBe(true);
   });
 
-  it('font apparaître chaque kanji du catalogue dans au moins 2 textes, pour que le tirage ait le choix', () => {
-    const rare = data.kanji
-      .map((k) => k.character)
-      .filter((c) => data.texts.filter((t) => t.kanji.includes(c)).length < 2);
-    expect(rare).toEqual([]);
+  it('contiennent 123 kanji, tous N5, sans doublon', () => {
+    const characters = data.kanji.map((k) => k.character);
+    expect(characters.length).toBe(123);
+    expect(new Set(characters).size).toBe(123);
+    expect(data.kanji.every((k) => k.jlpt === 'N5')).toBe(true);
   });
 
-  it('contiennent 15 textes N5', () => {
-    expect(data.texts.length).toBe(15);
+  it('donnent à chaque kanji des sens en français et en anglais', () => {
+    const sansSens = data.kanji
+      .filter((k) => !(k.meanings['fr']?.length && k.meanings['en']?.length))
+      .map((k) => k.character);
+    expect(sansSens).toEqual([]);
+  });
+
+  it('convertissent un kanji importé de la première version : okurigana après un point, sens en deux langues', () => {
+    const three = data.kanji.find((k) => k.character === '三');
+    expect(three).toEqual({ character: '三', onyomi: ['サン'], kunyomi: ['みっ.つ'], meanings: { fr: ['trois'], en: ['three'] }, jlpt: 'N5' });
+  });
+
+  it('gardent les lectures et le sens français des 30 kanji déjà présents, avec le sens anglais en plus', () => {
+    const one = data.kanji.find((k) => k.character === '一');
+    expect(one?.kunyomi).toEqual(['ひと', 'ひと.つ']);
+    expect(one?.meanings).toEqual({ fr: ['un'], en: ['one'] });
+    expect(data.kanji.find((k) => k.character === '生')?.kunyomi).toEqual(['い.きる', 'う.まれる', 'なま']);
+  });
+
+  it('ne contiennent que des textes N5', () => {
     expect(data.texts.every((t) => t.jlpt === 'N5')).toBe(true);
   });
 

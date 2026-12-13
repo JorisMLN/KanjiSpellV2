@@ -82,7 +82,7 @@ Tant qu'il n'y a pas de backend, le front lit deux fichiers JSON servis en stati
 | Fichier | Future route de l'API | Contenu |
 |---|---|---|
 | [`public/mock/kanji.json`](public/mock/kanji.json) | `GET /kanji` | catalogue des kanji |
-| [`public/mock/texts.json`](public/mock/texts.json) | `GET /texts` | bibliothèque de textes |
+| [`public/mock/texts.json`](public/mock/texts.json) | `GET /texts` | bibliothèque de textes, produite par `assembler` |
 | [`public/mock/progress.json`](public/mock/progress.json) | `GET /me/progress` | exemple du format de la progression, non lu par le front |
 
 - **Où changer la source** : l'URL de base et les chemins sont définis dans [`src/app/core/data-source.ts`](src/app/core/data-source.ts), et nulle part ailleurs.
@@ -90,8 +90,14 @@ Tant qu'il n'y a pas de backend, le front lit deux fichiers JSON servis en stati
 - **La progression** : elle ne contient que les kanji du palier en cours, c'est-à-dire du niveau de la personne. Chacun est `acquired` (acquis) ou `toReview` (à revoir), et un kanji à revoir garde sa dernière note, `medium` ou `unknown`. Un kanji du palier absent de la progression est nouveau. Les kanji des niveaux inférieurs sont acquis définitivement et n'y figurent pas.
 - **Le niveau d'un texte** est celui de son kanji le plus difficile : un texte N5 n'a que des kanji N5, un texte N4 a des kanji N4 et parfois N5.
 - **Le découpage des textes** : un texte a 3 lignes au plus, découpées en segments. Un segment à kanji ne contient que les kanji du mot, avec leur lecture en contexte : `今日` lu `きょう`, ou `行` lu `い`. Les okurigana (`きます`) vont dans le segment en kana qui suit.
+- **Le catalogue N5** : 123 kanji, repris de la première version de KanjiSpell (`KanjiSpell/data/n5.json`) par une conversion unique. `on_yomi` est découpé sur « 、 » ; dans `kun_yomi`, découpé de même, chaque « (…) » devient un point suivi des okurigana (`い(きる)` donne `い.きる`) ; les sens français et anglais sont découpés sur « , ». Les 30 kanji du début du développement gardent leurs lectures et leurs sens français, et ont gagné leurs sens anglais.
+- **La bibliothèque** : les textes ne s'écrivent plus dans `texts.json`, mais dans des lots, `bibliotheque/<niveau>/lot-NN.json`, à la racine du dépôt (voir [`../bibliotheque/README.md`](../bibliotheque/README.md)). `texts.json` est produit par la commande `assembler`, à partir des lots `exemple`, `accepte` et `relu-humain` : ne pas le modifier à la main.
+- **Les commandes**, depuis `front/` :
+  - `npm run bibliotheque -- verifier <niveau>/lot-NN` contrôle un lot : les règles de format de `core/data-validation.ts`, les traductions en français et en anglais, le niveau du lot, les identifiants uniques. Elle sort avec le code 1 s'il y a un problème ;
+  - `npm run bibliotheque -- couverture <niveau>` liste les kanji du niveau, du moins couvert au plus couvert, puis les thèmes, puis le premier identifiant libre ;
+  - `npm run bibliotheque -- assembler` réécrit `public/mock/texts.json`.
 - **La vérification** : [`src/app/core/mock-data.spec.ts`](src/app/core/mock-data.spec.ts) contrôle la cohérence des trois fichiers à chaque `npm test`. Après une modification des mocks, lancer les tests.
 
-Les mocks contiennent 30 kanji N5 et 15 textes N5, de 2 à 9 kanji chacun. Chaque kanji apparaît dans au moins 2 textes, pour que le tirage des paquets ait le choix. `progress.json` est un exemple vérifié du format de `GET /me/progress` (au N5, avec 日 et 車 à revoir, et 人 et 今 acquis) : le front ne le lit pas, mais `mock-data.spec.ts` le contrôle face au catalogue.
+Les mocks contiennent 123 kanji N5 et les textes assemblés de la bibliothèque (15 textes d'exemple pour l'instant). Il n'y a plus de règle « chaque kanji dans au moins 2 textes » : avec 123 kanji, c'est un objectif que suit la commande `couverture`, et non un test. `progress.json` est un exemple vérifié du format de `GET /me/progress` (au N5, avec 日 et 車 à revoir, et 人 et 今 acquis) : le front ne le lit pas, mais `mock-data.spec.ts` le contrôle face au catalogue.
 
 > ⚠️ Les textes d'exemple ont été écrits pour le développement. Ils n'ont **pas** été relus par des Japonais et ne font pas partie de la bibliothèque réelle.

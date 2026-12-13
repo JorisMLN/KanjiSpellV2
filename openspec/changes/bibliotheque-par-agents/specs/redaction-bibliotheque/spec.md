@@ -9,7 +9,7 @@ Le catalogue des kanji SHALL compter les 123 kanji N5 de la première version de
 
 #### Scenario: Kanji importé
 - **WHEN** le catalogue est chargé
-- **THEN** il contient 一, avec イチ et イツ en on'yomi, ひと.つ en kun'yomi, « un » en français et « one » en anglais
+- **THEN** il contient 三, qui n'y était pas, avec サン en on'yomi, みっ.つ en kun'yomi, « trois » en français et « three » en anglais
 
 #### Scenario: Kanji déjà présent
 - **WHEN** le catalogue est chargé
