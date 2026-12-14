@@ -325,5 +325,231 @@
       ]
     ],
     "translation": { "fr": "Je suis allé à la montagne avec un ami. Il pleuvait." }
+  },
+  {
+    "id": "n5-0016",
+    "jlpt": "N5",
+    "theme": "heure",
+    "kanji": ["今", "三", "時", "半", "友", "来"],
+    "lines": [
+      [
+        { "text": "今", "reading": "いま", "kanji": ["今"] },
+        { "text": "は" },
+        { "text": "三時半", "reading": "さんじはん", "kanji": ["三", "時", "半"] },
+        { "text": "です。" }
+      ],
+      [
+        { "text": "友", "reading": "とも", "kanji": ["友"] },
+        { "text": "だちが" },
+        { "text": "来", "reading": "き", "kanji": ["来"] },
+        { "text": "ます。" }
+      ]
+    ],
+    "translation": { "fr": "Il est maintenant trois heures et demie. Mon ami vient.", "en": "It is half past three now. A friend is coming." }
+  },
+  {
+    "id": "n5-0017",
+    "jlpt": "N5",
+    "theme": "famille",
+    "kanji": ["父", "医", "者", "母", "先", "生"],
+    "lines": [
+      [
+        { "text": "父", "reading": "ちち", "kanji": ["父"] },
+        { "text": "は" },
+        { "text": "医者", "reading": "いしゃ", "kanji": ["医", "者"] },
+        { "text": "です。" }
+      ],
+      [
+        { "text": "母", "reading": "はは", "kanji": ["母"] },
+        { "text": "は" },
+        { "text": "先生", "reading": "せんせい", "kanji": ["先", "生"] },
+        { "text": "です。" }
+      ]
+    ],
+    "translation": { "fr": "Mon père est médecin. Ma mère est professeure.", "en": "My father is a doctor. My mother is a teacher." }
+  },
+  {
+    "id": "n5-0018",
+    "jlpt": "N5",
+    "theme": "animaux",
+    "kanji": ["大", "犬", "好", "鳥", "牛"],
+    "lines": [
+      [
+        { "text": "大", "reading": "おお", "kanji": ["大"] },
+        { "text": "きい" },
+        { "text": "犬", "reading": "いぬ", "kanji": ["犬"] },
+        { "text": "が" },
+        { "text": "好", "reading": "す", "kanji": ["好"] },
+        { "text": "きです。" }
+      ],
+      [
+        { "text": "鳥", "reading": "とり", "kanji": ["鳥"] },
+        { "text": "も" },
+        { "text": "牛", "reading": "うし", "kanji": ["牛"] },
+        { "text": "も" },
+        { "text": "好", "reading": "す", "kanji": ["好"] },
+        { "text": "きです。" }
+      ]
+    ],
+    "translation": { "fr": "J'aime les grands chiens. J'aime aussi les oiseaux et les vaches.", "en": "I like big dogs. I like birds and cows too." }
+  },
+  {
+    "id": "n5-0019",
+    "jlpt": "N5",
+    "theme": "repas",
+    "kanji": ["魚", "肉", "食", "茶", "飲"],
+    "lines": [
+      [
+        { "text": "魚", "reading": "さかな", "kanji": ["魚"] },
+        { "text": "と" },
+        { "text": "肉", "reading": "にく", "kanji": ["肉"] },
+        { "text": "を" },
+        { "text": "食", "reading": "た", "kanji": ["食"] },
+        { "text": "べます。" }
+      ],
+      [
+        { "text": "お" },
+        { "text": "茶", "reading": "ちゃ", "kanji": ["茶"] },
+        { "text": "も" },
+        { "text": "飲", "reading": "の", "kanji": ["飲"] },
+        { "text": "みます。" }
+      ]
+    ],
+    "translation": { "fr": "Je mange du poisson et de la viande. Je bois aussi du thé.", "en": "I eat fish and meat. I also drink tea." }
+  },
+  {
+    "id": "n5-0020",
+    "jlpt": "N5",
+    "theme": "ville",
+    "kanji": ["駅", "右", "店", "左", "川"],
+    "lines": [
+      [
+        { "text": "駅", "reading": "えき", "kanji": ["駅"] },
+        { "text": "の" },
+        { "text": "右", "reading": "みぎ", "kanji": ["右"] },
+        { "text": "に" },
+        { "text": "店", "reading": "みせ", "kanji": ["店"] },
+        { "text": "が" },
+        { "text": "あります。" }
+      ],
+      [
+        { "text": "左", "reading": "ひだり", "kanji": ["左"] },
+        { "text": "に" },
+        { "text": "川", "reading": "かわ", "kanji": ["川"] },
+        { "text": "が" },
+        { "text": "あります。" }
+      ]
+    ],
+    "translation": { "fr": "À droite de la gare, il y a un magasin. À gauche, il y a une rivière.", "en": "To the right of the station there is a shop. To the left there is a river." }
+  },
+  {
+    "id": "n5-0021",
+    "jlpt": "N5",
+    "theme": "sens",
+    "kanji": ["目", "見", "耳", "聞"],
+    "lines": [
+      [
+        { "text": "目", "reading": "め", "kanji": ["目"] },
+        { "text": "で" },
+        { "text": "見", "reading": "み", "kanji": ["見"] },
+        { "text": "ます。" }
+      ],
+      [
+        { "text": "耳", "reading": "みみ", "kanji": ["耳"] },
+        { "text": "で" },
+        { "text": "聞", "reading": "き", "kanji": ["聞"] },
+        { "text": "きます。" }
+      ]
+    ],
+    "translation": { "fr": "Je regarde avec les yeux. J'écoute avec les oreilles.", "en": "I see with my eyes. I hear with my ears." }
+  },
+  {
+    "id": "n5-0022",
+    "jlpt": "N5",
+    "theme": "nature",
+    "kanji": ["東", "山", "西", "川"],
+    "lines": [
+      [
+        { "text": "東", "reading": "ひがし", "kanji": ["東"] },
+        { "text": "は" },
+        { "text": "山", "reading": "やま", "kanji": ["山"] },
+        { "text": "、" },
+        { "text": "西", "reading": "にし", "kanji": ["西"] },
+        { "text": "は" },
+        { "text": "川", "reading": "かわ", "kanji": ["川"] },
+        { "text": "です。" }
+      ]
+    ],
+    "translation": { "fr": "À l'est, il y a la montagne ; à l'ouest, la rivière.", "en": "To the east is a mountain, and to the west a river." }
+  },
+  {
+    "id": "n5-0023",
+    "jlpt": "N5",
+    "theme": "amis",
+    "kanji": ["男", "子", "女", "友"],
+    "lines": [
+      [
+        { "text": "あの" },
+        { "text": "男", "reading": "おとこ", "kanji": ["男"] },
+        { "text": "の" },
+        { "text": "子", "reading": "こ", "kanji": ["子"] },
+        { "text": "と" },
+        { "text": "女", "reading": "おんな", "kanji": ["女"] },
+        { "text": "の" },
+        { "text": "子", "reading": "こ", "kanji": ["子"] },
+        { "text": "は" },
+        { "text": "友", "reading": "とも", "kanji": ["友"] },
+        { "text": "だちです。" }
+      ]
+    ],
+    "translation": { "fr": "Ce garçon et cette fille sont amis.", "en": "That boy and that girl are friends." }
+  },
+  {
+    "id": "n5-0024",
+    "jlpt": "N5",
+    "theme": "courses",
+    "kanji": ["新", "本", "高", "古", "安", "買"],
+    "lines": [
+      [
+        { "text": "新", "reading": "あたら", "kanji": ["新"] },
+        { "text": "しい" },
+        { "text": "本", "reading": "ほん", "kanji": ["本"] },
+        { "text": "は" },
+        { "text": "高", "reading": "たか", "kanji": ["高"] },
+        { "text": "いです。" }
+      ],
+      [
+        { "text": "古", "reading": "ふる", "kanji": ["古"] },
+        { "text": "い" },
+        { "text": "本", "reading": "ほん", "kanji": ["本"] },
+        { "text": "を" },
+        { "text": "安", "reading": "やす", "kanji": ["安"] },
+        { "text": "く" },
+        { "text": "買", "reading": "か", "kanji": ["買"] },
+        { "text": "います。" }
+      ]
+    ],
+    "translation": { "fr": "Les livres neufs sont chers. J'achète des livres d'occasion bon marché.", "en": "New books are expensive. I buy old books cheaply." }
+  },
+  {
+    "id": "n5-0025",
+    "jlpt": "N5",
+    "theme": "calendrier",
+    "kanji": ["七", "日", "休", "八", "学", "校"],
+    "lines": [
+      [
+        { "text": "七日", "reading": "なのか", "kanji": ["七", "日"] },
+        { "text": "は" },
+        { "text": "休", "reading": "やす", "kanji": ["休"] },
+        { "text": "みです。" }
+      ],
+      [
+        { "text": "八日", "reading": "ようか", "kanji": ["八", "日"] },
+        { "text": "は" },
+        { "text": "学校", "reading": "がっこう", "kanji": ["学", "校"] },
+        { "text": "です。" }
+      ]
+    ],
+    "translation": { "fr": "Le 7, c'est un jour de repos. Le 8, c'est l'école.", "en": "The 7th is a day off. The 8th is a school day." }
   }
 ]
