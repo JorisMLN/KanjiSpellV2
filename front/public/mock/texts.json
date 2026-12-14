@@ -551,5 +551,239 @@
       ]
     ],
     "translation": { "fr": "Le 7, c'est un jour de repos. Le 8, c'est l'école.", "en": "The 7th is a day off. The 8th is a school day." }
+  },
+  {
+    "id": "n5-0026",
+    "jlpt": "N5",
+    "theme": "nature",
+    "kanji": ["木", "下", "白", "花", "赤", "少"],
+    "lines": [
+      [
+        { "text": "木", "reading": "き", "kanji": ["木"] },
+        { "text": "の" },
+        { "text": "下", "reading": "した", "kanji": ["下"] },
+        { "text": "に" },
+        { "text": "白", "reading": "しろ", "kanji": ["白"] },
+        { "text": "い" },
+        { "text": "花", "reading": "はな", "kanji": ["花"] },
+        { "text": "が" },
+        { "text": "あります。" }
+      ],
+      [
+        { "text": "赤", "reading": "あか", "kanji": ["赤"] },
+        { "text": "い" },
+        { "text": "花", "reading": "はな", "kanji": ["花"] },
+        { "text": "は" },
+        { "text": "少", "reading": "すく", "kanji": ["少"] },
+        { "text": "ないです。" }
+      ]
+    ],
+    "translation": { "fr": "Sous l'arbre, il y a des fleurs blanches. Les fleurs rouges sont rares.", "en": "There are white flowers under the tree. The red ones are few." }
+  },
+  {
+    "id": "n5-0027",
+    "jlpt": "N5",
+    "theme": "travail",
+    "kanji": ["会", "社", "員", "五", "時", "帰"],
+    "lines": [
+      [
+        { "text": "わたしは" },
+        { "text": "会社員", "reading": "かいしゃいん", "kanji": ["会", "社", "員"] },
+        { "text": "です。" }
+      ],
+      [
+        { "text": "五時", "reading": "ごじ", "kanji": ["五", "時"] },
+        { "text": "に" },
+        { "text": "帰", "reading": "かえ", "kanji": ["帰"] },
+        { "text": "ります。" }
+      ]
+    ],
+    "translation": { "fr": "Je suis employé de bureau. Je rentre à cinq heures.", "en": "I am an office worker. I go home at five o'clock." }
+  },
+  {
+    "id": "n5-0028",
+    "jlpt": "N5",
+    "theme": "courses",
+    "kanji": ["本", "四", "千", "円", "高", "買"],
+    "lines": [
+      [
+        { "text": "この" },
+        { "text": "本", "reading": "ほん", "kanji": ["本"] },
+        { "text": "は" },
+        { "text": "四千円", "reading": "よんせんえん", "kanji": ["四", "千", "円"] },
+        { "text": "です。" }
+      ],
+      [
+        { "text": "高", "reading": "たか", "kanji": ["高"] },
+        { "text": "いですが、" },
+        { "text": "買", "reading": "か", "kanji": ["買"] },
+        { "text": "います。" }
+      ]
+    ],
+    "translation": { "fr": "Ce livre coûte quatre mille yens. C'est cher, mais je l'achète.", "en": "This book is four thousand yen. It is expensive, but I will buy it." }
+  },
+  {
+    "id": "n5-0029",
+    "jlpt": "N5",
+    "theme": "ville",
+    "kanji": ["駅", "前", "店", "切", "手", "売"],
+    "lines": [
+      [
+        { "text": "駅", "reading": "えき", "kanji": ["駅"] },
+        { "text": "の" },
+        { "text": "前", "reading": "まえ", "kanji": ["前"] },
+        { "text": "に" },
+        { "text": "店", "reading": "みせ", "kanji": ["店"] },
+        { "text": "が" },
+        { "text": "あります。" }
+      ],
+      [
+        { "text": "切手", "reading": "きって", "kanji": ["切", "手"] },
+        { "text": "を" },
+        { "text": "売", "reading": "う", "kanji": ["売"] },
+        { "text": "っています。" }
+      ]
+    ],
+    "translation": { "fr": "Devant la gare, il y a un magasin. On y vend des timbres.", "en": "There is a shop in front of the station. They sell stamps." }
+  },
+  {
+    "id": "n5-0030",
+    "jlpt": "N5",
+    "theme": "animaux",
+    "kanji": ["犬", "足", "長", "口", "小"],
+    "lines": [
+      [
+        { "text": "あの" },
+        { "text": "犬", "reading": "いぬ", "kanji": ["犬"] },
+        { "text": "は" },
+        { "text": "足", "reading": "あし", "kanji": ["足"] },
+        { "text": "が" },
+        { "text": "長", "reading": "なが", "kanji": ["長"] },
+        { "text": "いです。" }
+      ],
+      [
+        { "text": "口", "reading": "くち", "kanji": ["口"] },
+        { "text": "は" },
+        { "text": "小", "reading": "ちい", "kanji": ["小"] },
+        { "text": "さいです。" }
+      ]
+    ],
+    "translation": { "fr": "Ce chien a de longues pattes. Sa gueule est petite.", "en": "That dog has long legs. Its mouth is small." }
+  },
+  {
+    "id": "n5-0031",
+    "jlpt": "N5",
+    "theme": "école",
+    "kanji": ["学", "校", "入", "口", "北", "門"],
+    "lines": [
+      [
+        { "text": "学校", "reading": "がっこう", "kanji": ["学", "校"] },
+        { "text": "の" },
+        { "text": "入口", "reading": "いりぐち", "kanji": ["入", "口"] },
+        { "text": "は" },
+        { "text": "どこですか。" }
+      ],
+      [
+        { "text": "北", "reading": "きた", "kanji": ["北"] },
+        { "text": "の" },
+        { "text": "門", "reading": "もん", "kanji": ["門"] },
+        { "text": "です。" }
+      ]
+    ],
+    "translation": { "fr": "Où est l'entrée de l'école ? C'est le portail nord.", "en": "Where is the school entrance? It is the north gate." }
+  },
+  {
+    "id": "n5-0032",
+    "jlpt": "N5",
+    "theme": "voyage",
+    "kanji": ["南", "国", "行", "一", "年", "中"],
+    "lines": [
+      [
+        { "text": "南", "reading": "みなみ", "kanji": ["南"] },
+        { "text": "の" },
+        { "text": "国", "reading": "くに", "kanji": ["国"] },
+        { "text": "に" },
+        { "text": "行", "reading": "い", "kanji": ["行"] },
+        { "text": "きたいです。" }
+      ],
+      [
+        { "text": "一年中", "reading": "いちねんじゅう", "kanji": ["一", "年", "中"] },
+        { "text": "、あたたかいからです。" }
+      ]
+    ],
+    "translation": { "fr": "Je voudrais aller dans un pays du sud, parce qu'il y fait chaud toute l'année.", "en": "I want to go to a southern country, because it is warm all year round." }
+  },
+  {
+    "id": "n5-0033",
+    "jlpt": "N5",
+    "theme": "sortie",
+    "kanji": ["東", "京", "買", "物", "夕", "食"],
+    "lines": [
+      [
+        { "text": "東京", "reading": "とうきょう", "kanji": ["東", "京"] },
+        { "text": "で" },
+        { "text": "買", "reading": "か", "kanji": ["買"] },
+        { "text": "い" },
+        { "text": "物", "reading": "もの", "kanji": ["物"] },
+        { "text": "をします。" }
+      ],
+      [
+        { "text": "夕", "reading": "ゆう", "kanji": ["夕"] },
+        { "text": "ごはんも" },
+        { "text": "東京", "reading": "とうきょう", "kanji": ["東", "京"] },
+        { "text": "で" },
+        { "text": "食", "reading": "た", "kanji": ["食"] },
+        { "text": "べます。" }
+      ]
+    ],
+    "translation": { "fr": "Je fais des courses à Tokyo. J'y dîne aussi.", "en": "I am going shopping in Tokyo. I will have dinner there too." }
+  },
+  {
+    "id": "n5-0034",
+    "jlpt": "N5",
+    "theme": "transport",
+    "kanji": ["電", "車", "十", "分", "来", "待"],
+    "lines": [
+      [
+        { "text": "電車", "reading": "でんしゃ", "kanji": ["電", "車"] },
+        { "text": "は" },
+        { "text": "十分", "reading": "じゅっぷん", "kanji": ["十", "分"] },
+        { "text": "で" },
+        { "text": "来", "reading": "き", "kanji": ["来"] },
+        { "text": "ます。" }
+      ],
+      [
+        { "text": "ここで" },
+        { "text": "待", "reading": "ま", "kanji": ["待"] },
+        { "text": "ちます。" }
+      ]
+    ],
+    "translation": { "fr": "Le train arrive dans dix minutes. Je l'attends ici.", "en": "The train comes in ten minutes. I will wait here." }
+  },
+  {
+    "id": "n5-0035",
+    "jlpt": "N5",
+    "theme": "fête",
+    "kanji": ["友", "川", "花", "火", "見", "大"],
+    "lines": [
+      [
+        { "text": "友", "reading": "とも", "kanji": ["友"] },
+        { "text": "だちと" },
+        { "text": "川", "reading": "かわ", "kanji": ["川"] },
+        { "text": "で" },
+        { "text": "花火", "reading": "はなび", "kanji": ["花", "火"] },
+        { "text": "を" },
+        { "text": "見", "reading": "み", "kanji": ["見"] },
+        { "text": "ます。" }
+      ],
+      [
+        { "text": "大", "reading": "おお", "kanji": ["大"] },
+        { "text": "きい" },
+        { "text": "花火", "reading": "はなび", "kanji": ["花", "火"] },
+        { "text": "は" },
+        { "text": "きれいです。" }
+      ]
+    ],
+    "translation": { "fr": "Avec des amis, je regarde un feu d'artifice au bord de la rivière. Les grands feux d'artifice sont magnifiques.", "en": "With my friends, I watch fireworks by the river. The big fireworks are beautiful." }
   }
 ]
