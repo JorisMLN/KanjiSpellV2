@@ -1019,5 +1019,309 @@
       ]
     ],
     "translation": { "fr": "Demain, ma mère va faire un plat de poisson. Moi, je vais en manger beaucoup.", "en": "Tomorrow, my mother will make a fish dish. I will eat a lot of it." }
+  },
+  {
+    "id": "n5-0046",
+    "jlpt": "N5",
+    "theme": "repas",
+    "kanji": ["牛", "肉", "鳥", "切", "作"],
+    "lines": [
+      [
+        { "text": "牛肉", "reading": "ぎゅうにく", "kanji": ["牛", "肉"] },
+        { "text": "と" },
+        { "text": "鳥肉", "reading": "とりにく", "kanji": ["鳥", "肉"] },
+        { "text": "を" },
+        { "text": "切", "reading": "き", "kanji": ["切"] },
+        { "text": "って、" },
+        { "text": "りょうり" },
+        { "text": "を" },
+        { "text": "作", "reading": "つく", "kanji": ["作"] },
+        { "text": "ります。" }
+      ]
+    ],
+    "translation": { "fr": "Je coupe du bœuf et du poulet, puis je prépare un plat.", "en": "I cut some beef and chicken, and then I make a dish." }
+  },
+  {
+    "id": "n5-0047",
+    "jlpt": "N5",
+    "theme": "jardin",
+    "kanji": ["赤", "花", "白", "青", "好"],
+    "lines": [
+      [
+        { "text": "赤", "reading": "あか", "kanji": ["赤"] },
+        { "text": "い" },
+        { "text": "花", "reading": "はな", "kanji": ["花"] },
+        { "text": "、" },
+        { "text": "白", "reading": "しろ", "kanji": ["白"] },
+        { "text": "い" },
+        { "text": "花", "reading": "はな", "kanji": ["花"] },
+        { "text": "、" },
+        { "text": "青", "reading": "あお", "kanji": ["青"] },
+        { "text": "い" },
+        { "text": "花", "reading": "はな", "kanji": ["花"] },
+        { "text": "が" },
+        { "text": "あります。" }
+      ],
+      [
+        { "text": "わたし" },
+        { "text": "は" },
+        { "text": "青", "reading": "あお", "kanji": ["青"] },
+        { "text": "い" },
+        { "text": "花", "reading": "はな", "kanji": ["花"] },
+        { "text": "が" },
+        { "text": "好", "reading": "す", "kanji": ["好"] },
+        { "text": "き" },
+        { "text": "です。" }
+      ]
+    ],
+    "translation": { "fr": "Il y a des fleurs rouges, des fleurs blanches et des fleurs bleues. Moi, j'aime les fleurs bleues.", "en": "There are red flowers, white flowers and blue flowers. I like the blue ones." }
+  },
+  {
+    "id": "n5-0048",
+    "jlpt": "N5",
+    "theme": "semaine",
+    "kanji": ["月", "日", "火", "木", "金", "土"],
+    "lines": [
+      [
+        { "text": "しごと" },
+        { "text": "は" },
+        { "text": "月", "reading": "げつ", "kanji": ["月"] },
+        { "text": "よう" },
+        { "text": "日", "reading": "び", "kanji": ["日"] },
+        { "text": "と" },
+        { "text": "火", "reading": "か", "kanji": ["火"] },
+        { "text": "よう" },
+        { "text": "日", "reading": "び", "kanji": ["日"] },
+        { "text": "だけ" },
+        { "text": "です。" }
+      ],
+      [
+        { "text": "木", "reading": "もく", "kanji": ["木"] },
+        { "text": "よう" },
+        { "text": "日", "reading": "び", "kanji": ["日"] },
+        { "text": "と" },
+        { "text": "金", "reading": "きん", "kanji": ["金"] },
+        { "text": "よう" },
+        { "text": "日", "reading": "び", "kanji": ["日"] },
+        { "text": "と" },
+        { "text": "土", "reading": "ど", "kanji": ["土"] },
+        { "text": "よう" },
+        { "text": "日", "reading": "び", "kanji": ["日"] },
+        { "text": "は" },
+        { "text": "、" },
+        { "text": "テニス" },
+        { "text": "をします。" }
+      ]
+    ],
+    "translation": { "fr": "Je travaille seulement le lundi et le mardi. Le jeudi, le vendredi et le samedi, je joue au tennis.", "en": "I only work on Mondays and Tuesdays. On Thursdays, Fridays and Saturdays, I play tennis." }
+  },
+  {
+    "id": "n5-0049",
+    "jlpt": "N5",
+    "theme": "jeu",
+    "kanji": ["五", "六", "七", "八", "九", "十"],
+    "lines": [
+      [
+        { "text": "かくれんぼ" },
+        { "text": "です。" }
+      ],
+      [
+        { "text": "五", "reading": "ご", "kanji": ["五"] },
+        { "text": "、" },
+        { "text": "六", "reading": "ろく", "kanji": ["六"] },
+        { "text": "、" },
+        { "text": "七", "reading": "なな", "kanji": ["七"] },
+        { "text": "、" },
+        { "text": "八", "reading": "はち", "kanji": ["八"] },
+        { "text": "、" },
+        { "text": "九", "reading": "きゅう", "kanji": ["九"] },
+        { "text": "、" },
+        { "text": "十", "reading": "じゅう", "kanji": ["十"] },
+        { "text": "。" }
+      ],
+      [
+        { "text": "もう" },
+        { "text": "いい" },
+        { "text": "かい" },
+        { "text": "。" }
+      ]
+    ],
+    "translation": { "fr": "On joue à cache-cache. Cinq, six, sept, huit, neuf, dix. C'est bon ?", "en": "We are playing hide-and-seek. Five, six, seven, eight, nine, ten. Are you ready yet?" }
+  },
+  {
+    "id": "n5-0050",
+    "jlpt": "N5",
+    "theme": "histoire",
+    "kanji": ["国", "千", "年", "前", "古", "門"],
+    "lines": [
+      [
+        { "text": "この" },
+        { "text": "国", "reading": "くに", "kanji": ["国"] },
+        { "text": "に" },
+        { "text": "は" },
+        { "text": "、" },
+        { "text": "千年前", "reading": "せんねんまえ", "kanji": ["千", "年", "前"] },
+        { "text": "の" },
+        { "text": "古", "reading": "ふる", "kanji": ["古"] },
+        { "text": "い" },
+        { "text": "門", "reading": "もん", "kanji": ["門"] },
+        { "text": "が" },
+        { "text": "あります。" }
+      ],
+      [
+        { "text": "とても" },
+        { "text": "きれい" },
+        { "text": "です。" }
+      ]
+    ],
+    "translation": { "fr": "Dans ce pays, il y a une vieille porte qui date d'il y a mille ans. Elle est très belle.", "en": "In this country, there is an old gate that is a thousand years old. It is very beautiful." }
+  },
+  {
+    "id": "n5-0051",
+    "jlpt": "N5",
+    "theme": "soir",
+    "kanji": ["夕", "午", "後", "七", "時", "半"],
+    "lines": [
+      [
+        { "text": "夕", "reading": "ゆう", "kanji": ["夕"] },
+        { "text": "ごはん" },
+        { "text": "は" },
+        { "text": "午後", "reading": "ごご", "kanji": ["午", "後"] },
+        { "text": "七時半", "reading": "しちじはん", "kanji": ["七", "時", "半"] },
+        { "text": "です。" }
+      ],
+      [
+        { "text": "みんな" },
+        { "text": "で" },
+        { "text": "、" },
+        { "text": "いただきます" },
+        { "text": "。" }
+      ]
+    ],
+    "translation": { "fr": "Le dîner est à sept heures et demie du soir. Tous ensemble, on dit « itadakimasu ».", "en": "Dinner is at half past seven in the evening. Everyone says \"itadakimasu\" together." }
+  },
+  {
+    "id": "n5-0052",
+    "jlpt": "N5",
+    "theme": "recherche",
+    "kanji": ["上", "中", "下", "見", "左", "右"],
+    "lines": [
+      [
+        { "text": "かぎ" },
+        { "text": "が" },
+        { "text": "ありません。" }
+      ],
+      [
+        { "text": "つくえ" },
+        { "text": "の" },
+        { "text": "上", "reading": "うえ", "kanji": ["上"] },
+        { "text": "と" },
+        { "text": "、" },
+        { "text": "中", "reading": "なか", "kanji": ["中"] },
+        { "text": "と" },
+        { "text": "、" },
+        { "text": "下", "reading": "した", "kanji": ["下"] },
+        { "text": "を" },
+        { "text": "見", "reading": "み", "kanji": ["見"] },
+        { "text": "ます。" }
+      ],
+      [
+        { "text": "左", "reading": "ひだり", "kanji": ["左"] },
+        { "text": "も" },
+        { "text": "右", "reading": "みぎ", "kanji": ["右"] },
+        { "text": "も" },
+        { "text": "見", "reading": "み", "kanji": ["見"] },
+        { "text": "ます。" }
+      ]
+    ],
+    "translation": { "fr": "Je ne trouve pas ma clé. Je regarde sur le bureau, dedans et dessous. Je regarde aussi à gauche et à droite.", "en": "I cannot find my key. I look on the desk, inside it and under it. I look to the left and to the right too." }
+  },
+  {
+    "id": "n5-0053",
+    "jlpt": "N5",
+    "theme": "corps",
+    "kanji": ["目", "耳", "二", "手", "足"],
+    "lines": [
+      [
+        { "text": "目", "reading": "め", "kanji": ["目"] },
+        { "text": "と" },
+        { "text": "耳", "reading": "みみ", "kanji": ["耳"] },
+        { "text": "は" },
+        { "text": "二", "reading": "ふた", "kanji": ["二"] },
+        { "text": "つ" },
+        { "text": "ずつ" },
+        { "text": "あります。" }
+      ],
+      [
+        { "text": "手", "reading": "て", "kanji": ["手"] },
+        { "text": "と" },
+        { "text": "足", "reading": "あし", "kanji": ["足"] },
+        { "text": "も" },
+        { "text": "、" },
+        { "text": "二", "reading": "ふた", "kanji": ["二"] },
+        { "text": "つ" },
+        { "text": "ずつ" },
+        { "text": "です。" }
+      ]
+    ],
+    "translation": { "fr": "On a deux yeux et deux oreilles. On a aussi deux mains et deux pieds.", "en": "We have two eyes and two ears each. We have two hands and two feet as well." }
+  },
+  {
+    "id": "n5-0054",
+    "jlpt": "N5",
+    "theme": "carte",
+    "kanji": ["東", "京", "西", "山", "北", "南"],
+    "lines": [
+      [
+        { "text": "東京", "reading": "とうきょう", "kanji": ["東", "京"] },
+        { "text": "の" },
+        { "text": "西", "reading": "にし", "kanji": ["西"] },
+        { "text": "に" },
+        { "text": "山", "reading": "やま", "kanji": ["山"] },
+        { "text": "が" },
+        { "text": "あります。" }
+      ],
+      [
+        { "text": "北", "reading": "きた", "kanji": ["北"] },
+        { "text": "に" },
+        { "text": "も" },
+        { "text": "山", "reading": "やま", "kanji": ["山"] },
+        { "text": "が" },
+        { "text": "あります。" }
+      ],
+      [
+        { "text": "南", "reading": "みなみ", "kanji": ["南"] },
+        { "text": "に" },
+        { "text": "は" },
+        { "text": "、" },
+        { "text": "うみ" },
+        { "text": "が" },
+        { "text": "あります。" }
+      ]
+    ],
+    "translation": { "fr": "À l'ouest de Tokyo, il y a des montagnes. Il y en a aussi au nord. Au sud, il y a la mer.", "en": "To the west of Tokyo, there are mountains. There are mountains to the north too. To the south, there is the sea." }
+  },
+  {
+    "id": "n5-0055",
+    "jlpt": "N5",
+    "theme": "métier",
+    "kanji": ["父", "会", "社", "員", "医", "者"],
+    "lines": [
+      [
+        { "text": "父", "reading": "ちち", "kanji": ["父"] },
+        { "text": "は" },
+        { "text": "会社員", "reading": "かいしゃいん", "kanji": ["会", "社", "員"] },
+        { "text": "です。" }
+      ],
+      [
+        { "text": "わたし" },
+        { "text": "は" },
+        { "text": "医者", "reading": "いしゃ", "kanji": ["医", "者"] },
+        { "text": "に" },
+        { "text": "なりたい" },
+        { "text": "です。" }
+      ]
+    ],
+    "translation": { "fr": "Mon père est employé de bureau. Moi, je veux devenir médecin.", "en": "My father is an office worker. I want to become a doctor." }
   }
 ]
