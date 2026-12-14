@@ -1,0 +1,757 @@
+{
+  "niveau": "N5",
+  "etat": "accepte",
+  "textes": [
+    {
+      "id": "n5-0036",
+      "jlpt": "N5",
+      "theme": "école",
+      "kanji": [
+        "月",
+        "日",
+        "学",
+        "校",
+        "早",
+        "行"
+      ],
+      "lines": [
+        [
+          {
+            "text": "月",
+            "reading": "げつ",
+            "kanji": [
+              "月"
+            ]
+          },
+          {
+            "text": "よう"
+          },
+          {
+            "text": "日",
+            "reading": "び",
+            "kanji": [
+              "日"
+            ]
+          },
+          {
+            "text": "は"
+          },
+          {
+            "text": "学校",
+            "reading": "がっこう",
+            "kanji": [
+              "学",
+              "校"
+            ]
+          },
+          {
+            "text": "が"
+          },
+          {
+            "text": "あります。"
+          }
+        ],
+        [
+          {
+            "text": "早",
+            "reading": "はや",
+            "kanji": [
+              "早"
+            ]
+          },
+          {
+            "text": "く"
+          },
+          {
+            "text": "行",
+            "reading": "い",
+            "kanji": [
+              "行"
+            ]
+          },
+          {
+            "text": "きます。"
+          }
+        ]
+      ],
+      "translation": {
+        "fr": "Lundi, il y a école. J'y vais tôt.",
+        "en": "On Monday, I have school. I go early."
+      }
+    },
+    {
+      "id": "n5-0037",
+      "jlpt": "N5",
+      "theme": "semaine",
+      "kanji": [
+        "金",
+        "日",
+        "学",
+        "校",
+        "土",
+        "休"
+      ],
+      "lines": [
+        [
+          {
+            "text": "金",
+            "reading": "きん",
+            "kanji": [
+              "金"
+            ]
+          },
+          {
+            "text": "よう"
+          },
+          {
+            "text": "日",
+            "reading": "び",
+            "kanji": [
+              "日"
+            ]
+          },
+          {
+            "text": "は"
+          },
+          {
+            "text": "学校",
+            "reading": "がっこう",
+            "kanji": [
+              "学",
+              "校"
+            ]
+          },
+          {
+            "text": "です。"
+          }
+        ],
+        [
+          {
+            "text": "土",
+            "reading": "ど",
+            "kanji": [
+              "土"
+            ]
+          },
+          {
+            "text": "よう"
+          },
+          {
+            "text": "日",
+            "reading": "び",
+            "kanji": [
+              "日"
+            ]
+          },
+          {
+            "text": "は"
+          },
+          {
+            "text": "休",
+            "reading": "やす",
+            "kanji": [
+              "休"
+            ]
+          },
+          {
+            "text": "みです。"
+          }
+        ]
+      ],
+      "translation": {
+        "fr": "Le vendredi, c'est l'école. Le samedi, c'est congé.",
+        "en": "Friday is a school day. Saturday is a day off."
+      }
+    },
+    {
+      "id": "n5-0038",
+      "jlpt": "N5",
+      "theme": "loisirs",
+      "kanji": [
+        "今",
+        "週",
+        "何",
+        "友",
+        "山",
+        "行"
+      ],
+      "lines": [
+        [
+          {
+            "text": "今週",
+            "reading": "こんしゅう",
+            "kanji": [
+              "今",
+              "週"
+            ]
+          },
+          {
+            "text": "は"
+          },
+          {
+            "text": "何",
+            "reading": "なに",
+            "kanji": [
+              "何"
+            ]
+          },
+          {
+            "text": "をしますか。"
+          }
+        ],
+        [
+          {
+            "text": "友",
+            "reading": "とも",
+            "kanji": [
+              "友"
+            ]
+          },
+          {
+            "text": "だちと"
+          },
+          {
+            "text": "山",
+            "reading": "やま",
+            "kanji": [
+              "山"
+            ]
+          },
+          {
+            "text": "へ"
+          },
+          {
+            "text": "行",
+            "reading": "い",
+            "kanji": [
+              "行"
+            ]
+          },
+          {
+            "text": "きます。"
+          }
+        ]
+      ],
+      "translation": {
+        "fr": "Que faites-vous cette semaine ? Je vais à la montagne avec des amis.",
+        "en": "What are you doing this week? I am going to the mountains with my friends."
+      }
+    },
+    {
+      "id": "n5-0039",
+      "jlpt": "N5",
+      "theme": "journée",
+      "kanji": [
+        "午",
+        "前",
+        "読",
+        "後",
+        "友",
+        "話"
+      ],
+      "lines": [
+        [
+          {
+            "text": "午前",
+            "reading": "ごぜん",
+            "kanji": [
+              "午",
+              "前"
+            ]
+          },
+          {
+            "text": "はざっしを"
+          },
+          {
+            "text": "読",
+            "reading": "よ",
+            "kanji": [
+              "読"
+            ]
+          },
+          {
+            "text": "みます。"
+          }
+        ],
+        [
+          {
+            "text": "午後",
+            "reading": "ごご",
+            "kanji": [
+              "午",
+              "後"
+            ]
+          },
+          {
+            "text": "は"
+          },
+          {
+            "text": "友",
+            "reading": "とも",
+            "kanji": [
+              "友"
+            ]
+          },
+          {
+            "text": "だちと"
+          },
+          {
+            "text": "話",
+            "reading": "はな",
+            "kanji": [
+              "話"
+            ]
+          },
+          {
+            "text": "します。"
+          }
+        ]
+      ],
+      "translation": {
+        "fr": "Le matin, je lis un magazine. L'après-midi, je parle avec des amis.",
+        "en": "In the morning, I read a magazine. In the afternoon, I talk with my friends."
+      }
+    },
+    {
+      "id": "n5-0040",
+      "jlpt": "N5",
+      "theme": "animaux",
+      "kanji": [
+        "犬",
+        "名",
+        "前",
+        "何",
+        "小",
+        "力"
+      ],
+      "lines": [
+        [
+          {
+            "text": "その"
+          },
+          {
+            "text": "犬",
+            "reading": "いぬ",
+            "kanji": [
+              "犬"
+            ]
+          },
+          {
+            "text": "の"
+          },
+          {
+            "text": "名前",
+            "reading": "なまえ",
+            "kanji": [
+              "名",
+              "前"
+            ]
+          },
+          {
+            "text": "は"
+          },
+          {
+            "text": "何",
+            "reading": "なん",
+            "kanji": [
+              "何"
+            ]
+          },
+          {
+            "text": "ですか。"
+          }
+        ],
+        [
+          {
+            "text": "ハチです。"
+          },
+          {
+            "text": "小",
+            "reading": "ちい",
+            "kanji": [
+              "小"
+            ]
+          },
+          {
+            "text": "さいですが、"
+          },
+          {
+            "text": "力",
+            "reading": "ちから",
+            "kanji": [
+              "力"
+            ]
+          },
+          {
+            "text": "があります。"
+          }
+        ]
+      ],
+      "translation": {
+        "fr": "Comment s'appelle ce chien ? Il s'appelle Hachi. Il est petit, mais il a de la force.",
+        "en": "What is that dog's name? It is Hachi. It is small, but it is strong."
+      }
+    },
+    {
+      "id": "n5-0041",
+      "jlpt": "N5",
+      "theme": "heure",
+      "kanji": [
+        "六",
+        "時",
+        "九",
+        "分",
+        "間",
+        "早"
+      ],
+      "lines": [
+        [
+          {
+            "text": "もう"
+          },
+          {
+            "text": "六時",
+            "reading": "ろくじ",
+            "kanji": [
+              "六",
+              "時"
+            ]
+          },
+          {
+            "text": "九分",
+            "reading": "きゅうふん",
+            "kanji": [
+              "九",
+              "分"
+            ]
+          },
+          {
+            "text": "です。"
+          }
+        ],
+        [
+          {
+            "text": "時間",
+            "reading": "じかん",
+            "kanji": [
+              "時",
+              "間"
+            ]
+          },
+          {
+            "text": "がありませんから、"
+          },
+          {
+            "text": "早",
+            "reading": "はや",
+            "kanji": [
+              "早"
+            ]
+          },
+          {
+            "text": "くしましょう。"
+          }
+        ]
+      ],
+      "translation": {
+        "fr": "Il est déjà six heures neuf. Nous n'avons pas le temps, dépêchons-nous.",
+        "en": "It is already nine minutes past six. We have no time, so let's hurry."
+      }
+    },
+    {
+      "id": "n5-0042",
+      "jlpt": "N5",
+      "theme": "courses",
+      "kanji": [
+        "三",
+        "万",
+        "円",
+        "高",
+        "新"
+      ],
+      "lines": [
+        [
+          {
+            "text": "このかばんは"
+          },
+          {
+            "text": "三万円",
+            "reading": "さんまんえん",
+            "kanji": [
+              "三",
+              "万",
+              "円"
+            ]
+          },
+          {
+            "text": "です。"
+          }
+        ],
+        [
+          {
+            "text": "高",
+            "reading": "たか",
+            "kanji": [
+              "高"
+            ]
+          },
+          {
+            "text": "いですね。でも、"
+          },
+          {
+            "text": "新",
+            "reading": "あたら",
+            "kanji": [
+              "新"
+            ]
+          },
+          {
+            "text": "しいかばんがほしいです。"
+          }
+        ]
+      ],
+      "translation": {
+        "fr": "Ce sac coûte trente mille yens. C'est cher. Mais je veux un nouveau sac.",
+        "en": "This bag is 30,000 yen. That is expensive. But I want a new bag."
+      }
+    },
+    {
+      "id": "n5-0043",
+      "jlpt": "N5",
+      "theme": "nature",
+      "kanji": [
+        "山",
+        "上",
+        "立",
+        "川",
+        "見",
+        "青"
+      ],
+      "lines": [
+        [
+          {
+            "text": "山",
+            "reading": "やま",
+            "kanji": [
+              "山"
+            ]
+          },
+          {
+            "text": "の"
+          },
+          {
+            "text": "上",
+            "reading": "うえ",
+            "kanji": [
+              "上"
+            ]
+          },
+          {
+            "text": "に"
+          },
+          {
+            "text": "立",
+            "reading": "た",
+            "kanji": [
+              "立"
+            ]
+          },
+          {
+            "text": "って、"
+          },
+          {
+            "text": "川",
+            "reading": "かわ",
+            "kanji": [
+              "川"
+            ]
+          },
+          {
+            "text": "を"
+          },
+          {
+            "text": "見",
+            "reading": "み",
+            "kanji": [
+              "見"
+            ]
+          },
+          {
+            "text": "ます。"
+          }
+        ],
+        [
+          {
+            "text": "青",
+            "reading": "あお",
+            "kanji": [
+              "青"
+            ]
+          },
+          {
+            "text": "くて、きれいです。"
+          }
+        ]
+      ],
+      "translation": {
+        "fr": "Je suis debout au sommet de la montagne et je regarde la rivière. Elle est bleue et belle.",
+        "en": "I stand on top of the mountain and look at the river. It is blue and beautiful."
+      }
+    },
+    {
+      "id": "n5-0044",
+      "jlpt": "N5",
+      "theme": "classe",
+      "kanji": [
+        "先",
+        "生",
+        "名",
+        "前",
+        "書",
+        "右"
+      ],
+      "lines": [
+        [
+          {
+            "text": "先生",
+            "reading": "せんせい",
+            "kanji": [
+              "先",
+              "生"
+            ]
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "名前",
+            "reading": "なまえ",
+            "kanji": [
+              "名",
+              "前"
+            ]
+          },
+          {
+            "text": "はここに"
+          },
+          {
+            "text": "書",
+            "reading": "か",
+            "kanji": [
+              "書"
+            ]
+          },
+          {
+            "text": "きますか。"
+          }
+        ],
+        [
+          {
+            "text": "いいえ、"
+          },
+          {
+            "text": "右",
+            "reading": "みぎ",
+            "kanji": [
+              "右"
+            ]
+          },
+          {
+            "text": "に"
+          },
+          {
+            "text": "書",
+            "reading": "か",
+            "kanji": [
+              "書"
+            ]
+          },
+          {
+            "text": "いてください。"
+          }
+        ]
+      ],
+      "translation": {
+        "fr": "Maître, j'écris mon nom ici ? Non, écrivez-le à droite.",
+        "en": "Teacher, do I write my name here? No, please write it on the right."
+      }
+    },
+    {
+      "id": "n5-0045",
+      "jlpt": "N5",
+      "theme": "repas",
+      "kanji": [
+        "明",
+        "日",
+        "母",
+        "魚",
+        "作",
+        "食"
+      ],
+      "lines": [
+        [
+          {
+            "text": "明日",
+            "reading": "あした",
+            "kanji": [
+              "明",
+              "日"
+            ]
+          },
+          {
+            "text": "は"
+          },
+          {
+            "text": "母",
+            "reading": "はは",
+            "kanji": [
+              "母"
+            ]
+          },
+          {
+            "text": "が"
+          },
+          {
+            "text": "魚",
+            "reading": "さかな",
+            "kanji": [
+              "魚"
+            ]
+          },
+          {
+            "text": "のりょうりを"
+          },
+          {
+            "text": "作",
+            "reading": "つく",
+            "kanji": [
+              "作"
+            ]
+          },
+          {
+            "text": "ります。"
+          }
+        ],
+        [
+          {
+            "text": "わたしはたくさん"
+          },
+          {
+            "text": "食",
+            "reading": "た",
+            "kanji": [
+              "食"
+            ]
+          },
+          {
+            "text": "べます。"
+          }
+        ]
+      ],
+      "translation": {
+        "fr": "Demain, ma mère va faire un plat de poisson. Moi, je vais en manger beaucoup.",
+        "en": "Tomorrow, my mother will make a fish dish. I will eat a lot of it."
+      }
+    }
+  ]
+}
