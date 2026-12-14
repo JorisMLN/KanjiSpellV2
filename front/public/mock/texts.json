@@ -1323,5 +1323,240 @@
       ]
     ],
     "translation": { "fr": "Mon père est employé de bureau. Moi, je veux devenir médecin.", "en": "My father is an office worker. I want to become a doctor." }
+  },
+  {
+    "id": "n5-0056",
+    "jlpt": "N5",
+    "theme": "courses",
+    "kanji": ["四", "百", "円", "安", "二", "買"],
+    "lines": [
+      [
+        { "text": "このノートは" },
+        { "text": "四百円", "reading": "よんひゃくえん", "kanji": ["四", "百", "円"] },
+        { "text": "です。" }
+      ],
+      [
+        { "text": "安", "reading": "やす", "kanji": ["安"] },
+        { "text": "いですね。" },
+        { "text": "二", "reading": "ふた", "kanji": ["二"] },
+        { "text": "つ" },
+        { "text": "買", "reading": "か", "kanji": ["買"] },
+        { "text": "います。" }
+      ]
+    ],
+    "translation": { "fr": "Ce cahier coûte quatre cents yens. Il n'est pas cher. J'en prends deux.", "en": "This notebook is 400 yen. It's cheap. I'll take two." }
+  },
+  {
+    "id": "n5-0057",
+    "jlpt": "N5",
+    "theme": "prix",
+    "kanji": ["一", "万", "円", "高", "少", "安"],
+    "lines": [
+      [
+        { "text": "このシャツはいくらですか。" }
+      ],
+      [
+        { "text": "一万円", "reading": "いちまんえん", "kanji": ["一", "万", "円"] },
+        { "text": "です。" }
+      ],
+      [
+        { "text": "高", "reading": "たか", "kanji": ["高"] },
+        { "text": "いですね。もう" },
+        { "text": "少", "reading": "すこ", "kanji": ["少"] },
+        { "text": "し" },
+        { "text": "安", "reading": "やす", "kanji": ["安"] },
+        { "text": "いのはありますか。" }
+      ]
+    ],
+    "translation": { "fr": "Combien coûte cette chemise ? Dix mille yens. C'est cher. Vous en avez une un peu moins chère ?", "en": "How much is this shirt? It's 10,000 yen. That's expensive. Do you have a slightly cheaper one?" }
+  },
+  {
+    "id": "n5-0058",
+    "jlpt": "N5",
+    "theme": "parc",
+    "kanji": ["男", "子", "女", "二", "人", "犬"],
+    "lines": [
+      [
+        { "text": "こうえんに" },
+        { "text": "男", "reading": "おとこ", "kanji": ["男"] },
+        { "text": "の" },
+        { "text": "子", "reading": "こ", "kanji": ["子"] },
+        { "text": "と" },
+        { "text": "女", "reading": "おんな", "kanji": ["女"] },
+        { "text": "の" },
+        { "text": "子", "reading": "こ", "kanji": ["子"] },
+        { "text": "がいます。" }
+      ],
+      [
+        { "text": "二人", "reading": "ふたり", "kanji": ["二", "人"] },
+        { "text": "は" },
+        { "text": "犬", "reading": "いぬ", "kanji": ["犬"] },
+        { "text": "とあそんでいます。" }
+      ]
+    ],
+    "translation": { "fr": "Il y a un garçon et une fille au parc. Les deux jouent avec un chien.", "en": "There are a boy and a girl in the park. The two of them are playing with a dog." }
+  },
+  {
+    "id": "n5-0059",
+    "jlpt": "N5",
+    "theme": "attente",
+    "kanji": ["駅", "前", "立", "友", "待", "来"],
+    "lines": [
+      [
+        { "text": "駅", "reading": "えき", "kanji": ["駅"] },
+        { "text": "の" },
+        { "text": "前", "reading": "まえ", "kanji": ["前"] },
+        { "text": "に" },
+        { "text": "立", "reading": "た", "kanji": ["立"] },
+        { "text": "って、" },
+        { "text": "友", "reading": "とも", "kanji": ["友"] },
+        { "text": "だちを" },
+        { "text": "待", "reading": "ま", "kanji": ["待"] },
+        { "text": "っています。" }
+      ],
+      [
+        { "text": "あ、" },
+        { "text": "来", "reading": "き", "kanji": ["来"] },
+        { "text": "ました。" }
+      ]
+    ],
+    "translation": { "fr": "Debout devant la gare, j'attends mon ami. Ah, le voilà !", "en": "I'm standing in front of the station, waiting for my friend. Oh, there he is!" }
+  },
+  {
+    "id": "n5-0060",
+    "jlpt": "N5",
+    "theme": "boissons",
+    "kanji": ["店", "入", "茶", "飲"],
+    "lines": [
+      [
+        { "text": "この" },
+        { "text": "店", "reading": "みせ", "kanji": ["店"] },
+        { "text": "に" },
+        { "text": "入", "reading": "はい", "kanji": ["入"] },
+        { "text": "りましょう。" }
+      ],
+      [
+        { "text": "はい。お" },
+        { "text": "茶", "reading": "ちゃ", "kanji": ["茶"] },
+        { "text": "を" },
+        { "text": "飲", "reading": "の", "kanji": ["飲"] },
+        { "text": "みたいです。" }
+      ]
+    ],
+    "translation": { "fr": "Entrons dans ce café. Oui, je voudrais boire du thé.", "en": "Let's go into this café. Yes, I'd like to drink some tea." }
+  },
+  {
+    "id": "n5-0061",
+    "jlpt": "N5",
+    "theme": "classe",
+    "kanji": ["先", "生", "話", "聞", "書"],
+    "lines": [
+      [
+        { "text": "先生", "reading": "せんせい", "kanji": ["先", "生"] },
+        { "text": "の" },
+        { "text": "話", "reading": "はなし", "kanji": ["話"] },
+        { "text": "を" },
+        { "text": "聞", "reading": "き", "kanji": ["聞"] },
+        { "text": "いて、" }
+      ],
+      [
+        { "text": "ノートに" },
+        { "text": "書", "reading": "か", "kanji": ["書"] },
+        { "text": "きます。" }
+      ]
+    ],
+    "translation": { "fr": "J'écoute ce que dit le professeur, et je l'écris dans mon cahier.", "en": "I listen to what the teacher says, and I write it in my notebook." }
+  },
+  {
+    "id": "n5-0062",
+    "jlpt": "N5",
+    "theme": "téléphone",
+    "kanji": ["母", "電", "話", "長", "間"],
+    "lines": [
+      [
+        { "text": "母", "reading": "はは", "kanji": ["母"] },
+        { "text": "に" },
+        { "text": "電話", "reading": "でんわ", "kanji": ["電", "話"] },
+        { "text": "をしました。" }
+      ],
+      [
+        { "text": "長", "reading": "なが", "kanji": ["長"] },
+        { "text": "い" },
+        { "text": "間", "reading": "あいだ", "kanji": ["間"] },
+        { "text": "話", "reading": "はな", "kanji": ["話"] },
+        { "text": "しました。" }
+      ]
+    ],
+    "translation": { "fr": "J'ai téléphoné à ma mère. Nous avons parlé longtemps.", "en": "I called my mother. We talked for a long time." }
+  },
+  {
+    "id": "n5-0063",
+    "jlpt": "N5",
+    "theme": "famille",
+    "kanji": ["来", "週", "父", "国", "帰", "少"],
+    "lines": [
+      [
+        { "text": "来週", "reading": "らいしゅう", "kanji": ["来", "週"] },
+        { "text": "、" },
+        { "text": "父", "reading": "ちち", "kanji": ["父"] },
+        { "text": "は" },
+        { "text": "国", "reading": "くに", "kanji": ["国"] },
+        { "text": "へ" },
+        { "text": "帰", "reading": "かえ", "kanji": ["帰"] },
+        { "text": "ります。" }
+      ],
+      [
+        { "text": "わたしは" },
+        { "text": "少", "reading": "すこ", "kanji": ["少"] },
+        { "text": "しさびしいです。" }
+      ]
+    ],
+    "translation": { "fr": "La semaine prochaine, mon père rentre dans son pays. Je suis un peu triste.", "en": "Next week, my father is going back to his home country. I feel a little sad." }
+  },
+  {
+    "id": "n5-0064",
+    "jlpt": "N5",
+    "theme": "marché",
+    "kanji": ["店", "食", "物", "売", "新"],
+    "lines": [
+      [
+        { "text": "あの" },
+        { "text": "店", "reading": "みせ", "kanji": ["店"] },
+        { "text": "は" },
+        { "text": "食", "reading": "た", "kanji": ["食"] },
+        { "text": "べ" },
+        { "text": "物", "reading": "もの", "kanji": ["物"] },
+        { "text": "を" },
+        { "text": "売", "reading": "う", "kanji": ["売"] },
+        { "text": "っています。" }
+      ],
+      [
+        { "text": "どれも" },
+        { "text": "新", "reading": "あたら", "kanji": ["新"] },
+        { "text": "しいです。" }
+      ]
+    ],
+    "translation": { "fr": "Ce magasin vend de la nourriture. Tout est frais.", "en": "That shop sells food. Everything is fresh." }
+  },
+  {
+    "id": "n5-0065",
+    "jlpt": "N5",
+    "theme": "sport",
+    "kanji": ["明", "日", "会", "力", "出"],
+    "lines": [
+      [
+        { "text": "明日", "reading": "あした", "kanji": ["明", "日"] },
+        { "text": "はうんどう" },
+        { "text": "会", "reading": "かい", "kanji": ["会"] },
+        { "text": "です。" }
+      ],
+      [
+        { "text": "力", "reading": "ちから", "kanji": ["力"] },
+        { "text": "を" },
+        { "text": "出", "reading": "だ", "kanji": ["出"] },
+        { "text": "して、はやくはしります。" }
+      ]
+    ],
+    "translation": { "fr": "Demain, c'est la fête sportive. Je vais tout donner et courir vite.", "en": "Tomorrow is sports day. I'll give it my all and run fast." }
   }
 ]
