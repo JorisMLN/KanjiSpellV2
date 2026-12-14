@@ -19,7 +19,7 @@ Un lot est un fichier `bibliotheque/<niveau>/lot-NN.json` :
 
 | État | Sens | Servi au front |
 |---|---|---|
-| `exemple` | textes de développement, comme `n5/lot-00` | oui |
+| `exemple` | textes de développement pas encore passés par le circuit. Aucun aujourd'hui : `n5/lot-00`, les 15 premiers textes, y est passé | oui |
 | `brouillon` | écrit par le rédacteur, pas encore accepté | non |
 | `accepte` | relu par l'agent relecteur, tous les textes jugés bons | oui |
 | `relu-humain` | relu ensuite par des Japonais | oui |

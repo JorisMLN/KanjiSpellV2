@@ -98,6 +98,6 @@ Tant qu'il n'y a pas de backend, le front lit deux fichiers JSON servis en stati
   - `npm run bibliotheque -- assembler` réécrit `public/mock/texts.json`.
 - **La vérification** : [`src/app/core/mock-data.spec.ts`](src/app/core/mock-data.spec.ts) contrôle la cohérence des trois fichiers à chaque `npm test`. Après une modification des mocks, lancer les tests.
 
-Les mocks contiennent 123 kanji N5 et les textes assemblés de la bibliothèque (15 textes d'exemple pour l'instant). Il n'y a plus de règle « chaque kanji dans au moins 2 textes » : avec 123 kanji, c'est un objectif que suit la commande `couverture`, et non un test. `progress.json` est un exemple vérifié du format de `GET /me/progress` (au N5, avec 日 et 車 à revoir, et 人 et 今 acquis) : le front ne le lit pas, mais `mock-data.spec.ts` le contrôle face au catalogue.
+Les mocks contiennent 123 kanji N5 et les textes assemblés de la bibliothèque : 65 textes N5, des lots `n5/lot-00` à `n5/lot-05`, tous acceptés par l'agent relecteur, et chaque kanji N5 dans au moins deux textes. Cette couverture n'est pas un test : c'est un objectif, suivi par la commande `couverture`. `progress.json` est un exemple vérifié du format de `GET /me/progress` (au N5, avec 日 et 車 à revoir, et 人 et 今 acquis) : le front ne le lit pas, mais `mock-data.spec.ts` le contrôle face au catalogue.
 
-> ⚠️ Les textes d'exemple ont été écrits pour le développement. Ils n'ont **pas** été relus par des Japonais et ne font pas partie de la bibliothèque réelle.
+> ⚠️ Les textes ont été écrits et relus par des agents IA. Ils n'ont **pas encore** été relus par des Japonais : un lot relu passera à l'état `relu-humain`.

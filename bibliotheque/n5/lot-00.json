@@ -1,120 +1,100 @@
 {
   "niveau": "N5",
-  "etat": "exemple",
+  "etat": "accepte",
   "textes": [
     {
       "id": "n5-0001",
       "jlpt": "N5",
       "theme": "transport",
-      "kanji": ["今", "日", "車", "山", "行", "人", "多"],
+      "kanji": ["車", "山", "行", "人", "多"],
       "lines": [
         [
-          { "text": "今日", "reading": "きょう", "kanji": ["今", "日"] },
-          { "text": "は" },
           { "text": "車", "reading": "くるま", "kanji": ["車"] },
           { "text": "で" },
           { "text": "山", "reading": "やま", "kanji": ["山"] },
           { "text": "へ" },
           { "text": "行", "reading": "い", "kanji": ["行"] },
-          { "text": "きます。" }
+          { "text": "きました。" }
         ],
         [
           { "text": "人", "reading": "ひと", "kanji": ["人"] },
           { "text": "が" },
           { "text": "多", "reading": "おお", "kanji": ["多"] },
-          { "text": "いです。" }
+          { "text": "かったです。" }
         ]
       ],
-      "translation": { "fr": "Aujourd'hui, je vais à la montagne en voiture. Il y a beaucoup de monde." }
+      "translation": { "fr": "Je suis allé à la montagne en voiture. Il y avait beaucoup de monde.", "en": "I went to the mountains by car. There were a lot of people." }
     },
     {
       "id": "n5-0002",
       "jlpt": "N5",
       "theme": "quotidien",
-      "kanji": ["毎", "日", "水", "飲", "今", "食", "本", "読"],
+      "kanji": ["水", "毎", "日", "飲"],
       "lines": [
         [
-          { "text": "毎日", "reading": "まいにち", "kanji": ["毎", "日"] },
-          { "text": "、" },
           { "text": "水", "reading": "みず", "kanji": ["水"] },
-          { "text": "を" },
+          { "text": "はからだにいいです。" }
+        ],
+        [
+          { "text": "毎日", "reading": "まいにち", "kanji": ["毎", "日"] },
+          { "text": "、たくさん" },
           { "text": "飲", "reading": "の", "kanji": ["飲"] },
-          { "text": "みます。" }
-        ],
-        [
-          { "text": "今日", "reading": "きょう", "kanji": ["今", "日"] },
-          { "text": "は、パンを" },
-          { "text": "食", "reading": "た", "kanji": ["食"] },
-          { "text": "べます。" }
-        ],
-        [
-          { "text": "本", "reading": "ほん", "kanji": ["本"] },
-          { "text": "も" },
-          { "text": "読", "reading": "よ", "kanji": ["読"] },
           { "text": "みます。" }
         ]
       ],
-      "translation": { "fr": "Je bois de l'eau tous les jours. Aujourd'hui, je mange du pain. Je lis aussi un livre." }
+      "translation": { "fr": "L'eau, c'est bon pour la santé. J'en bois beaucoup tous les jours.", "en": "Water is good for you. I drink a lot of it every day." }
     },
     {
       "id": "n5-0003",
       "jlpt": "N5",
-      "theme": "école",
-      "kanji": ["先", "生", "学", "校", "友", "日", "本", "語", "話"],
+      "theme": "amis",
+      "kanji": ["人", "友", "日", "本", "語", "話"],
       "lines": [
         [
-          { "text": "先生", "reading": "せんせい", "kanji": ["先", "生"] },
-          { "text": "は" },
-          { "text": "学校", "reading": "がっこう", "kanji": ["学", "校"] },
-          { "text": "にいます。" }
-        ],
-        [
+          { "text": "アメリカ" },
+          { "text": "人", "reading": "じん", "kanji": ["人"] },
+          { "text": "の" },
           { "text": "友", "reading": "とも", "kanji": ["友"] },
-          { "text": "だちと" },
+          { "text": "だちと、いつも" },
           { "text": "日本語", "reading": "にほんご", "kanji": ["日", "本", "語"] },
           { "text": "で" },
           { "text": "話", "reading": "はな", "kanji": ["話"] },
           { "text": "します。" }
         ]
       ],
-      "translation": { "fr": "Le professeur est à l'école. Je parle japonais avec des amis." }
+      "translation": { "fr": "Je parle toujours en japonais avec mon ami américain.", "en": "I always speak Japanese with my American friend." }
     },
     {
       "id": "n5-0004",
       "jlpt": "N5",
       "theme": "météo",
-      "kanji": ["今", "日", "雨", "天", "気", "外", "出", "本", "読"],
+      "kanji": ["天", "気", "外", "出", "本", "読"],
       "lines": [
         [
-          { "text": "今日", "reading": "きょう", "kanji": ["今", "日"] },
-          { "text": "は" },
-          { "text": "雨", "reading": "あめ", "kanji": ["雨"] },
-          { "text": "で、" },
           { "text": "天気", "reading": "てんき", "kanji": ["天", "気"] },
-          { "text": "がわるいです。" }
-        ],
-        [
+          { "text": "がわるいですから、" },
           { "text": "外", "reading": "そと", "kanji": ["外"] },
           { "text": "に" },
           { "text": "出", "reading": "で", "kanji": ["出"] },
-          { "text": "ないで、うちで" },
+          { "text": "ません。" }
+        ],
+        [
+          { "text": "うちで" },
           { "text": "本", "reading": "ほん", "kanji": ["本"] },
           { "text": "を" },
           { "text": "読", "reading": "よ", "kanji": ["読"] },
           { "text": "みます。" }
         ]
       ],
-      "translation": { "fr": "Aujourd'hui, il pleut et il fait mauvais. Je ne sors pas : je lis un livre à la maison." }
+      "translation": { "fr": "Le temps est mauvais, alors je ne sors pas. Je lis un livre à la maison.", "en": "The weather is bad, so I'm not going out. I'm reading a book at home." }
     },
     {
       "id": "n5-0005",
       "jlpt": "N5",
       "theme": "courses",
-      "kanji": ["百", "円", "水", "二", "本", "買", "一", "友"],
+      "kanji": ["水", "二", "本", "買", "一", "友"],
       "lines": [
         [
-          { "text": "百円", "reading": "ひゃくえん", "kanji": ["百", "円"] },
-          { "text": "の" },
           { "text": "水", "reading": "みず", "kanji": ["水"] },
           { "text": "を" },
           { "text": "二本", "reading": "にほん", "kanji": ["二", "本"] },
@@ -128,7 +108,7 @@
           { "text": "だちにあげます。" }
         ]
       ],
-      "translation": { "fr": "J'ai acheté deux bouteilles d'eau à cent yens. J'en donne une à un ami." }
+      "translation": { "fr": "J'ai acheté deux bouteilles d'eau. J'en donnerai une à un ami.", "en": "I bought two bottles of water. I'll give one to a friend." }
     },
     {
       "id": "n5-0006",
@@ -147,7 +127,7 @@
           { "text": "はいません。" }
         ]
       ],
-      "translation": { "fr": "Il pleut sur la montagne. Il n'y a personne." }
+      "translation": { "fr": "Il pleut sur la montagne. Il n'y a personne.", "en": "It's raining in the mountains. There's nobody there." }
     },
     {
       "id": "n5-0007",
@@ -167,7 +147,7 @@
           { "text": "おいしいです。" }
         ]
       ],
-      "translation": { "fr": "Tous les jours, je mange avec un ami. C'est bon." }
+      "translation": { "fr": "Tous les jours, je mange avec un ami. C'est bon.", "en": "Every day, I eat with a friend. It's delicious." }
     },
     {
       "id": "n5-0008",
@@ -187,7 +167,7 @@
           { "text": "たのしいです。" }
         ]
       ],
-      "translation": { "fr": "À l'école, je parle avec le professeur. C'est agréable." }
+      "translation": { "fr": "À l'école, je parle avec le professeur. C'est agréable.", "en": "At school, I talk with my teacher. It's fun." }
     },
     {
       "id": "n5-0009",
@@ -208,7 +188,7 @@
           { "text": "でした。" }
         ]
       ],
-      "translation": { "fr": "J'ai acheté deux pains. En tout, c'était cent yens." }
+      "translation": { "fr": "J'ai acheté deux pains. En tout, c'était cent yens.", "en": "I bought two loaves of bread. It came to 100 yen in total." }
     },
     {
       "id": "n5-0010",
@@ -225,7 +205,7 @@
           { "text": "ます。" }
         ]
       ],
-      "translation": { "fr": "Il fait beau, alors je sors." }
+      "translation": { "fr": "Il fait beau, alors je sors.", "en": "The weather is nice, so I'm going out." }
     },
     {
       "id": "n5-0011",
@@ -242,7 +222,7 @@
           { "text": "きます。" }
         ]
       ],
-      "translation": { "fr": "Je vais à l'école en voiture." }
+      "translation": { "fr": "Je vais à l'école en voiture.", "en": "I go to school by car." }
     },
     {
       "id": "n5-0012",
@@ -265,7 +245,7 @@
           { "text": "みました。" }
         ]
       ],
-      "translation": { "fr": "J'ai lu un livre en japonais. Je l'ai lu en une journée." }
+      "translation": { "fr": "J'ai lu un livre en japonais. Je l'ai lu en une journée.", "en": "I read a book in Japanese. I read it in a single day." }
     },
     {
       "id": "n5-0013",
@@ -284,7 +264,7 @@
           { "text": "いです。" }
         ]
       ],
-      "translation": { "fr": "Aujourd'hui, il y a beaucoup de monde dehors." }
+      "translation": { "fr": "Aujourd'hui, il y a beaucoup de monde dehors.", "en": "Today there are a lot of people outside." }
     },
     {
       "id": "n5-0014",
@@ -306,7 +286,7 @@
           { "text": "みません。" }
         ]
       ],
-      "translation": { "fr": "Le professeur boit de l'eau. Il ne boit pas de café." }
+      "translation": { "fr": "Le professeur boit de l'eau. Il ne boit pas de café.", "en": "The teacher drinks water. He doesn't drink coffee." }
     },
     {
       "id": "n5-0015",
@@ -327,7 +307,7 @@
           { "text": "でした。" }
         ]
       ],
-      "translation": { "fr": "Je suis allé à la montagne avec un ami. Il pleuvait." }
+      "translation": { "fr": "Je suis allé à la montagne avec un ami. Il pleuvait.", "en": "I went to the mountains with a friend. It was raining." }
     }
   ]
 }
